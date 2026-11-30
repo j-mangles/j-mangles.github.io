@@ -153,6 +153,7 @@ function renderEntry(){
    const auto=isCorrect(q,x.answers[q.id]),v=response(q,x.answers[q.id]),rating=x.review[q.id]?.level||"",note=x.review[q.id]?.note||"";
    return '<article class="tr-answer"><h4>'+e(q.prompt)+'</h4>'+
     '<div class="tr-answer-text">'+e(v)+'</div>'+
+    (q.lookFor?'<details class="tr-guide"><summary>What to look for</summary><p>'+e(q.lookFor)+'</p></details>':'')+
     (auto!==null?'<p class="tr-auto '+(auto?"tr-auto-right":"tr-auto-wrong")+'">'+
       (x.answers[q.id]==null||String(x.answers[q.id]).trim()===""?"No objective answer":auto?"Auto-check: correct":"Auto-check: review")+
       '</p>':

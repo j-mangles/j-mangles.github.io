@@ -203,6 +203,78 @@ g.MissionReleasedLessons=[
   "description": "Probability"
  },
  {
+  "id": "released-math-div-d1",
+  "subject": "math",
+  "kind": "Course lesson",
+  "title": "Divisibility by 2, 5 and 10",
+  "href": "../math/#div/d1",
+  "description": "Divisibility"
+ },
+ {
+  "id": "released-math-div-d2",
+  "subject": "math",
+  "kind": "Course lesson",
+  "title": "Divisibility by 3 and 9",
+  "href": "../math/#div/d2",
+  "description": "Divisibility"
+ },
+ {
+  "id": "released-math-div-d3",
+  "subject": "math",
+  "kind": "Course lesson",
+  "title": "Divisibility by 4 and 8",
+  "href": "../math/#div/d3",
+  "description": "Divisibility"
+ },
+ {
+  "id": "released-math-div-d4",
+  "subject": "math",
+  "kind": "Course lesson",
+  "title": "The Rule of 6, Zero and Divisibility Review",
+  "href": "../math/#div/d4",
+  "description": "Divisibility"
+ },
+ {
+  "id": "released-math-fracops-l01",
+  "subject": "math",
+  "kind": "Course lesson",
+  "title": "GCF and LCM",
+  "href": "../math/#fracops/l01",
+  "description": "Fraction Operations"
+ },
+ {
+  "id": "released-math-fracops-l02",
+  "subject": "math",
+  "kind": "Course lesson",
+  "title": "Adding and Subtracting: Like Denominators",
+  "href": "../math/#fracops/l02",
+  "description": "Fraction Operations"
+ },
+ {
+  "id": "released-math-fracops-l03",
+  "subject": "math",
+  "kind": "Course lesson",
+  "title": "Adding and Subtracting: Unlike Denominators",
+  "href": "../math/#fracops/l03",
+  "description": "Fraction Operations"
+ },
+ {
+  "id": "released-math-fracops-l04",
+  "subject": "math",
+  "kind": "Course lesson",
+  "title": "Subtracting Mixed Numbers",
+  "href": "../math/#fracops/l04",
+  "description": "Fraction Operations"
+ },
+ {
+  "id": "released-math-fracops-l05",
+  "subject": "math",
+  "kind": "Course lesson",
+  "title": "Skill Check and Review",
+  "href": "../math/#fracops/l05",
+  "description": "Fraction Operations"
+ },
+ {
   "id": "released-sci-skills-obs",
   "subject": "sci",
   "kind": "Course lesson",

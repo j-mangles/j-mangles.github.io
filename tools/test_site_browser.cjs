@@ -231,7 +231,7 @@ async function illustratedDirectory(page,width){
  };
  const find=name=>page.getByRole("button",{name,exact:true});
  await goto(page,"/","[data-cover=cells]");
- assert.deepEqual(await page.locator(".feature-links [data-format]").evaluateAll(nodes=>nodes.map(n=>n.dataset.format)),["simulation","review","test"]);
+ assert.deepEqual(await page.locator(".feature-links [data-format]").evaluateAll(nodes=>nodes.map(n=>n.dataset.format)),["simulation","review","review","review","test"]);
  assert.deepEqual(await page.locator(".home-tile").evaluateAll(nodes=>nodes.map(n=>n.dataset.cover)),["cells","egypt","books","transit","evidence"]);
  const covers=await page.locator(".home-tile .cover-art").evaluateAll(nodes=>Promise.all(nodes.map(async n=>{
   const src=getComputedStyle(n).backgroundImage.match(/url\("(.*)"\)/)[1];const img=new Image();img.src=src;await img.decode();return img.naturalWidth;
@@ -1083,6 +1083,13 @@ async function settlement(page,width){
    assert.equal(await page.locator("#camera").innerText(),"First person");
    await page.locator("#camera").click();
   }
+  async function downloadFieldReport(){
+   const [download]=await Promise.all([page.waitForEvent("download"),page.locator("#download-notes").click()]);
+   return {name:download.suggestedFilename(),mimeType:"text/plain",buffer:fs.readFileSync(await download.path())};
+  }
+  await page.locator("#journal-open").click();
+  const earlyFieldReport=await downloadFieldReport();
+  await page.locator("#journal-close").click();
   const travel=async id=>{
    await page.locator("#journal-open").click();
    if(!await page.locator("#travel-list").isVisible())await page.locator("#travel-tools").click();
@@ -1092,10 +1099,16 @@ async function settlement(page,width){
    await page.locator("#prompt").click();
    await page.locator("#conversation").waitFor({state:"visible"});
    if(id==="tracks"){
+     await page.locator("#haul-pull").click();
+     await page.locator("#haul-reset").click();
      await page.locator("#haul-water").fill("43");
      for(let i=0;i<4;i++)await page.locator("#haul-pull").click();
      assert.match(await page.locator("#haul-progress").innerText(),/100 \/ 100/);
      assert.ok(await page.locator("#haul-pull").isDisabled());
+     const trialRows=page.locator("#haul-trials tbody tr");
+     assert.equal(await trialRows.count(),2);
+     assert.deepEqual(await trialRows.first().locator("td").allTextContents(),["0%","6"]);
+     assert.deepEqual(await trialRows.last().locator("td").allTextContents(),["43%","25"]);
    }
    await page.locator("#dialog-exit").click();
   };
@@ -1116,6 +1129,35 @@ async function settlement(page,width){
   assert.match(await page.locator("#feedback").innerText(),/Case solved|best fits|supports/i);
   assert.equal(await page.locator("#submit-case").isDisabled(),true);
   await capture(page,"social-giza-harbour-solved-desktop");
+  await page.locator("#back-journal").click();
+  await page.locator("#start-verdict").click();
+  assert.ok(await page.locator('#verdicts input[value="diverted"]').isChecked());
+  assert.ok(await page.locator('#case-file input[value="manifest"]').isChecked());
+  await page.locator("#back-journal").click();
+  const fieldReport=await downloadFieldReport();
+  assert.match(fieldReport.buffer.toString(),/0% water setting → 6 model units; 43% water setting → 25 model units/);
+  const [assignment]=await Promise.all([page.context().waitForEvent("page"),page.locator(".assignment-link").click()]);
+  const importFile=assignment.locator('[data-evidence-file="giza-report"]');
+  await importFile.setInputFiles({name:"other.txt",mimeType:"text/plain",buffer:Buffer.from("Different assignment")});
+  await assignment.getByText("Choose the .txt file downloaded from the Giza Harbour field journal.",{exact:true}).first().waitFor();
+  await importFile.setInputFiles(earlyFieldReport);
+  await assignment.getByText(/This field report has no submitted finding yet/).first().waitFor();
+  await importFile.setInputFiles(fieldReport);
+  await assignment.locator(".cc-evidence-loaded").waitFor();
+  const reflection="The north landing was too shallow for the ramp to reach the boat. The scribe recorded delivery at the south berth. Those two clues explain why the builders waited at the wrong landing.";
+  await assignment.locator("#cc-input-giza-report").fill(reflection);
+  await assignment.reload();
+  assert.equal(await assignment.locator("#cc-input-giza-report").inputValue(),reflection);
+  await assignment.locator("#cc-student-name").fill("Harbour Example");
+  const [copy]=await Promise.all([assignment.waitForEvent("download"),assignment.locator('[data-action="teacher-copy"]').click()]);
+  const teacherFile={name:copy.suggestedFilename(),mimeType:"application/json",buffer:fs.readFileSync(await copy.path())};
+  await assignment.goto(origin+"/computer-class/teacher.html");
+  await assignment.locator("#tr-files").setInputFiles(teacherFile);
+  await assignment.locator(".tr-entry").filter({hasText:"Harbour Example"}).click();
+  assert.equal(await assignment.getByText("What to look for",{exact:true}).count(),4);
+  const reviewed=await assignment.locator(".tr-answer-text").filter({hasText:fieldReport.name}).innerText();
+  assert.ok(reviewed.includes(reflection)&&reviewed.includes("43% water setting → 25 model units"));
+  await assignment.close();
   stage="Social Studies atlas shell";
   const atlas=await page.request.get(origin+"/social-studies/");
   assert.equal(atlas.status(),200);

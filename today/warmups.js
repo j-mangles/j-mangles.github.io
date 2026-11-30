@@ -152,6 +152,7 @@
   for (const [key, item] of Object.entries(egypt)) resources.set("../social-studies/#egypt-" + key, item);
   for (const [key, item] of Object.entries(cells)) resources.set("../science/#cells/" + key, item);
   resources.set("../science/#cells", cells.plant);
+  resources.set("../computer-class/#social-giza-field-report", egypt.l3);
   resources.set("../computer-class/#social-nile-advantage", egypt.l1);
   resources.set("../computer-class/#social-kush-power", egypt.l9);
   resources.set("../computer-class/#science-microscope-evidence", cells.theory);
