@@ -22,9 +22,9 @@ window.CellsReviewBank = [
 ]},
 
 { id: 'plant', title: 'Plant Cells and Their Organelles', qs: [
-  { t: 'write', q: 'Name the five labelled parts of this plant cell. (For more of these, try <a href="label-practice.html">Label It</a>.)',
+  { t: 'write', q: 'Name the six lettered parts of this plant cell, then say which of them an animal cell would not have.',
     svg: 'plant',
-    a: '<p><b>A</b> cell wall · <b>B</b> cell membrane · <b>C</b> nucleus · <b>D</b> central vacuole · <b>E</b> chloroplast</p>' },
+    a: '<p>An animal cell has no cell wall, no chloroplasts and no large central vacuole.</p>' },
   { t: 'mc', q: 'Part A in that diagram is made of one particular material. Which one?',
     options: ['Chitin', 'Cellulose', 'Protein', 'Starch'],
     c: 1,
@@ -38,9 +38,9 @@ window.CellsReviewBank = [
 ]},
 
 { id: 'animal', title: 'Animal Cells and Their Organelles', qs: [
-  { t: 'write', q: 'Name the five labelled parts of this animal cell, and give the job of any two of them. (For more of these, try <a href="label-practice.html">Label It</a>.)',
+  { t: 'write', q: 'Name the six lettered parts of this animal cell, and give the job of any three of them.',
     svg: 'animal',
-    a: '<p><b>A</b> cell membrane · <b>B</b> nucleus · <b>C</b> mitochondrion · <b>D</b> endoplasmic reticulum · <b>E</b> Golgi apparatus</p><p>Jobs: the membrane controls what enters and leaves, the nucleus holds the DNA and controls the cell, the mitochondria release usable energy from glucose, the ER moves materials around inside the cell, and the Golgi packages materials and ships them out.</p>' },
+    a: '<p>Jobs: the membrane controls what enters and leaves, the nucleus holds the DNA and controls the cell, the nucleolus sits inside the nucleus, the mitochondria release usable energy from glucose, the rough ER moves materials around inside the cell and carries the ribosomes that build proteins, and the Golgi packages materials and ships them out.</p>' },
   { t: 'mc', q: 'You are looking at a diagram and see a stack of separate flattened sacs near the nucleus. Which organelle is it?',
     options: ['Endoplasmic reticulum', 'Golgi apparatus', 'Mitochondrion', 'Vacuole'],
     c: 1,

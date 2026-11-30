@@ -30,8 +30,8 @@
   let checked = false;
 
   function build() {
-    placed = diagram.targets.map(() => null);
-    bank = shuffle(diagram.targets.map(t => t.label));
+    placed = diagram.parts.map(() => null);
+    bank = shuffle(diagram.parts.map(t => t.label));
     heldLabel = null;
     heldTarget = null;
     checked = false;
@@ -59,7 +59,7 @@
 
   function drawMarkers() {
     const holder = stage.querySelector('#lp-markers');
-    holder.innerHTML = diagram.targets.map((t, i) => {
+    holder.innerHTML = diagram.parts.map((t, i) => {
       const state = checked ? (placed[i] === t.label ? 'right' : 'wrong') : (placed[i] ? 'filled' : 'empty');
       return '<g class="lp-marker" data-i="' + i + '" data-state="' + state + '" role="button" tabindex="0" ' +
         'aria-label="Marker ' + (i + 1) + (placed[i] ? ', ' + esc(placed[i]) : ', empty') + '">' +
@@ -70,7 +70,7 @@
 
   function drawSlots() {
     const slots = stage.querySelector('#lp-slots');
-    slots.innerHTML = diagram.targets.map((t, i) => {
+    slots.innerHTML = diagram.parts.map((t, i) => {
       const state = checked ? (placed[i] === t.label ? 'right' : 'wrong') : (heldTarget === i ? 'armed' : '');
       const text = placed[i] ? esc(placed[i]) : 'empty';
       const fix = checked && placed[i] !== t.label ? '<span class="lp-fix">' + esc(t.label) + '</span>' : '';
@@ -96,7 +96,7 @@
       scoreLine.textContent = filled + ' of ' + placed.length + ' placed';
       return;
     }
-    const right = placed.filter((label, i) => label === diagram.targets[i].label).length;
+    const right = placed.filter((label, i) => label === diagram.parts[i].label).length;
     scoreLine.textContent = right + ' of ' + placed.length + ' correct' +
       (right === placed.length ? ' — every label in the right place.' : '. The right label is shown beside the ones you missed.');
   }
