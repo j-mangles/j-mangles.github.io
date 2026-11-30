@@ -154,6 +154,7 @@
     status.textContent = canSave
       ? 'Your work is saved on this computer.'
       : 'Saving is off in this browser, so download your answers before you leave the page.';
+    if (finished) renderResult();
     if (!again.length) {
       summary.hidden = true;
       summary.innerHTML = '';
@@ -163,6 +164,46 @@
     summary.innerHTML = '<h2>Come back to these</h2><ol class="sc-again">' +
       again.map(it => '<li><a href="#q' + it.n + '">Question ' + it.n + ' · ' + esc(it.lesson) + '</a></li>').join('') +
       '</ol>';
+  }
+
+  const result = document.getElementById('sc-result');
+  let finished = false;
+
+  function tally() {
+    const mcDone = items.filter(it => it.t === 'mc' && typeof saved.picks[it.n] === 'number');
+    const mcRight = mcDone.filter(it => saved.picks[it.n] === it.c).length;
+    const written = items.filter(it => it.t !== 'mc');
+    const writtenDone = written.filter(it => String(saved.written[it.n] || '').trim()).length;
+    const writtenGot = written.filter(it => saved.marks[it.n] === 'got').length;
+    const writtenReview = written.filter(it => saved.marks[it.n] === 'review').length;
+    const unmarked = writtenDone - writtenGot - writtenReview;
+    return {
+      mcDone: mcDone.length, mcRight: mcRight,
+      written: written.length, writtenDone: writtenDone,
+      writtenGot: writtenGot, writtenReview: writtenReview,
+      unmarked: unmarked > 0 ? unmarked : 0,
+      untouched: total - mcDone.length - writtenDone
+    };
+  }
+
+  function renderResult() {
+    const t = tally();
+    const scored = t.mcRight + t.writtenGot;
+    const note = [];
+    if (t.untouched) note.push('You left ' + t.untouched + ' question' + (t.untouched === 1 ? '' : 's') + ' blank. They count as not done.');
+    if (t.unmarked) note.push('You answered ' + t.unmarked + ' written question' + (t.unmarked === 1 ? '' : 's') + ' without marking yourself, so ' + (t.unmarked === 1 ? 'it is' : 'they are') + ' not in the total.');
+    const again = t.writtenReview + (t.mcDone - t.mcRight);
+    note.push(again
+      ? 'There ' + (again === 1 ? 'is 1 question' : 'are ' + again + ' questions') + ' in the list below to go back to.'
+      : 'Nothing is left on your review list. Strong work.');
+
+    result.innerHTML = '<h2 tabindex="-1" id="sc-result-head">How you did</h2>' +
+      '<div class="sc-score">' +
+        '<div><b>' + t.mcRight + ' / ' + items.filter(i => i.t === "mc").length + '</b><span>Multiple choice right</span></div>' +
+        '<div><b>' + t.writtenGot + ' / ' + t.written + '</b><span>Written questions you marked right</span></div>' +
+        '<div><b>' + scored + ' / ' + total + '</b><span>Total for the unit</span></div>' +
+      '</div>' +
+      note.map(line => '<p>' + esc(line) + '</p>').join('');
   }
 
   function paintChoice(n) {
@@ -264,6 +305,15 @@
     });
   });
 
+  document.getElementById('sc-finish').addEventListener('click', () => {
+    finished = true;
+    renderResult();
+    result.hidden = false;
+    const head = document.getElementById('sc-result-head');
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (head) head.focus();
+  });
+
   document.getElementById('sc-print').addEventListener('click', () => window.print());
 
   document.getElementById('sc-download').addEventListener('click', () => {
@@ -305,6 +355,9 @@
       field.value = '';
       field.dispatchEvent(new Event('input'));
     });
+    finished = false;
+    result.hidden = true;
+    result.innerHTML = '';
     board.querySelectorAll('[data-mark]').forEach(b => b.setAttribute('aria-pressed', 'false'));
     board.querySelectorAll('.sc-q').forEach(card => {
       card.classList.remove('needs');
