@@ -2,9 +2,9 @@ window.HUB = {
   subject: "math",
   units: [
   {
-    id:"fdp", n:"1", name:"Fractions, Decimals and Percents", status:"now", when:"September – November 6",
+    id:"fdp", n:"1", name:"Fractions, Decimals and Percents", status:"done", when:"September – November 6",
     intro:"One amount can be written three ways. We are learning to switch between fractions, decimals and percents, find percents of numbers, work with sales and tax, and compare numbers in any form.",
-    after:"Coming up in this unit: percent problems in context (Oct 28); discounts, tax and money (Oct 29); comparing integers, decimals and fractions (Nov 2); mixed forms and number lines (Nov 3); Percent Skill Check and review (Nov 4); whiteboard review (Nov 5); Unit 1 test (Fri Nov 6).",
+    after:"Unit complete. The unit test was written Friday, November 6. Fraction, decimal and percent skills keep coming back in mental math all year.",
     lessons:[
       {id:"l01", n:"1", title:"Same Value, Different Clothes",
        big:"A fraction, a decimal and a percent can all name the same amount. They're the same value wearing different clothes.",
@@ -277,9 +277,9 @@ window.HUB = {
     ]
   },
   {
-    id:"prob", n:"2", name:"Probability", status:"next", when:"November 9 – 16",
+    id:"prob", n:"2", name:"Probability", status:"done", when:"November 9 – 18",
     intro:"How likely is something to happen? We write probability as a fraction, decimal, percent or ratio, then compare what should happen with what actually happens.",
-    after:"Coming up in this unit: impossible, certain, \"not\" and spinners; experimental vs. theoretical probability; skill check (Nov 16).",
+    after:"Unit complete. Two-event probability in March picks these ideas back up with sample spaces and tree diagrams.",
     lessons:[
       {id:"p1", n:"1", title:"Probability of an Outcome",
        big:"Probability = favourable outcomes ÷ ALL possible outcomes.",
@@ -378,7 +378,7 @@ window.HUB = {
     ]
   },
   {
-   id:"div", n:"3", name:"Divisibility", status:"soon", when:"November 17 – 19",
+   id:"div", n:"3", name:"Divisibility", status:"done", when:"November 19 – 27",
    intro:"Explain WHY a number is or is not divisible by 2, 3, 4, 5, 6, 8, 9 or 10. Test each rule with examples, not guesses.",
    after:"Use the Divisibility Detective on this unit page for unlimited practice. Curriculum outcome 7.N.1.",
    lessons:[
@@ -444,8 +444,9 @@ window.HUB = {
      ]}
    ]
   },
-  {id:"fracops", n:"4", name:"Fraction Operations", status:"soon", when:"Late November",
+  {id:"fracops", n:"4", name:"Fraction Operations", status:"now", when:"November 30 – December 4",
    intro:"Adding and subtracting fractions and mixed numbers. We start with two tools, the GCF and LCM, then add and subtract with like denominators, unlike denominators and mixed numbers, and finish with a skill check.",
+   after:"Coming up in this unit: GCF and LCM (Nov 30); like denominators (Dec 1); unlike denominators and the LCD (Dec 2); subtracting mixed numbers with borrowing (Dec 3); skill check (Fri Dec 4). The Fraction Strip Lab on the Lesson 3 page is the fastest way to check whether an answer makes sense.",
    lessons:[
  {
   "id": "l01",
@@ -885,8 +886,8 @@ window.HUB = {
   ]
  }
 ]},
-  {id:"int", n:"5", name:"Integer Operations", status:"soon", when:"Later this year", intro:"Adding and subtracting integers.", lessons:[]},
-  {id:"eq", n:"6", name:"Patterns and Equations", status:"soon", when:"Later this year", intro:"Patterns, expressions and one-step equations.", lessons:[]},
+  {id:"int", n:"5", name:"Integer Operations", status:"next", when:"December 7 – 9", intro:"Adding and subtracting integers.", lessons:[]},
+  {id:"eq", n:"6", name:"Patterns and Equations", status:"soon", when:"December 10 – 18", intro:"Patterns, expressions and one-step equations.", lessons:[]},
   {id:"lin", n:"7", name:"Linear Equations and the Coordinate Plane", status:"soon", when:"Later this year", intro:"", lessons:[]},
   {id:"circ", n:"8", name:"Circles", status:"soon", when:"Later this year", intro:"", lessons:[]},
   {id:"area", n:"9", name:"Area and Circle Graphs", status:"soon", when:"Later this year", intro:"", lessons:[]},
