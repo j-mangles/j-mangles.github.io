@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#ffffff">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cells and Systems Unit Review · Mr. Mangles' Class</title>
+<meta name="description" content="Grade 8 Science self-check: every question from the Cells and Systems unit review, Topics 1 to 7, with full answers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231C3A5E'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* Self-check review list. Science theme tokens from site.css. */
+.sc{max-width:860px;padding-block:22px 48px;display:flex;flex-direction:column;gap:12px}
+.sc-back{font-size:14.5px;color:var(--accent-ink);text-decoration:none}
+.sc-back:hover{text-decoration:underline}
+.sc h1{margin:8px 0 2px}
+.sc-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.sc-tools button{font:inherit;font-size:14.5px;font-weight:600;padding:7px 14px;border:1px solid var(--rule);border-radius:980px;background:var(--paper);color:var(--ink);cursor:pointer}
+.sc-tools button:hover{border-color:var(--accent);color:var(--accent-ink)}
+.sc-tools button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sc-count{margin-left:auto;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sc-topic{margin-top:22px}
+.sc-topic h2{margin:0 0 2px;font-size:20px}
+.sc-topic .meta{margin:0 0 10px}
+.sc-q{background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius);padding:14px 16px;margin-top:10px;display:flex;gap:12px;align-items:flex-start}
+.sc-tick{flex:none;width:24px;height:24px;margin-top:1px;padding:0;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--accent-ink);font:inherit;font-size:14px;font-weight:700;line-height:1;cursor:pointer}
+.sc-tick[aria-pressed=true]{background:var(--soft);border-color:var(--accent)}
+.sc-body{flex:1;min-width:0}
+.sc-ask{font-weight:650;line-height:1.35}
+.sc-ask b{color:var(--muted);font-weight:650;margin-right:6px;font-variant-numeric:tabular-nums}
+.sc-show{font:inherit;font-size:14px;font-weight:600;margin-top:9px;padding:6px 13px;border:1px dashed var(--rule);border-radius:980px;background:transparent;color:var(--accent-ink);cursor:pointer}
+.sc-show:hover{border-style:solid;border-color:var(--accent)}
+.sc-ans{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
+.sc-ans[hidden]{display:none}
+.sc-ans p{margin:0 0 8px}
+.sc-ans p:last-child{margin-bottom:0}
+.sc-ans ul{margin:0;padding-left:20px}
+.sc-ans li{margin-bottom:5px}
+.sc-ans li:last-child{margin-bottom:0}
+.sc-watch{color:var(--muted);font-size:14.5px}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media print{
+ .topbar,.sc-tools,.sc-back,.sc-tick,.sc-show,footer.site{display:none!important}
+ .sc-q{border:0;border-bottom:1px solid #ccc;border-radius:0;padding:8px 0;break-inside:avoid}
+ .sc-ans[hidden]{display:block}
+}
+</style>
+<link rel="stylesheet" href="../assets/activity-formats.css">
+</head>
+<body data-subject="sci">
+<header class="topbar"><div class="wrap"><a class="home" href="../">Mr. Mangles' Class</a><nav class="subnav" aria-label="Subjects"><a href="../social-studies/">Social Studies</a><a href="../science/" aria-current="page">Science</a><a href="../ela/">ELA</a><a href="../math/">Math 7</a><a href="../critical-thinking/">Critical Thinking</a></nav></div></header>
+<main class="wrap sc">
+  <a class="sc-back" href="./#cells">&larr; Back to Cells and Systems</a>
+  <h1>Cells and Systems Unit Review</h1>
+  <p class="meta">Grade 8 Science · Topics 1 to 7 · <span id="sc-total"></span> questions</p>
+  <p class="lede">Answer each question out loud or in your notebook first, then check it. Tick the ones you had right so you can see what still needs work.</p>
+  <div class="sc-tools" id="sc-tools" aria-label="Filter and reveal">
+    <button type="button" data-topic="all" aria-pressed="true">All topics</button>
+    <button type="button" data-topic="1" aria-pressed="false">Topic 1</button>
+    <button type="button" data-topic="2" aria-pressed="false">Topic 2</button>
+    <button type="button" data-topic="3" aria-pressed="false">Topic 3</button>
+    <button type="button" data-topic="4" aria-pressed="false">Topic 4</button>
+    <button type="button" data-topic="5" aria-pressed="false">Topic 5</button>
+    <button type="button" data-topic="6" aria-pressed="false">Topic 6</button>
+    <button type="button" data-topic="7" aria-pressed="false">Topic 7</button>
+    <button type="button" id="sc-all">Show all answers</button>
+    <button type="button" id="sc-clear">Clear ticks</button>
+    <span class="sc-count" id="sc-count"></span>
+  </div>
+  <div id="sc-board"><noscript><p>Turn on JavaScript to check answers. The page can also be printed with every answer showing.</p></noscript></div>
+</main>
+<footer class="site"><div class="wrap">Mr. Mangles' Class · École Edward Schreyer School · 2026–27</div></footer>
+<script src="cells-systems-review.js?v=20261130a"></script>
+</body>
+</html>
