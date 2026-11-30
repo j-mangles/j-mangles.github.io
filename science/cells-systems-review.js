@@ -48,9 +48,19 @@
     return '';
   }
 
+  const shuffle = list => {
+    const out = list.slice();
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  };
+
   let total = 0;
-  let mcTotal = 0;
+  let autoTotal = 0;
   const items = [];
+  const order = {};
 
   LESSONS.forEach((lesson, index) => {
     const section = document.createElement('section');
@@ -75,8 +85,22 @@
       const model = item.svg ? answerFor(item.svg) + (item.a || '') : item.a;
       let body = '<p class="sc-ask"><b>' + n + '.</b> ' + item.q + '</p>' + figure(item);
 
-      if (item.t === 'mc') {
-        mcTotal += 1;
+      if (item.t === 'match') {
+        autoTotal += 1;
+        order[n] = shuffle(item.pairs.map((pair, i) => i));
+        body += '<div class="sc-match">' + item.pairs.map((pair, row) =>
+          '<div class="sc-pair">' +
+            '<span class="sc-left">' + esc(pair[0]) + '</span>' +
+            '<select class="sc-select" data-n="' + n + '" data-row="' + row + '" aria-label="Match for ' + esc(pair[0]) + '">' +
+              '<option value="">choose one</option>' +
+              order[n].map(i => '<option value="' + i + '">' + esc(item.pairs[i][1]) + '</option>').join('') +
+            '</select>' +
+            '<span class="sc-right" data-row="' + row + '"></span>' +
+          '</div>').join('') + '</div>' +
+          '<button class="sc-pairs-check" type="button" data-n="' + n + '">Check these pairs</button>' +
+          '<p class="sc-verdict" id="v' + n + '" role="status" hidden></p>';
+      } else if (item.t === 'mc') {
+        autoTotal += 1;
         body += '<div class="sc-options" role="group" aria-label="Choices for question ' + n + '">' +
           item.options.map((option, i) =>
             '<button class="sc-choice" type="button" data-pick="' + i + '" data-n="' + n + '">' +
@@ -97,22 +121,25 @@
 
       card.innerHTML = body;
       section.appendChild(card);
-      items.push({ n: n, t: item.t, c: item.c, why: item.why, lesson: lesson.title });
+      items.push({ n: n, t: item.t, c: item.c, why: item.why, pairs: item.pairs, lesson: lesson.title });
     });
     board.appendChild(section);
   });
 
   const totalLabel = document.getElementById('sc-total');
   if (totalLabel) totalLabel.textContent = String(total);
+  const mcTotal = items.filter(it => it.t === 'mc').length;
+  const matchTotal = items.filter(it => it.t === 'match').length;
   const mixLabel = document.getElementById('sc-mix');
-  if (mixLabel) mixLabel.textContent = mcTotal + ' multiple choice and ' + (total - mcTotal) + ' written';
+  if (mixLabel) mixLabel.textContent = mcTotal + ' multiple choice, ' + matchTotal + ' matching and ' +
+    (total - mcTotal - matchTotal) + ' written';
 
   const KEY = 'sci-cells-systems-review-v3';
-  let saved = { written: {}, marks: {}, picks: {} };
+  let saved = { written: {}, marks: {}, picks: {}, pairs: {} };
   try {
     const stored = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (stored && typeof stored === 'object') {
-      ['written', 'marks', 'picks'].forEach(part => {
+      ['written', 'marks', 'picks', 'pairs'].forEach(part => {
         if (stored[part] && typeof stored[part] === 'object') saved[part] = stored[part];
       });
     }
@@ -129,14 +156,18 @@
   const summary = document.getElementById('sc-summary');
 
   function paint() {
-    const done = items.filter(it => it.t === 'mc'
-      ? typeof saved.picks[it.n] === 'number'
+    const done = items.filter(it => it.t === 'mc' ? typeof saved.picks[it.n] === 'number'
+      : it.t === 'match' ? pairsFilled(it)
       : String(saved.written[it.n] || '').trim()).length;
-    const right = items.filter(it => it.t === 'mc' && saved.picks[it.n] === it.c).length;
+    const right = items.filter(it => it.t === 'mc' ? saved.picks[it.n] === it.c
+      : it.t === 'match' ? (pairsFilled(it) && pairsRight(it) === it.pairs.length)
+      : false).length;
     const again = items.filter(it => it.t === 'mc'
       ? (typeof saved.picks[it.n] === 'number' && saved.picks[it.n] !== it.c)
-      : saved.marks[it.n] === 'review');
-    countLabel.textContent = done + ' of ' + total + ' done · ' + right + ' of ' + mcTotal + ' multiple choice right';
+      : it.t === 'match'
+        ? (pairsFilled(it) && pairsRight(it) !== it.pairs.length)
+        : saved.marks[it.n] === 'review');
+    countLabel.textContent = done + ' of ' + total + ' done · ' + right + ' of ' + autoTotal + ' marked right for you';
     status.textContent = canSave
       ? 'Your work is saved on this computer.'
       : 'Saving is off in this browser, so download your answers before you leave the page.';
@@ -156,9 +187,14 @@
   let finished = false;
 
   function tally() {
-    const mcDone = items.filter(it => it.t === 'mc' && typeof saved.picks[it.n] === 'number');
-    const mcRight = mcDone.filter(it => saved.picks[it.n] === it.c).length;
-    const written = items.filter(it => it.t !== 'mc');
+    const auto = items.filter(it => it.t === 'mc' || it.t === 'match');
+    const mcDone = auto.filter(it => it.t === 'mc'
+      ? typeof saved.picks[it.n] === 'number'
+      : pairsFilled(it));
+    const mcRight = mcDone.filter(it => it.t === 'mc'
+      ? saved.picks[it.n] === it.c
+      : pairsRight(it) === it.pairs.length).length;
+    const written = items.filter(it => it.t !== 'mc' && it.t !== 'match');
     const writtenDone = written.filter(it => String(saved.written[it.n] || '').trim()).length;
     const writtenGot = written.filter(it => saved.marks[it.n] === 'got').length;
     const writtenReview = written.filter(it => saved.marks[it.n] === 'review').length;
@@ -185,11 +221,47 @@
 
     result.innerHTML = '<h2 tabindex="-1" id="sc-result-head">How you did</h2>' +
       '<div class="sc-score">' +
-        '<div><b>' + t.mcRight + ' / ' + items.filter(i => i.t === "mc").length + '</b><span>Multiple choice right</span></div>' +
+        '<div><b>' + t.mcRight + ' / ' + autoTotal + '</b><span>Multiple choice and matching right</span></div>' +
         '<div><b>' + t.writtenGot + ' / ' + t.written + '</b><span>Written questions you marked right</span></div>' +
         '<div><b>' + scored + ' / ' + total + '</b><span>Total for the unit</span></div>' +
       '</div>' +
       note.map(line => '<p>' + esc(line) + '</p>').join('');
+  }
+
+  const pairState = n => (saved.pairs[n] || []);
+  const pairsFilled = it => {
+    const picked = pairState(it.n);
+    return it.pairs.every((pair, row) => typeof picked[row] === 'number');
+  };
+  const pairsRight = it => pairState(it.n).filter((value, row) => value === row).length;
+
+  function paintPairs(n, show) {
+    const card = document.getElementById('q' + n);
+    const item = items[n - 1];
+    const picked = pairState(n);
+    card.querySelectorAll('.sc-select').forEach(select => {
+      const row = Number(select.dataset.row);
+      select.value = typeof picked[row] === 'number' ? String(picked[row]) : '';
+      const tag = card.querySelector('.sc-right[data-row="' + row + '"]');
+      select.removeAttribute('data-verdict');
+      tag.textContent = '';
+      tag.removeAttribute('data-verdict');
+      if (!show) return;
+      const right = picked[row] === row;
+      select.setAttribute('data-verdict', right ? 'correct' : 'picked');
+      if (!right) {
+        tag.textContent = item.pairs[row][1];
+        tag.setAttribute('data-verdict', 'fix');
+      }
+    });
+    const verdict = document.getElementById('v' + n);
+    if (!show) { verdict.hidden = true; card.classList.remove('needs'); return; }
+    const right = pairsRight(item);
+    verdict.hidden = false;
+    verdict.dataset.correct = right === item.pairs.length ? 'true' : 'false';
+    verdict.innerHTML = '<b>' + right + ' of ' + item.pairs.length + ' right.</b> ' +
+      (right === item.pairs.length ? 'Every pair matched.' : 'The right match is shown beside the ones you missed.');
+    card.classList.toggle('needs', right !== item.pairs.length);
   }
 
   function paintChoice(n) {
@@ -237,6 +309,7 @@
   });
 
   items.forEach(it => {
+    if (it.t === 'match') paintPairs(it.n, false);
     if (it.t === 'mc' && typeof saved.picks[it.n] === 'number') paintChoice(it.n);
     if (it.t !== 'mc' && saved.marks[it.n]) {
       const card = document.getElementById('q' + it.n);
@@ -247,7 +320,26 @@
     }
   });
 
+  board.addEventListener('change', event => {
+    const select = event.target.closest('.sc-select');
+    if (!select) return;
+    const n = Number(select.dataset.n);
+    const row = Number(select.dataset.row);
+    const picked = (saved.pairs[n] || []).slice();
+    picked[row] = select.value === '' ? null : Number(select.value);
+    saved.pairs[n] = picked;
+    store();
+    paintPairs(n, false);
+    paint();
+  });
+
   board.addEventListener('click', event => {
+    const pairsCheck = event.target.closest('.sc-pairs-check');
+    if (pairsCheck) {
+      paintPairs(Number(pairsCheck.dataset.n), true);
+      paint();
+      return;
+    }
     const choice = event.target.closest('.sc-choice');
     if (choice) {
       const n = Number(choice.dataset.n);
@@ -310,7 +402,14 @@
       lesson.qs.forEach(item => {
         index += 1;
         lines.push(index + '. ' + item.q.replace(/<[^>]+>/g, ''));
-        if (item.t === 'mc') {
+        if (item.t === 'match') {
+          const picked = saved.pairs[index] || [];
+          item.pairs.forEach((pair, row) => {
+            const value = picked[row];
+            lines.push('   ' + pair[0] + ' -> ' +
+              (typeof value === 'number' ? item.pairs[value][1] + (value === row ? ' (right)' : ' (wrong)') : '[not matched]'));
+          });
+        } else if (item.t === 'mc') {
           const pick = saved.picks[index];
           lines.push(typeof pick === 'number'
             ? 'Chose: ' + item.options[pick] + (pick === item.c ? ' (right)' : ' (wrong — ' + item.options[item.c] + ')')
@@ -335,7 +434,7 @@
 
   document.getElementById('sc-clear').addEventListener('click', () => {
     if (!window.confirm('Clear every answer on this page?')) return;
-    saved = { written: {}, marks: {}, picks: {} };
+    saved = { written: {}, marks: {}, picks: {}, pairs: {} };
     store();
     board.querySelectorAll('.sc-write').forEach(field => {
       field.value = '';
@@ -348,6 +447,7 @@
     board.querySelectorAll('.sc-q').forEach(card => {
       card.classList.remove('needs');
       if (card.dataset.type === 'mc') paintChoice(Number(card.dataset.n));
+      if (card.dataset.type === 'match') paintPairs(Number(card.dataset.n), false);
     });
     paint();
   });

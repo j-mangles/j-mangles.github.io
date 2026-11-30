@@ -29,6 +29,15 @@ window.CellsReviewBank = [
     options: ['Chitin', 'Cellulose', 'Protein', 'Starch'],
     c: 1,
     why: 'Plant cell walls are made of cellulose. Fungi also have cell walls, but theirs are made of chitin.' },
+  { t: 'match', q: 'Match each plant cell part to what it does.',
+    pairs: [
+      ['Cell wall', 'Gives the cell its shape and holds it rigid'],
+      ['Chloroplast', 'Carries out photosynthesis'],
+      ['Central vacuole', 'Stores water and keeps the cell firm'],
+      ['Nucleus', 'Holds the DNA and controls the cell'],
+      ['Cell membrane', 'Controls what enters and leaves the cell'],
+      ['Cytoplasm', 'The jelly-like fluid the organelles sit in']
+    ] },
   { t: 'write', q: 'A plant is left in a dark closet for two weeks. It turns pale and stops growing. Explain what has happened, using chloroplasts and photosynthesis.',
     a: '<p>Photosynthesis needs light. In the dark the chloroplasts cannot make glucose, so the plant runs out of the sugar it needs for energy and growth. The chlorophyll in the leaves also breaks down without being replaced, which is why the colour fades.</p>' },
   { t: 'mc', q: 'A houseplant that has not been watered for a week is drooping. What is happening in its cells?',
@@ -45,6 +54,15 @@ window.CellsReviewBank = [
     options: ['Endoplasmic reticulum', 'Golgi apparatus', 'Mitochondrion', 'Vacuole'],
     c: 1,
     why: 'The Golgi apparatus is a stack of separate sacs. The endoplasmic reticulum is one folded, connected network spreading out from the nucleus.' },
+  { t: 'match', q: 'Match each organelle to its job.',
+    pairs: [
+      ['Nucleus', 'Holds the DNA and controls the cell'],
+      ['Mitochondrion', 'Releases usable energy from glucose'],
+      ['Cell membrane', 'Controls what enters and leaves'],
+      ['Golgi apparatus', 'Packages materials and ships them out'],
+      ['Rough endoplasmic reticulum', 'Moves materials around and carries ribosomes'],
+      ['Lysosome', 'Breaks down waste and worn-out parts']
+    ] },
   { t: 'write', q: 'A muscle cell contains far more mitochondria than a skin cell. Explain why that makes sense.',
     a: '<p>Muscle cells contract, which takes a lot of energy. More mitochondria means more cellular respiration happening at once, so the cell can release the energy it needs. A skin cell does far less work, so it needs fewer.</p>' },
   { t: 'mc', q: 'Which organelle would a cell be unable to survive without if it needed to release energy from glucose?',
@@ -61,6 +79,14 @@ window.CellsReviewBank = [
     why: 'Active transport pushes particles from low concentration to high, against the direction they would drift on their own, so it costs ATP. Both kinds of diffusion go with the difference and are free.' },
   { t: 'write', q: 'Name the three types of passive transport and explain how each one moves material.',
     a: '<ul><li><b>Simple diffusion</b> — particles pass straight through the membrane, high concentration to low.</li><li><b>Facilitated diffusion</b> — particles that cannot cross on their own pass through a protein channel, still high to low.</li><li><b>Osmosis</b> — water moves across the membrane, from where there is more water to where there is less.</li></ul>' },
+  { t: 'match', q: 'Match each transport term to what it means.',
+    pairs: [
+      ['Simple diffusion', 'Particles pass straight through, high concentration to low'],
+      ['Facilitated diffusion', 'Particles pass through a protein channel, high to low'],
+      ['Osmosis', 'Water crosses toward the side with less water'],
+      ['Active transport', 'The cell spends energy to move particles low to high'],
+      ['Selectively permeable', 'Lets some substances through and blocks others']
+    ] },
   { t: 'write', q: 'Use this diagram to explain which way the water moves and why.',
     img: { src: 'img/osmosis.jpg', cap: 'Osmosis: water moves across the membrane toward the side with more dissolved solute. Image from the lesson slides.' },
     a: '<p>Water moves toward the side with more dissolved solute, because that side has less water. Water keeps crossing the membrane until the concentration is even on both sides. The solute particles are too large to cross, so only the water moves.</p>' },
@@ -137,6 +163,13 @@ window.CellsReviewBank = [
   { t: 'write', q: 'Use the heart to show three of the levels of organization in order.',
     img: { src: 'img/organs.jpg', cap: 'Three organs: lungs, liver and heart. NIAID NIH BioArt, public domain.' },
     a: '<p>Muscle cells are the cells. Many of them together make muscle tissue. That tissue, with other tissues, makes the heart, which is an organ. The heart together with the blood vessels and blood makes the circulatory system, and all the systems together make the organism.</p>' },
+  { t: 'match', q: 'Match each type of animal tissue to its function.',
+    pairs: [
+      ['Connective', 'Supports, joins and protects other tissues'],
+      ['Epithelial', 'Covers and lines surfaces, inside and out'],
+      ['Muscle', 'Contracts to produce movement'],
+      ['Nervous', 'Carries electrical signals around the body']
+    ] },
   { t: 'mc', q: 'Which of these is the best example of homeostasis?',
     options: ['A plant growing toward a window', 'Shivering when you are cold, until your temperature comes back up', 'A cell dividing to replace a damaged one', 'Food being broken down in the stomach'],
     c: 1,
@@ -157,6 +190,14 @@ window.CellsReviewBank = [
     options: ['The brain and the spinal cord', 'The brain and the nerves in the arms and legs', 'The spinal cord and the skin', 'All the nerves in the body'],
     c: 0,
     why: 'The brain and spinal cord form the central nervous system, where signals are processed. The nerves running through the rest of the body are the peripheral nervous system.' },
+  { t: 'match', q: 'Match each body system to its major organs.',
+    pairs: [
+      ['Digestive', 'Stomach, small intestine, large intestine'],
+      ['Respiratory', 'Trachea, bronchi, lungs'],
+      ['Nervous', 'Brain, spinal cord, nerves'],
+      ['Circulatory', 'Heart, blood vessels, blood'],
+      ['Integumentary', 'Skin, hair, nails']
+    ] },
   { t: 'write', q: 'This is a slice through human skin. Name three jobs the integumentary system does.',
     img: { src: 'img/skin.jpg', cap: 'A slice through human skin. Don Bliss, National Cancer Institute, public domain.' },
     a: '<p>It keeps pathogens and water out, it senses touch, pressure and temperature, and it helps control body temperature through sweating and blood flow near the skin. It is also the largest organ of the body.</p>' }
@@ -170,6 +211,15 @@ window.CellsReviewBank = [
     why: 'The name depends on direction. Arteries carry blood away from the heart, veins bring it back, and capillaries are the tiny vessels in between.' },
   { t: 'write', q: 'Arteries usually carry oxygen-rich blood, but the pulmonary artery does not. Explain why it is still called an artery.',
     a: '<p>The name depends on direction, not on oxygen. An artery carries blood away from the heart, and the pulmonary artery carries blood from the heart to the lungs, where it picks up oxygen. The pulmonary vein then brings that oxygen-rich blood back to the heart.</p>' },
+  { t: 'match', q: 'Match each part of the blood or the circulatory system to its job.',
+    pairs: [
+      ['Plasma', 'The liquid that carries everything else'],
+      ['Red blood cells', 'Carry oxygen using hemoglobin'],
+      ['White blood cells', 'Fight infection'],
+      ['Platelets', 'Clot the blood to stop bleeding'],
+      ['Capillaries', 'Where exchange with the body\u2019s cells happens'],
+      ['Aorta', 'Carries oxygen-rich blood from the heart to the body']
+    ] },
   { t: 'mc', q: 'Capillary walls are only one cell thick. Why does that matter?',
     img: { src: 'img/capillary.jpg', cap: 'A capillary bed between an artery (red) and a vein (blue). OpenStax, CC BY.' },
     options: ['It makes blood travel faster through them', 'It lets oxygen, nutrients and wastes pass between the blood and the body’s cells', 'It keeps blood from clotting', 'It gives the capillary more strength than an artery'],

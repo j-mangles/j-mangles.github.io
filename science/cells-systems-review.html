@@ -38,6 +38,16 @@
 .sc-choice[data-verdict=correct]{border-color:var(--good);background:var(--soft)}
 .sc-choice[data-verdict=picked]{border-color:var(--bad)}
 .sc-letter{display:grid;place-items:center;flex:none;width:23px;height:23px;border-radius:50%;background:var(--soft);color:var(--accent-ink);font-size:12.5px;font-weight:700}
+.sc-match{display:grid;gap:9px}
+.sc-pair{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,1.45fr);gap:8px 12px;align-items:center}
+.sc-left{font-weight:650}
+.sc-select{width:100%;padding:8px 10px;border:1px solid var(--rule);border-radius:9px;background:var(--paper);color:var(--ink);font:inherit;font-size:14.5px}
+.sc-select[data-verdict=correct]{border-color:var(--good);background:var(--soft)}
+.sc-select[data-verdict=picked]{border-color:var(--bad)}
+.sc-right{grid-column:2;color:var(--bad);font-size:13.5px}
+.sc-right:empty{display:none}
+.sc-pairs-check{font:inherit;font-size:14px;font-weight:600;margin-top:12px;padding:6px 13px;border:1px dashed var(--rule);border-radius:980px;background:transparent;color:var(--accent-ink);cursor:pointer}
+.sc-pairs-check:hover{border-style:solid;border-color:var(--accent)}
 .sc-verdict{margin:12px 0 0;padding-top:11px;border-top:1px solid var(--rule)}
 .sc-verdict b{color:var(--good)}
 .sc-verdict[data-correct=false] b{color:var(--bad)}
@@ -75,7 +85,7 @@
 .sc-again li{margin-bottom:4px}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media print{
- .topbar,.sc-tools,.sc-back,.sc-show,.sc-mark,.sc-ans,.sc-verdict,.sc-finish,footer.site,.sc-progress{display:none!important}
+ .topbar,.sc-tools,.sc-back,.sc-show,.sc-mark,.sc-ans,.sc-verdict,.sc-finish,.sc-pairs-check,footer.site,.sc-progress{display:none!important}
  .sc-fig img,.sc-fig svg{max-width:300px}
  .sc-write{display:none}
  .sc-paper{display:block;min-height:3.2em;border-bottom:1px solid #bbb}
@@ -90,7 +100,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <a class="sc-back" href="./#cells">&larr; Back to Cells and Systems</a>
   <h1>Cells and Systems Unit Review</h1>
   <p class="meta">Grade 8 Science · every lesson in the unit · <span id="sc-total"></span> questions, <span id="sc-mix"></span></p>
-  <p class="lede">Work through the unit one lesson at a time. Multiple choice tells you right away whether you had it. For the written questions, answer in full sentences first and only then compare with the answer and mark yourself. Anything you get wrong or mark for another look is collected at the bottom of the page.</p>
+  <p class="lede">Work through the unit one lesson at a time. Multiple choice and matching tell you right away whether you had it. For the written questions, answer in full sentences first and only then compare with the answer and mark yourself. Anything you get wrong or mark for another look is collected at the bottom of the page.</p>
   <div class="sc-tools" id="sc-tools" aria-label="Choose a lesson">
     <button type="button" data-lesson="all" aria-pressed="true">All lessons</button>
     <button type="button" data-lesson="theory" aria-pressed="false">1</button>
@@ -114,8 +124,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <section class="sc-summary" id="sc-summary" hidden></section>
 </main>
 <footer class="site"><div class="wrap">Mr. Mangles' Class · École Edward Schreyer School · 2026–27</div></footer>
-<script src="label-practice-data.js?v=20261130f"></script>
-<script src="cells-systems-review-data.js?v=20261130f"></script>
-<script src="cells-systems-review.js?v=20261130f"></script>
+<script src="label-practice-data.js?v=20261130g"></script>
+<script src="cells-systems-review-data.js?v=20261130g"></script>
+<script src="cells-systems-review.js?v=20261130g"></script>
 </body>
 </html>
