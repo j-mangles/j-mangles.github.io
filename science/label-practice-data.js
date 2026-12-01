@@ -46,27 +46,27 @@
       'fill="#DCEBF7" stroke="' + INK + '" stroke-width="9"/>' +
     '<path d="M76 236C76 138 160 72 302 66c142-6 260 60 264 170 4 110-102 180-256 180C168 416 76 338 76 236Z" ' +
       'fill="none" stroke="' + INK + '" stroke-width="2" opacity=".45"/>' +
-    // smooth endoplasmic reticulum
+    // smooth endoplasmic reticulum, tucked inside the membrane
     '<g fill="none" stroke="#6FB7DD" stroke-width="11" stroke-linecap="round">' +
-      '<path d="M404 96q44 -30 86 -8t72 6"/><path d="M410 124q46 -28 88 -6t62 10"/>' +
+      '<path d="M372 104q34 -24 68 -6"/><path d="M366 128q36 -24 74 -4"/><path d="M364 152q34 -22 70 -4"/>' +
     '</g>' +
-    // rough endoplasmic reticulum
-    '<g fill="none" stroke="#9C6FB8" stroke-width="10" stroke-linecap="round">' +
-      '<path d="M352 136c28 20 24 54 2 70s-26 48 2 66"/>' +
-      '<path d="M382 154c28 20 24 54 2 70s-26 48 2 66"/>' +
-      '<path d="M146 168c-24 22 -20 52 0 68s-20 48 4 62"/>' +
+    // rough endoplasmic reticulum: folded cisternae wrapped around the nucleus
+    '<g fill="none" stroke="#9C6FB8" stroke-width="9" stroke-linecap="round">' +
+      '<path d="M348 158q40 54 0 108"/>' +
+      '<path d="M372 146q52 66 0 132"/>' +
+      '<path d="M396 136q64 78 0 156"/>' +
     '</g>' +
-    dots([[352, 140], [356, 176], [354, 212], [358, 248], [382, 158], [386, 194], [384, 230], [388, 266],
-          [146, 172], [142, 206], [146, 240], [150, 274]], '#4A3B63') +
+    dots([[352, 170], [362, 196], [362, 224], [352, 250], [376, 160], [390, 196], [390, 230], [376, 262],
+          [400, 150], [416, 196], [416, 234], [400, 276]], '#4A3B63') +
     // Golgi apparatus
     '<g fill="none" stroke="#EE8A52" stroke-width="11" stroke-linecap="round">' +
       '<path d="M418 290q52 -26 104 -8"/><path d="M424 312q50 -25 98 -8"/><path d="M432 334q46 -23 90 -8"/>' +
     '</g>' +
     '<g fill="#EE8A52"><circle cx="534" cy="356" r="9"/><circle cx="406" cy="276" r="8"/></g>' +
     // vacuoles
-    '<g fill="#79C27E" stroke="#3F7F4B" stroke-width="3">' +
-      '<ellipse cx="124" cy="166" rx="36" ry="23"/><ellipse cx="300" cy="104" rx="32" ry="21"/>' +
-      '<ellipse cx="248" cy="358" rx="34" ry="22"/><ellipse cx="540" cy="212" rx="27" ry="19"/>' +
+    '<g fill="#CFEBD2" stroke="#3F7F4B" stroke-width="4">' +
+      '<ellipse cx="124" cy="166" rx="36" ry="23"/><ellipse cx="300" cy="100" rx="32" ry="21"/>' +
+      '<ellipse cx="156" cy="258" rx="30" ry="20"/><ellipse cx="470" cy="300" rx="28" ry="19"/>' +
     '</g>' +
     // mitochondria
     mito(474, 208, 54, 27, '#E8614D', '#8E3528') +
@@ -75,8 +75,8 @@
     // lysosome and centrosome
     '<circle cx="196" cy="300" r="16" fill="#C05CB0" stroke="#7E3574" stroke-width="3"/>' +
     '<g stroke="#3C6FD1" stroke-width="4" stroke-linecap="round">' +
-      '<circle cx="330" cy="156" r="9" fill="#3C6FD1"/>' +
-      '<path d="M330 139v-12M330 173v12M313 156h-12M347 156h12M318 144l-9-9M342 168l9 9M342 144l9-9M318 168l-9 9"/>' +
+      '<circle cx="232" cy="330" r="9" fill="#3C6FD1"/>' +
+      '<path d="M232 313v-12M232 347v12M215 330h-12M249 330h12M220 318l-9-9M244 342l9 9M244 318l9-9M220 342l-9 9"/>' +
     '</g>' +
     // free ribosomes
     dots([[96, 252], [108, 262], [92, 272], [118, 248], [316, 404], [330, 414], [344, 402], [320, 392],
@@ -110,7 +110,7 @@
     // chloroplasts
     chloroplast(330, 166, 44, 25) +
     chloroplast(332, 376, 44, 25) +
-    chloroplast(186, 408, 42, 22) +
+    chloroplast(152, 386, 42, 22) +
     // mitochondria
     mito(336, 86, 48, 24, '#E8A07A', '#A4582F') +
     mito(500, 262, 44, 23, '#E8A07A', '#A4582F') +
@@ -122,25 +122,43 @@
     '<circle cx="446" cy="194" r="32" fill="#6B4E9B" stroke="#4A3375" stroke-width="3"/>';
 
   /* ----------------------------------------------------------------- heart */
+  function flowBox(x, y, fill, text) {
+    const body = text
+      ? '<text x="' + (x + 76) + '" y="' + (y + 30) + '" text-anchor="middle" font-size="19" font-weight="700" fill="' + INK + '">' + text + '</text>'
+      : '';
+    return '<g><rect x="' + x + '" y="' + y + '" width="152" height="46" rx="10" fill="' + fill +
+      '" stroke="' + INK + '" stroke-width="3"/>' + body + '</g>';
+  }
+
   const heart =
-    '<g fill="none" stroke-linecap="round">' +
-      '<path d="M188 120V16" stroke="' + DEOXY + '" stroke-width="30"/>' +
-      '<path d="M168 300q-18 50 -26 92" stroke="' + DEOXY + '" stroke-width="26"/>' +
-      '<path d="M250 118q-16 -58 -76 -72 -34 -8 -58 6" stroke="' + DEOXY + '" stroke-width="26"/>' +
-      '<path d="M312 108q10 -56 68 -62 48 -5 62 36 12 38 6 112" stroke="' + OXY + '" stroke-width="28"/>' +
-      '<path d="M372 140q44 -12 86 -4" stroke="' + OXY + '" stroke-width="18"/>' +
-      '<path d="M372 168q44 4 84 22" stroke="' + OXY + '" stroke-width="18"/>' +
+    '<defs><marker id="flowhead" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">' +
+      '<path d="M0 0L10 5L0 10z" fill="' + INK + '"/></marker></defs>' +
+    '<rect x="26" y="88" width="186" height="296" rx="16" fill="' + DEOXY + '" opacity=".10"/>' +
+    '<rect x="348" y="88" width="186" height="296" rx="16" fill="' + OXY + '" opacity=".10"/>' +
+    '<text x="119" y="80" text-anchor="middle" font-size="17" font-weight="700" fill="' + DEOXY + '">RIGHT SIDE</text>' +
+    '<text x="441" y="80" text-anchor="middle" font-size="17" font-weight="700" fill="' + OXY + '">LEFT SIDE</text>' +
+    '<g fill="none" stroke="' + INK + '" stroke-width="4" marker-end="url(#flowhead)">' +
+      // up the right side of the heart
+      '<path d="M119 322v-26"/><path d="M119 242v-26"/><path d="M119 162v-16"/>' +
+      // out to the lungs and back
+      '<path d="M195 112C216 72 226 62 236 58"/>' +
+      '<path d="M326 58C358 72 380 80 398 92"/>' +
+      // down the left side of the heart
+      '<path d="M441 146v16"/><path d="M441 216v26"/><path d="M441 296v26"/>' +
+      // out to the body and back
+      '<path d="M441 376C441 418 404 446 364 450"/>' +
+      '<path d="M196 450C150 448 119 424 119 378"/>' +
     '</g>' +
-    '<path d="M150 104c-40 24 -54 96 -24 168 26 62 96 100 148 76 62 -28 100 -112 86 -186 -10 -52 -58 -78 -112 -66 -34 8 -66 -10 -98 8z" ' +
-      'fill="#F3DCDC" stroke="' + INK + '" stroke-width="6"/>' +
-    '<ellipse cx="202" cy="158" rx="48" ry="36" fill="' + DEOXY + '" opacity=".45" stroke="' + INK + '" stroke-width="3"/>' +
-    '<ellipse cx="196" cy="262" rx="52" ry="60" fill="' + DEOXY + '" opacity=".45" stroke="' + INK + '" stroke-width="3"/>' +
-    '<ellipse cx="318" cy="156" rx="44" ry="34" fill="' + OXY + '" opacity=".45" stroke="' + INK + '" stroke-width="3"/>' +
-    '<ellipse cx="310" cy="258" rx="48" ry="62" fill="' + OXY + '" opacity=".45" stroke="' + INK + '" stroke-width="3"/>' +
-    '<path d="M256 112q8 110 -2 212" fill="none" stroke="' + INK + '" stroke-width="6" opacity=".75"/>' +
-    '<g fill="#fff" stroke="' + INK + '" stroke-width="2.5">' +
-      '<path d="M178 198l14 12 14 -12z"/><path d="M296 196l14 12 14 -12z"/>' +
-    '</g>';
+    flowBox(204, 10, '#EDE8F6', 'LUNGS') +
+    flowBox(204, 428, '#EDE8F6', 'BODY') +
+    flowBox(43, 326, '#DCE6F8', '') +
+    flowBox(43, 246, '#DCE6F8', '') +
+    flowBox(43, 166, '#DCE6F8', '') +
+    flowBox(43, 96, '#DCE6F8', '') +
+    flowBox(365, 96, '#F8DEDE', '') +
+    flowBox(365, 166, '#F8DEDE', '') +
+    flowBox(365, 246, '#F8DEDE', '') +
+    flowBox(365, 326, '#F8DEDE', '');
 
   g.LabelPractice = [
     {
@@ -151,17 +169,17 @@
       svg: animal,
       parts: [
         { x: 302, y: 54, label: 'Cell membrane' },
-        { x: 170, y: 404, label: 'Cytoplasm' },
+        { x: 110, y: 372, label: 'Cytoplasm' },
         { x: 288, y: 250, label: 'Nucleus' },
         { x: 234, y: 192, label: 'Nucleolus' },
         { x: 250, y: 118, label: 'Nuclear membrane' },
         { x: 474, y: 208, label: 'Mitochondrion' },
-        { x: 368, y: 196, label: 'Rough endoplasmic reticulum' },
-        { x: 492, y: 100, label: 'Smooth endoplasmic reticulum' },
+        { x: 406, y: 212, label: 'Rough endoplasmic reticulum' },
+        { x: 400, y: 112, label: 'Smooth endoplasmic reticulum' },
         { x: 470, y: 312, label: 'Golgi apparatus' },
         { x: 124, y: 166, label: 'Vacuole' },
         { x: 196, y: 300, label: 'Lysosome' },
-        { x: 330, y: 156, label: 'Centrosome' },
+        { x: 232, y: 330, label: 'Centrosome' },
         { x: 330, y: 404, label: 'Ribosomes' }
       ],
       review: [0, 2, 3, 5, 6, 8]
@@ -189,21 +207,21 @@
     },
     {
       id: 'heart',
-      name: 'Human heart',
-      hint: 'Eight parts. The heart is drawn as you would face it, so its right side is on your left. Blue is deoxygenated blood, red is oxygenated.',
-      viewBox: '0 0 520 400',
+      name: 'Blood flow through the heart',
+      hint: 'Follow the arrows. Blood comes back from the body, goes through the right side to the lungs, comes back to the left side, and is pumped out again. Blue is deoxygenated, red is oxygenated.',
+      viewBox: '0 0 560 500',
       svg: heart,
       parts: [
-        { x: 202, y: 158, label: 'Right atrium' },
-        { x: 196, y: 272, label: 'Right ventricle' },
-        { x: 318, y: 156, label: 'Left atrium' },
-        { x: 310, y: 268, label: 'Left ventricle' },
-        { x: 188, y: 46, label: 'Vena cava' },
-        { x: 150, y: 62, label: 'Pulmonary artery' },
-        { x: 418, y: 60, label: 'Aorta' },
-        { x: 446, y: 150, label: 'Pulmonary vein' }
+        { x: 119, y: 349, label: 'Vena cava' },
+        { x: 119, y: 269, label: 'Right atrium' },
+        { x: 119, y: 189, label: 'Right ventricle' },
+        { x: 119, y: 119, label: 'Pulmonary artery' },
+        { x: 441, y: 119, label: 'Pulmonary vein' },
+        { x: 441, y: 189, label: 'Left atrium' },
+        { x: 441, y: 269, label: 'Left ventricle' },
+        { x: 441, y: 349, label: 'Aorta' }
       ],
-      review: [0, 1, 2, 3, 6, 4]
+      review: [1, 2, 5, 6, 7, 0]
     }
   ];
 })(window);
