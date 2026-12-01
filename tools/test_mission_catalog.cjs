@@ -56,5 +56,5 @@ assert.ok(actual.some(item=>item.href==="../math/#prob/p2"));
 const ids=new Set(actual.map(x=>x.id));
 assert.equal(ids.size,actual.length);
 for(const item of actual)assert.ok(!/soon|future|next/i.test(item.id));
-assert.ok(!actual.some(x=>x.href==="../math/#fracops"),"Future Math units remain off the board");
+assert.ok(!actual.some(x=>x.href.startsWith("../math/#eq/")),"Future Math units remain off the board");
 console.log("Mission curriculum catalog matches all "+actual.length+" released course lessons, excluding future units.");

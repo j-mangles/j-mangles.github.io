@@ -25,9 +25,18 @@ vm.runInNewContext(fs.readFileSync(path.join(root,"computer-class","kush-investi
 vm.runInNewContext(labJs,ctx,{filename:"labs.js",timeout:3000});
 const data=win.ComputerClassData;
 assert.equal(data.version,1);
-assert.equal(data.activities.length,22);
+assert.equal(data.activities.length,23);
 assert.deepEqual([...new Set(data.activities.map(a=>a.subject))].sort(),["ct","ela","math","sci","ss"].sort());
-for(const subject of ["ct","ela","math","sci","ss"])assert.equal(data.activities.filter(a=>a.subject===subject).length,subject==="ss"?6:4);
+for(const subject of ["ct","ela","math","sci","ss"])assert.equal(data.activities.filter(a=>a.subject===subject).length,subject==="ss"?7:4);
+const harbour=data.activities.find(a=>a.id==="social-giza-field-report");
+const written=harbour.sections.flatMap(s=>s.questions).filter(q=>["text","evidence"].includes(q.type));
+assert.equal(written.length,4);
+assert.ok(written.every(q=>q.lookFor));
+const validateHarbour=written[0].reportIssue;
+assert.ok(validateHarbour("Virtual Microscope Investigation"));
+const simulatedHeader="THE MISSING STONE SHIPMENT — FIELD REPORT\r\n";
+assert.ok(validateHarbour(simulatedHeader+"My explanation: Not submitted\r\nEvidence cited: \r\nReasoning: Not submitted"));
+assert.equal(validateHarbour(simulatedHeader+"My explanation: The boat sank\r\nEvidence cited: North landing, Sledge tracks\r\nReasoning: I am testing this explanation."),"","An unsuccessful submitted theory can still be assessed");
 const qids=new Set();
 for(const activity of data.activities){
  assert.ok(activity.sections.length>=2,"At least two parts "+activity.id);
@@ -79,7 +88,7 @@ vm.runInNewContext(appJs,ctx,{filename:"app.js",timeout:3000});
 const engine=win.ComputerClassEngine;
 assert.ok(engine);
 assert.match(domRoot.innerHTML,/Computer Class/);
-assert.equal((domRoot.innerHTML.match(/class="cc-entry"/g)||[]).length,22);
+assert.equal((domRoot.innerHTML.match(/class="cc-entry"/g)||[]).length,23);
 const labQ=engine.allQuestions(data.activities[0]).find(q=>q.type==="lab");
 assert.equal(engine.answered(labQ,[]),false);
 const trials=[

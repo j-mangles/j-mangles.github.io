@@ -10,6 +10,48 @@ const O=(id,prompt,items,correct,why)=>({id,type:"order",prompt,items,correct,wh
 const E=(id,prompt,minWords,placeholder,reflectionLabel)=>({id,type:"evidence",prompt,minWords,placeholder,reflectionLabel});
 store.activities.push(
 {
+ id:"social-giza-field-report", subject:"ss", subjectName:"Social Studies", grade:"Grade 8",
+ title:"What happened at Giza Harbour?", time:"40–50 min",
+ summary:"Investigate a missing limestone shipment with a partner. Then write your own finding for the harbour overseer and explain which parts a museum could defend.",
+ lesson:"../social-studies/#egypt-l3", lessonText:"Read Lesson 3 on the pyramids",
+ focus:"Ancient Egypt · Transport technology, material evidence and historical conclusions",
+ reading:[
+  "A boatload of limestone was expected at the north landing. The builders are still waiting. An empty landing could have several explanations. What would help you decide between them?",
+  "Explore the harbour with a partner. Inspect at least three clues, including the sledge tracks, and interview two people. In the field journal, Accessible travel / site list takes you to each stop. At the tracks, compare a pull on dry sand with a pull on damp sand.",
+  "Present your findings in the journal and download the field report before closing the harbour. You can use the same report as your partner. Each of you should complete the questions in your own words."
+ ],
+ sections:[
+  {title:"Bring back the evidence", intro:"At the tracks, pull once at 0%, reset the sledge, then pull once at a setting between 30% and 50%. Both first pulls will appear in your field report.",
+   source:{href:"../social-studies/giza-harbour.html",title:"Open The Missing Stone Shipment"},
+   questions:[
+    {...E("giza-report","Import your harbour field report. What happened to the shipment?",28,"I think the shipment … . At the landing I found … . A second clue was … . Together they suggest …","Give your verdict and explain how two different clues you found support it."),
+     fileLabel:"Choose your Giza Harbour field report (.txt)",
+     lookFor:"The student accounts for the change of landing and connects two clues they actually collected. The low water explains why the crew moved. Tracks, marked blocks or the delivery entry can help establish where it unloaded. A list of clues alone leaves the reasoning unfinished.",
+     reportIssue(content){
+      if(content.split(/\r?\n/,1)[0].trim()!=="THE MISSING STONE SHIPMENT — FIELD REPORT")
+       return "Choose the .txt file downloaded from the Giza Harbour field journal.";
+      if(!/^My explanation: (?!Not submitted\s*$)\S/m.test(content)||!/^Evidence cited: \S/m.test(content)||!/^Reasoning: (?!Not submitted\s*$)\S/m.test(content))
+       return "This field report has no submitted finding yet. Present your findings in the harbour, then download and choose the new report.";
+      return "";
+     }},
+    C("giza-observe","Which sentence records something a visitor could observe at the sledge tracks?",["A crew unloaded at night to avoid the overseer.","Paired grooves run from the southern ramp up the road.","The workers who made the grooves were in a hurry."],1,"A visitor can inspect the grooves and where they run. Timing and intentions need other evidence."),
+    {...T("giza-pulls","Compare your two first pulls. Give each water setting and distance in model units. What changed, and what did you keep the same?",18,"At 0% the block moved … units. At …% it moved … units. Both trials started … ."),
+     lookFor:"Check the two settings and distances against the field report. Both trials should start with the same block at zero distance. The student should describe which setting moved it farther in this model. Accept equivalent comparisons in their own words."}
+   ]},
+  {title:"Question the witnesses",intro:"A witness can be sincere and still have an incomplete view. Think about what each person could have seen or recorded.",questions:[
+    C("giza-check","Ipu reads his delivery entry aloud. What would give you the strongest independent check on his entry?",["Ask him to read the entry a second time.","Ask someone to copy the entry onto a fresh sheet.","Inspect the blocks at the recorded berth and compare their number and marks with the entry."],2,"Checking the cargo tests the written record against a different kind of evidence. Two copies can repeat the same mistake."),
+    {...T("giza-rival","Choose a different explanation for the missing shipment. Name one clue you collected and explain why it makes that explanation less likely.",18,"Someone might think … . If that were true, I would expect … . Instead, my field report says … ."),
+     lookFor:"The student names a credible alternative, such as loss on the river, and tests a prediction against a specific clue. For example, finding the matching cargo ashore weakens the loss explanation. Credit other arguments consistent with the evidence."}
+   ]},
+  {title:"Write for a museum visitor",intro:"The harbour, dialogue and delivery entry were created for this mystery. Use what you learned about transport in Lesson 3 to decide what belongs on a museum label.",questions:[
+    C("giza-route","A loaded boat has reached the riverbank. What problem does a wooden sledge solve next?",["Moving heavy stone over land from the landing to the worksite.","Finding the depth of the river before the boat docks.","Keeping a written count of the cargo at the quarry."],0,"A boat carries the stone on water. A sledge helps a crew haul the load over land."),
+    C("giza-limits","A visitor asks whether Ipu actually wrote this delivery entry in ancient Egypt. Which answer can you defend?",["Yes. Its details match the blocks in the scene.","The entry was created for the game. An ancient record with a known origin could give us historical evidence.","Its precise wording is reliable because the simulation gives Ipu a name."],1,"A reconstruction can show how a record might work. The matching props were created for the same story."),
+    {...T("giza-label","Write a two- or three-sentence museum label. Explain how boats and sledges could work together. Identify one detail invented for this case and name a real kind of evidence that could help check the wider transport claim.",26,"Stone could travel … . The game's … was imagined. Historians could look for … because … ."),
+     lookFor:"The label links a river journey to an overland haul. It identifies a fictional detail and explains what a genuine source, such as an ancient transport record or excavated harbour remains, could help establish."}
+   ]}
+ ]
+},
+{
  id:"science-microscope-evidence",subject:"sci",subjectName:"Science",grade:"Grade 8",
  title:"Microscope Field Notes: Magnification & Evidence",time:"35–40 min",
  summary:"Compare magnifications, calculate specimen size, and explain the relationship between field of view and cell detail.",

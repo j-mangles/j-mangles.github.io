@@ -12,7 +12,7 @@ assert.equal(resource.periods.length,5);
 assert.deepEqual(Array.from(resource.periods,p=>p.number),[1,2,3,4,5]);
 assert.equal(new Set(list.map(x=>x.id)).size,list.length,"All IDs unique");
 assert.equal(list.filter(x=>x.kind==="Digital assignment").length,window.ComputerClassData.activities.length);
-assert.equal(list.some(x=>x.href==="../math/#fracops"),false,"Planned fraction unit stays hidden");
+assert.equal(list.some(x=>x.href.startsWith("../math/#eq/")),false,"Planned equation unit stays hidden");
 assert.ok(list.some(x=>x.href==="../social-studies/#egypt-l1"),"Published Egypt lessons are selectable");
 assert.ok(list.some(x=>x.id==="assignment:social-nile-advantage"),"Assigned investigation is selectable");
 for(const x of list){

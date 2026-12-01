@@ -69,8 +69,9 @@ function showDirectory(){
 function inputFor(q,i){
  const id="cc-input-"+q.id,v=answers[q.id];
  if(q.type==="lab")return '<div class="cc-lab-mount" id="cc-lab-'+q.id+'">Loading investigation…</div>';
- if(q.type==="evidence")return '<div class="cc-evidence-import"><label class="cc-evidence-file-label" for="'+id+'-file">Choose a Science investigation report (.txt)</label>'+
+ if(q.type==="evidence")return '<div class="cc-evidence-import"><label class="cc-evidence-file-label" for="'+id+'-file">'+escape(q.fileLabel||"Choose a Science investigation report (.txt)")+'</label>'+
   '<input id="'+id+'-file" type="file" accept=".txt,text/plain" data-evidence-file="'+q.id+'">'+
+  '<span class="cc-evidence-note" id="'+id+'-message" role="status"></span>'+
   '<p class="cc-evidence-note">The report is read on this device and added to your assignment copy. It is not uploaded.</p>'+
   (v?.content?'<div class="cc-evidence-loaded"><p><strong>Imported:</strong> '+escape(v.fileName||"investigation.txt")+' <button type="button" class="cc-evidence-remove" data-action="clear-evidence" data-id="'+q.id+'">Remove report</button></p>'+
    '<details><summary>View imported report</summary><pre>'+escape(v.content)+'</pre></details></div>':'<p class="cc-evidence-empty">No report selected yet.</p>')+
@@ -266,17 +267,26 @@ async function importTeacherCopy(file){
 }
 async function importInvestigationReport(file,id){
  const q=getQuestion(id);if(!q||q.type!=="evidence")return;
- if(file.size>65536){status("That report is larger than 64 KB. Choose the plain-text investigation download.");return;}
- if(!/\.txt$/i.test(file.name)){status("Choose a plain-text .txt investigation report.");return;}
+ const assignment=current, draft=answers;
+ const notify=message=>{
+  const local=document.getElementById("cc-input-"+id+"-message");
+  if(local)local.textContent=message;
+  status(message);
+ };
+ if(file.size>65536){notify("That report is larger than 64 KB. Choose the plain-text investigation download.");return;}
+ if(!/\.txt$/i.test(file.name)){notify("Choose a plain-text .txt investigation report.");return;}
  try{
   const content=(await file.text()).replace(/^\uFEFF/,"");
+  if(assignment!==current||draft!==answers)return;
   if(!content.trim()||content.includes("\u0000"))throw Error("Not plain text");
+  const issue=q.reportIssue?.(content);
+  if(issue){notify(issue);return;}
   answers[id]={...(answers[id]||{}),fileName:file.name.slice(0,120),content};
   saveDraft();
   const response=document.querySelector("#cc-q-"+id+" .cc-response");if(response)response.innerHTML=inputFor(q,0);
-  updateProgress();status("Report imported on this device. Add your evidence reflection below it.");
+  updateProgress();notify("Report imported. Add your explanation below.");
   document.getElementById("cc-input-"+id)?.focus();
- }catch(e){status("Could not read that report. Choose a downloaded plain-text investigation file.");}
+ }catch(e){if(assignment===current&&draft===answers)notify("Could not read that report. Choose a downloaded plain-text investigation file.");}
 }
 function status(text){const el=document.getElementById("cc-finish-status");if(el)el.textContent=text;}
 function buildPrintReport(){

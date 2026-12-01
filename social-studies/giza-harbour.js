@@ -6,6 +6,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const state=Q.start(),player={x:4,z:0,pitch:0,moving:false},held=new Set(),touch=new Set();
 const refs=[...Q.EVIDENCE.map(x=>Object.assign({label:x.short,type:"evidence"},x)),...Q.CHARACTERS.map(x=>Object.assign({label:x.name,type:"person"},x))];
 let world=null,active=false,modal="",first=false,heading=-Math.PI/2,near=null,loaded=false,paintFallback=null,drag=null,last=0;
+const firstPulls=new Map();
 let toastTimer;
 function toast(message){
  const el=$("#toast");el.textContent=message;el.hidden=false;clearTimeout(toastTimer);
@@ -38,6 +39,7 @@ function report(){
  "Evidence cited: "+state.selected.map(id=>Q.find(id)?.name).join(", "),
  "Reasoning: "+(state.reason||"Not submitted"),
  "Sledge hauling experiment: "+(state.haulCompleted?"Completed":"Not yet completed"),
+ "First-pull trials (same block and starting point): "+(firstPulls.size?[...firstPulls].map(([water,distance])=>water+"% water setting → "+distance+" model units").join("; "):"None recorded"),
  "My field notes: "+($("#field-notes").value||"None"),
  "Historical limitation: No dialogue, cargo record or day-of-shipment event in this simulation is an original ancient source.",
  ...Q.RESEARCH.map(r=>r.title+" — "+r.url)];
@@ -51,7 +53,7 @@ $("#download-notes").onclick=()=>{
  const url=URL.createObjectURL(new Blob([report()],{type:"text/plain;charset=utf-8"}));
  const a=document.createElement("a");a.href=url;a.download="giza-stone-shipment-report.txt";document.body.appendChild(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),1500);
- $("#report-status").textContent="Downloaded. Submit via your teacher's approved classroom method.";
+ $("#report-status").textContent="Field report downloaded. You can now attach it to the individual assignment.";
 };
 function openJournal(){
  if(!active||modal)return;
@@ -76,21 +78,46 @@ function inspect(e){
   $("#dialog-actions").innerHTML="";
  };
  if(e.id==="tracks"){
-  const sledge=Q.newHaul();
+  let sledge=Q.newHaul();
+  world?.setHaulProgress?.(0);
   const html='<section class="evidence-box" id="haul-lab"><span class="tag">Playable engineering experiment · optional</span>'+
     '<h3>Help haul a limestone block</h3>'+
     '<p>Experiment with wetting the sand and pulling the sledge. Some water can reduce sliding resistance, but too much is not better. This is a <strong>qualitative game model</strong>, not a measurement from 2550 BCE.</p>'+
-    '<label for="haul-water">Water added: <strong id="haul-reading">0%</strong></label>'+
+    '<label for="haul-water">Model water setting: <strong id="haul-reading">0%</strong></label>'+
     '<input style="display:block;width:100%;accent-color:#e7c58a" id="haul-water" type="range" min="0" max="100" step="1" value="0">'+
     '<p id="haul-progress" role="status">Sledge distance: 0 / 100 units</p>'+
     '<div style="height:16px;border:1px solid #8b9f92;border-radius:8px;overflow:hidden;background:#203d3e"><div id="haul-bar" style="height:100%;width:0;background:#ddb97b"></div></div>'+
-    '<button type="button" id="haul-pull" class="btn primary" style="margin-top:12px">Pull the rope</button>'+
-    '<p id="haul-feedback" class="small">Try dry sand first. How many pulls does it take?</p>'+
+    '<div class="actions"><button type="button" id="haul-pull" class="btn primary">Pull the rope</button><button type="button" id="haul-reset" class="btn" disabled>Reset sledge to start</button></div>'+
+    '<p id="haul-feedback" class="small">Pull once on dry sand. Reset, add water, then compare the first pull from the same starting point.</p>'+
+    '<table id="haul-trials"><caption>First pull from the start</caption><thead><tr><th scope="col">Water setting</th><th scope="col">Distance in model units</th></tr></thead><tbody></tbody></table>'+
     '<p class="small"><a style="color:#efd39c" href="https://doi.org/10.1103/PhysRevLett.112.175502" target="_blank" rel="noopener noreferrer">Fall et al. (2014) — friction experiments on wet and dry sand</a></p></section>';
   $("#dialog-copy").insertAdjacentHTML("beforeend",html);
+  function showFirstPulls(){
+   const rows=$("#haul-trials tbody");rows.replaceChildren();
+   for(const [water,distance] of firstPulls){
+    const row=rows.insertRow();row.insertCell().textContent=water+"%";row.insertCell().textContent=distance;
+   }
+   if(!firstPulls.size){
+    const cell=rows.insertRow().insertCell();cell.colSpan=2;cell.textContent="Your first pull will appear here.";
+   }
+  }
+  showFirstPulls();
+  $("#haul-reset").onclick=()=>{
+   sledge=Q.newHaul();
+   $("#haul-progress").textContent="Sledge distance: 0 / 100 units";
+   $("#haul-bar").style.width="0";
+   $("#haul-pull").disabled=false;$("#haul-pull").textContent="Pull the rope";
+   $("#haul-reset").disabled=true;
+   $("#haul-feedback").textContent="Same block, back at the start. Choose another water setting and pull.";
+   world?.setHaulProgress?.(0);$("#haul-water").focus();
+  };
   $("#haul-water").oninput=e=>$("#haul-reading").textContent=e.target.value+"%";
   $("#haul-pull").onclick=()=>{
     const result=Q.haul(sledge,Number($("#haul-water").value));
+    if(sledge.pulls===1){
+     firstPulls.set(sledge.lastMoisture,result.progress);showFirstPulls();
+    }
+    $("#haul-reset").disabled=false;
     $("#haul-progress").textContent="Sledge distance: "+result.progress+" / 100 units after "+sledge.pulls+" pulls";
     $("#haul-bar").style.width=result.progress+"%";
     $("#haul-feedback").textContent=result.note;
@@ -138,9 +165,9 @@ function openVerdict(){
  if(!Q.canConclude(state)){toast("Find 3 clues and speak to 2 people first.");return;}
  $("#journal").hidden=true;
  $("#verdicts").innerHTML=Q.VERDICTS.map(v=>
-  '<label><input type="radio" name="verdict" value="'+v.id+'"><span>'+esc(v.label)+'</span></label>').join("");
+  '<label><input type="radio" name="verdict" value="'+v.id+'"'+(v.id===state.verdict?' checked':'')+'><span>'+esc(v.label)+'</span></label>').join("");
  $("#case-file").innerHTML=Q.EVIDENCE.filter(e=>state.found.includes(e.id)).map(e=>
-  '<label><input type="checkbox" name="support" value="'+e.id+'"><span>'+esc(e.name)+'</span></label>').join("");
+  '<label><input type="checkbox" name="support" value="'+e.id+'"'+(state.selected.includes(e.id)?' checked':'')+'><span>'+esc(e.name)+'</span></label>').join("");
  $("#reason").value=state.reason||"";
  $("#feedback").hidden=true;
  $("#submit-case").disabled=false;$("#submit-case").textContent="Submit explanation";
