@@ -9,7 +9,7 @@ function ring(r0,r1,a,b,y0,y1,tone,id){
  return M.solid([{p:a0,tone},{p:a1,tone},...a0.map((v,i)=>({p:[v,a0[(i+1)%4],a1[(i+1)%4],a1[i]],tone}))],id);
 }
 function paint(groups,st,o){return M.paint(groups,st,{W:o.W,H:o.H,top:12,bottom:12,s:13*o.k,sel:st.sel,tones}).html;}
-const pantheonParts=[part("portico","Portico","The columned entrance and triangular pediment contrast with the circular rotunda behind."),part("rotunda","Rotunda","Massive circular masonry walls support the dome. Niches and relieving structures are simplified here."),part("dome","Concrete dome","The ancient dome spans a huge circular hall. Its materials and thickness vary; this is not a load calculation."),part("coffer","Coffers","Five rings of 28 recessed panels articulate the inner dome and reduce material compared with a solid surface of the same depth."),part("oculus","Oculus","The open circular aperture admits daylight and rain. No glass covers it.")];
+const pantheonParts=[part("portico","Portico","The columned entrance and triangular pediment contrast with the circular rotunda behind."),part("rotunda","Rotunda","Massive circular masonry walls support the dome. Niches and relieving structures are simplified here."),part("dome","Concrete dome","The ancient dome spans a huge circular hall. Its materials and thickness vary; this is not a load calculation."),part("coffer","Coffers","Five rings of 28 recessed panels articulate the inner dome and reduce material compared with a solid surface of the same depth. The darker panels in this model mark the coffers symbolically, rather than carving their full recesses."),part("oculus","Oculus","The open circular aperture admits daylight and rain. No glass covers it.")];
 function pantheon(st,o){
  const base=[B(-37,37,-1.5,0,-32,50,"ground"),B(-24,24,0,.8,-24,48,"floor")],objs=[],n=28,vis=a=>!st.cut||Math.sin(a)<0||Math.cos(a)<0;
  for(let i=0;i<n;i++){const a=i*TAU/n,b=(i+1)*TAU/n,m=(a+b)/2;if(!vis(m))continue;if(Math.sin(m)>.90)continue;objs.push(ring(20,23,a,b,.8,22,"stone","rotunda"));}
@@ -67,10 +67,10 @@ function theatre(st,o){
  return paint([base,objs],st,o);
 }
 function bathCalc(level){if(![1,2,3].includes(level))throw Error("invalid heat");return {cold:0,warm:level*12,hot:level*22,fuel:level*3};}
-function theatreCalc(row,steep){if(![1,6,12].includes(row))throw Error("invalid row");const distance=Math.hypot(12+row*2.25,row*(steep?1.4:.85));return {distance:+distance.toFixed(1),loss:+(20*Math.log10(distance/10)).toFixed(1)};}
+function theatreCalc(row,steep){if(![1,6,12].includes(row))throw Error("invalid row");const distance=Math.hypot(12+(row-.5)*2.25,.8+(row-1)*(steep?1.4:.85));return {distance:+distance.toFixed(1),loss:+(20*Math.log10(distance/10)).toFixed(1)};}
 const models={pantheon:{parts:pantheonParts,scene:pantheon,toggles:[{key:"cut",label:"Cutaway"},{key:"dome",label:"Dome visible"}],state:{cut:true,dome:true}},baths:{parts:bathParts,scene:baths,toggles:[{key:"cut",label:"Low walls"},{key:"floor",label:"Floors visible"}],state:{cut:true,floor:false}},housing:{parts:houseParts,scene:housing,toggles:[{key:"cut",label:"Cutaway"},{key:"roof",label:"Roofs visible"},{key:"upper",label:"Upper floors visible"}],state:{cut:true,roof:false,upper:true}},theatre:{parts:theatreParts,scene:theatre,toggles:[],state:{steep:false}}};
 g.ClassicalArchitecture={models,bathCalc,theatreCalc,meta};
-if(!g.document)return;
+if(!g.document||!document.getElementById("model"))return;
 const $=id=>document.getElementById(id),esc=M.esc,key=Object.hasOwn(models,location.hash.slice(1))?location.hash.slice(1):"pantheon",d=meta[key],model=models[key];
 $("title").textContent=d.title;$("subtitle").textContent=d.subtitle;$("intro").textContent=d.intro;$("note").textContent=d.note;document.title=d.title+" · Social Studies 8";$("back").href="./#"+d.lesson;$("assignment").href="../computer-class/#"+d.assignment;
 $("tabs").innerHTML=Object.entries(meta).map(([k,v])=>'<a href="#'+k+'" '+(key===k?'aria-current="page"':'')+'>'+esc(v.title)+'</a>').join("");
