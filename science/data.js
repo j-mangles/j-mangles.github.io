@@ -315,12 +315,12 @@ window.HUB = {
        big:"The heart pumps blood through arteries, capillaries and veins to deliver oxygen and nutrients and carry away wastes.",
        notes:[
          "The heart has four muscular chambers. The sinoatrial node (pacemaker) sends the electrical signal for each beat.",
-         "Arteries carry oxygenated blood away from the heart. Veins carry deoxygenated blood toward it. Capillaries are tiny vessels where gases, nutrients and wastes are exchanged with cells.",
-         "Exception: the pulmonary artery carries deoxygenated blood to the lungs, and the pulmonary vein carries oxygenated blood back. Artery and vein describe direction, not oxygen.",
+         "Arteries carry blood away from the heart; veins carry blood toward the heart. In the body (systemic) circuit, arteries usually carry oxygen-rich blood and veins carry oxygen-poor blood. Capillaries are tiny vessels where gases, nutrients and wastes are exchanged with cells.",
+         "In the lung (pulmonary) circuit, the pulmonary arteries carry oxygen-poor blood from the heart to the lungs and the pulmonary veins carry oxygen-rich blood back to the heart. Artery and vein describe direction, not oxygen content.",
          "Aorta: heart to body. Vena cava: body to heart.",
          "In the heart-rate graph, resting is about 72 beats per minute, jogging pushes it to about 140, and it returns to resting about 5–6 minutes after stopping. That return is homeostasis.",
          "Blood is about 55% plasma (the liquid), 44% red blood cells (carry oxygen with hemoglobin), and under 1% each of white blood cells (fight infection) and platelets (clot wounds).",
-         "Red blood cells have no nucleus, so they can squeeze through capillaries, but they only last about 120 days."
+         "Mature human red blood cells have no nucleus and have a flexible, biconcave shape that helps them pass through narrow capillaries. They typically circulate for about 120 days."
        ],
        terms:[["Artery","Carries blood away from the heart."],["Vein","Carries blood toward the heart."],["Capillary","Tiny vessel where exchange with cells happens."],["Hemoglobin","Protein in red blood cells that carries oxygen and makes blood red."],["Plasma","The liquid part of blood."]],
        work:"Systems booklet, Topic 7: Blood Vessels, Blood Flow, the heart-rate graph and the red blood cell reading. Then the Systems Review.",
