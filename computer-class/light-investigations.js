@@ -6,7 +6,7 @@ const C=(id,prompt,options,correct,why)=>({id,type:"choice",prompt,options,corre
 const N=(id,prompt,answer,why,tolerance=.01)=>({id,type:"number",prompt,answer,why,tolerance});
 const T=(id,prompt,minWords,placeholder)=>({id,type:"text",prompt,minWords,placeholder});
 const E=(id,prompt,fileLabel,reflectionLabel,minWords)=>({id,type:"evidence",prompt,fileLabel,reflectionLabel,minWords,placeholder:"Use your recorded results..."});
-const S=(title,intro,questions,lesson,linkTitle)=>({title,intro,questions,...(lesson?{source:{href:base+lesson,title:linkTitle}}:{})});
+const S=(title,intro,questions,lesson,linkTitle)=>({title,intro,questions,...(lesson?{source:{href:lesson==="unit"?"../science/#light":base+lesson,title:linkTitle}}:{})});
 function add(id,title,time,summary,lesson,focus,reading,sections){list.push({id:"science-light-"+id,subject:"sci",subjectName:"Science",grade:"Grade 8",title,time,summary,lesson:base+lesson,lessonText:"Read related science lesson",focus:"Solar Energy and Light · "+focus,reading,sections});}
 add("transfer","Light investigation 01 · Where did the energy go?","50 min","Investigate energy conservation, useful outputs and potential-to-kinetic transformations.","u3t1-energy","Energy transfer and conservation",[
  "Energy is transferred and transformed, rather than created or destroyed. A device may transfer some energy in a useful way while other energy spreads into its surroundings. Useful output depends on the intended task.",
@@ -35,7 +35,7 @@ add("albedo","Light investigation 02 · Snow, grass and pavement","45 min","Use 
  S("Collect evidence · 17 min","Open the light unit's Solar Spectrum & Albedo Explorer and select Sunlight and albedo. Test 20%, 40%, 70% and 90% with 100 incoming units. Record reflected and absorbed units for every trial in your written response.",[
  T("la-table","Record four rows using this format: albedo | incoming | reflected | absorbed. Identify the controlled variable.",20,"20% | 100 | ..."),
  N("la-diff","How many more units are absorbed at 20% than at 70% albedo?",50,"80 − 30 = 50 units."),
- T("la-pattern","Explain the pattern using the recorded results. Does the model provide actual temperature measurements?",24,"As albedo increases...")],"u3t1-budget","Open light lesson and use unit-level Albedo Explorer"),
+ T("la-pattern","Explain the pattern using the recorded results. Does the model provide actual temperature measurements?",24,"As albedo increases...")],"unit","Open Solar Spectrum & Albedo Explorer"),
  S("Apply to Manitoba · 10 min","Consider seasonal snow cover and darker ground.",[
  C("la-feedback","If snow melts and exposes darker ground, what can happen to absorbed sunlight, other things equal?",["It increases.","It must decrease.","It becomes zero."],0,"Lower albedo can increase absorption."),
  T("la-limit","Explain why surface temperature also depends on factors besides albedo. Name two such factors and describe one control for a fair heating experiment.",26,"Wind...")]),
@@ -85,7 +85,7 @@ add("spectrum","Light investigation 05 · Beyond the visible","45 min","Compare 
  S("Explore the spectrum · 17 min","Open the Solar Spectrum & Albedo Explorer and select Electromagnetic spectrum. Compare radio with visible, infrared with ultraviolet, and ultraviolet with X-ray. Record wavelength, frequency and photon energy comparisons for all three pairs.",[
  T("ls-table","Record the three pairs with the direction of each comparison: wavelength, frequency and photon energy. Include one application for each pair.",35,"Radio vs visible..."),
  C("ls-wave","If a band has shorter wavelength than visible light in vacuum, its frequency is generally...",["Lower","Higher","Identical"],1,"For electromagnetic waves in vacuum, wavelength and frequency are inversely related."),
- T("ls-use","Explain how two applications depend on different radiation bands, using evidence from the explorer.",25,"Thermal cameras...")],"u3t3-em","Open spectrum lesson and use unit-level Spectrum Explorer"),
+ T("ls-use","Explain how two applications depend on different radiation bands, using evidence from the explorer.",25,"Thermal cameras...")],"unit","Open Solar Spectrum & Albedo Explorer"),
  S("Sun safety · 10 min","Apply the ideas to a bright winter day.",[
  C("ls-safe","Which is a sensible sun-safety practice outdoors?",["Look directly at the Sun to judge intensity.","Use shade, protective clothing and appropriate sunscreen.","Assume UV is absent when it is cold."],1,"UV exposure can occur even when temperatures are low."),
  T("ls-snow","Explain why snowy conditions do not automatically eliminate UV exposure. Describe two appropriate protective choices.",22,"Snow may reflect...")]),
