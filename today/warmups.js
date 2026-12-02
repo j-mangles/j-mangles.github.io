@@ -424,6 +424,300 @@
   ]
 ]) resources.set(href, item);
 
+  // Prepared for upcoming units; the classroom catalogue still controls release.
+  for (const [href, item] of [
+  [
+    "../science/#matter/states",
+    {
+      "recall": "Name two properties of matter.",
+      "caption": "Illustrative particle models",
+      "evidence": [
+        "A: closely packed particles vibrating in place",
+        "B: close particles sliding past one another",
+        "C: widely spaced particles moving freely"
+      ],
+      "interpret": "Match the models to solid, liquid and gas. Which is easiest to compress and why?",
+      "answer": "Matter has mass and occupies space. A is solid, B liquid, C gas. Gas has the most empty space between particles, so it compresses most readily."
+    }
+  ],
+  [
+    "../science/#matter/density",
+    {
+      "recall": "Write the equation for density.",
+      "caption": "Simulated measurements",
+      "evidence": [
+        "Block A: 48 g, 60 cm³",
+        "Block B: 75 g, 25 cm³",
+        "Fresh water: 1.00 g/cm³"
+      ],
+      "interpret": "Calculate both densities. Predict which block floats in fresh water.",
+      "answer": "Density = mass ÷ volume. A = 0.80 g/cm³ and floats; B = 3.00 g/cm³ and sinks, assuming ordinary solid blocks."
+    }
+  ],
+  [
+    "../science/#matter/lab",
+    {
+      "recall": "How do you measure the volume of an irregular solid?",
+      "caption": "Simulated lab readings",
+      "evidence": [
+        "Dry rock mass: 42 g",
+        "Cylinder before: 50 mL",
+        "Cylinder after: 65 mL"
+      ],
+      "interpret": "Find the rock's volume and density. Why should the rock be weighed dry?",
+      "answer": "Subtract water readings: 15 mL = 15 cm³. Density = 42 ÷ 15 = 2.80 g/cm³. Extra water would increase the measured mass."
+    }
+  ],
+  [
+    "../science/#matter/viscosity",
+    {
+      "recall": "What does viscosity measure?",
+      "caption": "Simulated flow trial (same ramp and temperature)",
+      "evidence": [
+        "Water: 2 s",
+        "Cooking oil: 5 s",
+        "Syrup: 18 s"
+      ],
+      "interpret": "Which liquid has the greatest resistance to flow? What would you control when comparing warm and cool syrup?",
+      "answer": "Viscosity is resistance to flow. Syrup took longest under these conditions. Control amount, ramp angle, surface and syrup type."
+    }
+  ],
+  [
+    "../science/#matter/temperature",
+    {
+      "recall": "What usually happens to particle motion when a substance warms?",
+      "caption": "Simulated sealed flexible container",
+      "evidence": [
+        "Cool: 60 g, 50 mL",
+        "Warm: 60 g, 55 mL"
+      ],
+      "interpret": "Calculate both densities. Explain why density changes even though mass does not.",
+      "answer": "Particles generally move faster when warmed. Cool density = 1.20 g/mL; warm density ≈ 1.09 g/mL. The same mass occupies more volume."
+    }
+  ],
+  [
+    "../science/#matter/pressure",
+    {
+      "recall": "Why are gases more compressible than liquids?",
+      "caption": "Illustrative capped syringe test",
+      "evidence": [
+        "Air: plunger moves inward noticeably",
+        "Water: plunger barely moves"
+      ],
+      "interpret": "Which sample has more space between particles? What happens to the trapped air pressure as volume decreases at constant temperature?",
+      "answer": "Gas has more space between particles. Squeezing the air into a smaller volume increases pressure because particles collide with the walls more frequently."
+    }
+  ],
+  [
+    "../science/#matter/phase",
+    {
+      "recall": "What is melting?",
+      "caption": "Idealized heating curve for pure ice at normal pressure",
+      "evidence": [
+        "Start: −10°C",
+        "After heating: 0°C",
+        "During melting: 0°C",
+        "After all ice melts: 12°C"
+      ],
+      "interpret": "Why does temperature remain at 0°C while energy is still entering the sample?",
+      "answer": "Melting is a solid becoming liquid. Energy goes into overcoming attractions between particles during the phase change rather than increasing average kinetic energy."
+    }
+  ],
+  [
+    "../science/#matter/water",
+    {
+      "recall": "Why does ice float on liquid water?",
+      "caption": "Illustrative density values near freezing",
+      "evidence": [
+        "Ice: 0.92 g/cm³",
+        "Liquid water: about 1.00 g/cm³",
+        "Lake in winter: ice above liquid water"
+      ],
+      "interpret": "Explain why the ice layer forms at the surface and how that can help aquatic organisms.",
+      "answer": "Ice is less dense than liquid water, so it floats. Surface ice can insulate liquid water below, helping some aquatic organisms survive winter."
+    }
+  ],
+  [
+    "../social-studies/#greece-l1",
+    {
+      "recall": "What is a polis?",
+      "caption": "Illustrative settlement options",
+      "evidence": [
+        "Mountain valley: farmland, difficult land travel",
+        "Coastal harbour: trade routes, limited farmland"
+      ],
+      "interpret": "Explain how geography could encourage independent communities and also connect them.",
+      "answer": "A polis is an independent city-state and surrounding land. Mountains hinder travel and encourage local government; harbours support trade and exchange."
+    }
+  ],
+  [
+    "../social-studies/#greece-l2",
+    {
+      "recall": "What can archaeology tell us about the past?",
+      "caption": "Adapted evidence comparison",
+      "evidence": [
+        "Excavated ruins at Troy",
+        "Later epic about a Trojan war",
+        "No inscription naming the epic's heroes in this evidence"
+      ],
+      "interpret": "Which claim is better supported: Troy was a real place, or every event in the epic happened?",
+      "answer": "Ruins support the existence of a settlement. Later literary accounts may preserve memories, but the evidence does not verify every event or character."
+    }
+  ],
+  [
+    "../social-studies/#greece-l3",
+    {
+      "recall": "Name one shared Greek religious or cultural tradition.",
+      "caption": "Adapted festival evidence",
+      "evidence": [
+        "Athletes from multiple poleis",
+        "Religious offerings to Zeus",
+        "Competition for honour"
+      ],
+      "interpret": "How could a shared festival connect independent city-states without making them a single country?",
+      "answer": "The Olympic festival is one example. Shared rituals and competitions created cultural links even when poleis retained separate governments."
+    }
+  ],
+  [
+    "../social-studies/#greece-l4",
+    {
+      "recall": "Who were the helots?",
+      "caption": "Simplified Spartan society",
+      "evidence": [
+        "Full male citizens: military training and political rights",
+        "Helots: compelled agricultural labour",
+        "Other free residents: trade and crafts, limited rights"
+      ],
+      "interpret": "Explain how the labour system supported Spartan military life.",
+      "answer": "Helots were an unfree population compelled to work. Their agricultural production supported the citizen class and its military training."
+    }
+  ],
+  [
+    "../social-studies/#greece-l5",
+    {
+      "recall": "What is direct democracy?",
+      "caption": "Simplified Athenian participation rules",
+      "evidence": [
+        "Male citizens: eligible for Assembly",
+        "Women, enslaved people and resident foreigners: excluded"
+      ],
+      "interpret": "Why is it misleading to say all Athenians could vote?",
+      "answer": "Direct democracy means eligible citizens participate directly in decisions. Athenian eligibility excluded large groups of residents."
+    }
+  ],
+  [
+    "../social-studies/#greece-l6",
+    {
+      "recall": "Give one difference between Athens and Sparta.",
+      "caption": "Illustrative comparison",
+      "evidence": [
+        "Athens: Assembly for male citizens, maritime trade",
+        "Sparta: military training, helot labour"
+      ],
+      "interpret": "Why might your judgement about the better city change depending on your social position?",
+      "answer": "A male citizen, a woman or an unfree worker had different rights, responsibilities and opportunities. The answer should consider a person's position, not only the city's reputation."
+    }
+  ],
+  [
+    "../social-studies/#greece-l7",
+    {
+      "recall": "Why might rival poleis cooperate?",
+      "caption": "Simplified Persian Wars geography",
+      "evidence": [
+        "Persian Empire: extensive territory and resources",
+        "Greek coalition: smaller forces, familiarity with local terrain",
+        "Narrow sea passages: less room for fleets to manoeuvre"
+      ],
+      "interpret": "Explain one way geography could reduce the advantage of a larger force.",
+      "answer": "A shared threat could encourage cooperation. Narrow passages could constrain manoeuvring, so numbers alone did not determine the outcome."
+    }
+  ],
+  [
+    "../social-studies/#greece-l8",
+    {
+      "recall": "Name one achievement of classical Athens.",
+      "caption": "Adapted evidence set",
+      "evidence": [
+        "Parthenon: major building project",
+        "Delian League: allied contributions",
+        "Athens: increasing control over allies"
+      ],
+      "interpret": "What question about power or resources should accompany an exhibit celebrating Athenian architecture?",
+      "answer": "The Parthenon is one achievement. Ask who funded the work and how Athens used its power over allies; cultural achievement and political domination can coexist."
+    }
+  ],
+  [
+    "../social-studies/#greece-l9",
+    {
+      "recall": "How can questioning help someone examine a claim?",
+      "caption": "Fictional classroom dialogue",
+      "evidence": [
+        "Claim: a rule is fair because it is old",
+        "Question: who benefits?",
+        "Question: would the same rule be fair if roles were reversed?"
+      ],
+      "interpret": "Which question challenges the assumption behind the claim? Explain.",
+      "answer": "Questions can expose assumptions and require reasons. Both questions challenge whether age alone establishes fairness and invite examination of effects."
+    }
+  ],
+  [
+    "../social-studies/#greece-l10",
+    {
+      "recall": "Name a group excluded from Athenian political citizenship.",
+      "caption": "Illustrative museum source set",
+      "evidence": [
+        "Speech by male citizen",
+        "Household objects used by women",
+        "Record of an enslaved worker's sale"
+      ],
+      "interpret": "What perspective is missing if an exhibit uses only the speech?",
+      "answer": "Women, enslaved people and resident foreigners were excluded. The speech alone cannot show how people outside political citizenship experienced the city."
+    }
+  ],
+  [
+    "../social-studies/#greece-l11",
+    {
+      "recall": "Which two poleis led the major opposing alliances in the Peloponnesian War?",
+      "caption": "Simplified wartime evidence",
+      "evidence": [
+        "Athens: naval strength",
+        "Sparta: land military strength",
+        "Long conflict: loss of life, resources and stability"
+      ],
+      "interpret": "Why does winning a war not necessarily leave a society stronger than before it?",
+      "answer": "Athens and Sparta. Even a victorious society may lose people, money and productive resources; prolonged war weakened many Greek cities."
+    }
+  ],
+  [
+    "../social-studies/#greece-l12",
+    {
+      "recall": "What does Hellenistic refer to?",
+      "caption": "Adapted evidence of conquest and exchange",
+      "evidence": [
+        "Greek-speaking settlements across conquered regions",
+        "Local artistic and religious traditions continue",
+        "Communities experience violence and political change"
+      ],
+      "interpret": "Why is 'Alexander spread Greek culture' an incomplete summary?",
+      "answer": "Hellenistic refers to the era of cultural exchange following Alexander's conquests. Local cultures continued and interacted with Greek traditions, while conquest also brought harm."
+    }
+  ],
+  [
+    "../social-studies/#greece-l13",
+    {
+      "recall": "Name two themes from the Greece unit.",
+      "caption": "Review evidence set",
+      "evidence": [
+        "Mountainous terrain and harbours",
+        "Assembly restricted to male citizens",
+        "Monument financed through an empire"
+      ],
+      "interpret": "Choose two clues and explain how each complicates a simple claim about Greek civilization.",
+      "answer": "Terrain connects geography to political independence and trade; Assembly rules reveal exclusions; monuments connect cultural achievement with economic and political power."
+    }
+  ]
+]) resources.set(href, item);
+
   let figureNumber = 0;
   function render(lastResource) {
     const item = resources.get(lastResource?.href);
