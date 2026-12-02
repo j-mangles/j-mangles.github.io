@@ -2,7 +2,7 @@
 
 Grade 8 Social Studies · Cluster 3 · Ancient Societies of Greece and Rome
 
-Four investigations, approximately 210 minutes total. These complement the atlas lessons rather than replacing source-based history or practical design work. The timing is estimated.
+The initial four investigations take approximately 210 minutes; see the expanded sequence below for four more. These complement the atlas lessons rather than replacing source-based history or practical design work. The timing is estimated.
 
 | Activity | Time | Lesson | Core evidence |
 |---|---:|---|---|
@@ -42,3 +42,18 @@ For accessibility, offer the floor plan, part descriptions and recorded evidence
 - [Pompeii: an introduction](https://www.khanacademy.org/humanities/ancient-art-civilizations/roman/x7e914f5b%3Apompeii/a/pompeii-an-introduction)
 
 The linked readings contextualize the activities; the classroom numerical models are original and fictional.
+
+## Expanded architecture sequence
+
+Four additional investigations (190 minutes) and an eight-case formative review:
+
+| Studio | Minutes | Evidence |
+|---|---:|---|
+| Pantheon | 45 | Portico, rotunda, dome, oculus and symbolic coffer rings; one verified source feature. |
+| Roman baths | 50 | Room functions, two invented heating-index trials and the role of fuel and labour. |
+| Roman housing | 45 | Domus versus insula layout and movement; two actual historical features. |
+| Greek theatre | 50 | Orchestra, stage building, seating and two distance-only numerical comparisons. |
+
+The full architecture sequence is now eight assignments, 400 estimated minutes. The architecture challenge has eight cases with two objective questions per case: identify the building or system, then select a defensible interpretation. Its first four cases render unlabelled models. It is formative practice, not a secure test. Use the Greek theatre with the Golden Age lesson; use the Roman buildings with Engineering and City Life, or as stations during review.
+
+Additional sources: [Italia.it Pantheon](https://www.italia.it/en/lazio/rome/pantheon), [English Heritage Roman bathing](https://www.english-heritage.org.uk/learn/story-of-england/romans/roman-bathing/), [Pompeii housing](https://pompeiisites.org/en/pompeii-map/analysis/roman-housing/), [Smarthistory insula](https://smarthistory.org/roman-domestic-architecture-insula/), [Ancient Theatre of Epidaurus](https://www.argolisculture.gr/en/list-of-monuments/ancient-theatre-of-epidavros/). The heating indexes are arbitrary; theatre sound estimates assume unobstructed distance spreading, not measured acoustic performance. The Pantheon coffer panels mark positions symbolically, not exact recesses. The housing model compares an urban domus and insula, not an actual villa or specific excavated properties.
