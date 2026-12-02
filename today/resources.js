@@ -43,6 +43,8 @@ g.MissionResources={
   {id:"sci-circulation",subject:"sci",kind:"Interactive lesson",title:"Oxygen Delivery Lab",href:"../science/#cells/circulatory",description:"Investigate oxygen supply and demand."},
   {id:"sci-graph",subject:"sci",kind:"Interactive lesson",title:"Data & Graphing Studio",href:"../science/#skills/graph",description:"Create and interpret scientific graphs."},
   {id:"sci-measure",subject:"sci",kind:"Interactive lesson",title:"Measurement Challenge",href:"../science/#skills/si",description:"Practise SI measurements and reading instruments."},
+  {id:"ss-parthenon-studio",subject:"ss",kind:"Simulation",title:"Inside the Parthenon",href:"../social-studies/parthenon-studio.html",description:"Rotate a reconstructed temple, reveal its rooms and inspect architectural details."},
+  {id:"ss-aqueduct-engineering",subject:"ss",kind:"Simulation",title:"Build a Roman aqueduct",href:"../social-studies/rome-aqueduct-engineering.html",description:"Explore an arcade and engineer a downhill channel through fictional terrain."},
   {id:"ss-greece-trade",subject:"ss",kind:"Simulation",title:"Mediterranean Trade Desk",href:"../social-studies/greece-trade.html",description:"Plan voyages, compare weather effects and explain geographic trade-offs."},
   {id:"ss-greece-assembly",subject:"ss",kind:"Simulation",title:"Who gets a voice? Assembly Lab",href:"../social-studies/greece-assembly.html",description:"Compare historical eligibility and hypothetical expanded participation using fictional votes."},
   {id:"ss-home",subject:"ss",kind:"Lesson hub",title:"Social Studies 8 Atlas",href:"../social-studies/",description:"Visit the current Ancient Societies lessons and maps."},
