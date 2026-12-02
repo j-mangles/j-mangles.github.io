@@ -21,6 +21,7 @@ g.MissionResources={
  lessons:[
   {id:"math-home",subject:"math",kind:"Lesson hub",title:"Grade 7 Mathematics",href:"../math/",description:"Open the current Math 7 unit and lessons."},
   {id:"math-percent",subject:"math",kind:"Interactive lesson",title:"Percent Strategy Studio",href:"../math/#fdp/l05",description:"Explore the connection between fractions, decimals and percents."},
+  {id:"sci-matter-diagnostic",subject:"sci",kind:"Practice",title:"Matter diagnostic",href:"../science/matter-diagnostic.html",description:"18 formative questions with six topic scores and lesson-review recommendations."},
   {id:"sci-density-practice",subject:"sci",kind:"Practice",title:"Density Practice Studio",href:"../science/density-practice.html",description:"Randomized calculations with three difficulty levels and worked feedback."},
   {id:"sci-waterway",subject:"sci",kind:"Simulation",title:"Waterway Incident",href:"../science/waterway-investigation.html",description:"Compare fictional spill samples and response plans using model evidence."},
   {id:"sci-microscope-sim",subject:"sci",kind:"Simulation",title:"Virtual Microscope",href:"../science/#cells/theory/virtual-microscope",description:"Focus a specimen and measure how the field of view changes."},
