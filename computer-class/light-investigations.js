@@ -143,4 +143,22 @@ add("resources","Light investigation 08 · Powering a community","50 min","Compa
  S("Recommendation · 10 min","Make a qualified decision rather than assuming one universal best source.",[
  T("le-cer","Recommend an energy source or a mix for the fictional community. Cite the comparison results, justify the priority weights, explain one trade-off and name a limitation of subjective ratings.",55,"I recommend...")])
  ]);
+add("ledger","Light investigation 09 · Earth’s energy ledger","60 min","Quantitatively investigate incoming and outgoing energy, albedo, atmospheric infrared absorption and equilibrium.","u3-review","SCI.8.E.7, E.13, E.15, E.17 · Culminating energy-budget reasoning",[
+ "The one-layer model tracks 100 incoming solar units. Albedo determines reflection; the remaining solar energy is absorbed at the surface. The model atmosphere absorbs a chosen fraction of surface infrared and emits half of that energy upward and half downward.",
+ "Positive net gain means more energy enters the system than leaves at the current setting. Balance means absorbed solar equals outgoing infrared. This model omits time, convection, clouds, oceans and atmospheric absorption of sunlight. The IR absorptivity control is not a concentration of greenhouse gases."
+],[
+ S("Establish the ledger · 10 min","Start with 100 incoming solar units and 30% albedo.",[
+ N("ll-solar","How many solar units are absorbed if 30% are reflected?",70,"100 − 30 = 70."),
+ C("ll-net","Which expression gives the net energy gain of the entire model?",["Absorbed solar minus outgoing infrared","Downward infrared plus reflected sunlight","Reflected sunlight minus incoming sunlight"],0,"The net gain compares energy entering and leaving the whole system."),
+ T("ll-predict","Predict what happens to net energy gain if albedo decreases but all other settings are held constant. Predict what happens if infrared absorptivity increases at fixed emission.",25,"I predict...")]),
+ {title:"Run the quantitative lab · 25 min",intro:"Open Earth’s Energy Ledger. Record baseline (30% albedo, 50% IR absorptivity, 100 surface emission). Change only albedo to 20%, record. Restore baseline, change only IR absorptivity to 70%, record. Then use Set emission to equilibrium and record. Write your explanation and download the report.",source:{href:"../science/earth-energy-ledger.html",title:"Open Earth’s Energy Ledger"},questions:[
+ E("ll-report","Import the complete report with matched comparisons and a balanced trial.","Choose earth-energy-budget.txt","Compare the baseline with the lower-albedo trial and with the higher-absorptivity trial. Include net gain and outgoing IR or absorbed solar values.",32),
+ N("ll-out","At 100 surface-emission units and 50% atmospheric infrared absorptivity, how many IR units leave to space? Half the absorbed IR is emitted upward.",75,"50 direct + 25 upward = 75."),
+ T("ll-equilibrium","Describe the equilibrium trial and compare its surface emission, outgoing infrared and net gain with the trial immediately before it. Explain why the change is a model adjustment, not an elapsed-time prediction.",32,"Before... At balance...") ]},
+ S("Interpret and apply · 12 min","Connect the ledger to the unit’s surface and atmosphere explorations.",[
+ C("ll-feedback","Which statement describes the ice-albedo feedback?",["Lower albedo can increase absorbed sunlight, reinforcing warming.","Ice loss creates new energy.","Albedo and infrared absorptivity are identical."],0,"Lower reflection increases absorption, all else equal."),
+ T("ll-limits","Name two omitted physical processes and explain why the model cannot predict Manitoba's future temperature. Distinguish albedo from greenhouse-gas effects.",30,"This model...")]),
+ S("Culminating explanation · 13 min","Explain the energy budget with model evidence.",[
+ T("ll-cer","Write a coherent explanation linking sunlight, reflection, surface heating, infrared radiation, atmospheric absorption/re-emission and energy balance. Cite two controlled comparisons, explain one feedback, and identify two limitations.",60,"Energy enters...")])
+ ]);
 })(window);
