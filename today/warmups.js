@@ -724,6 +724,11 @@
     if (item) resources.set("../computer-class/#science-matter-" + activity, item);
   }
 
+  resources.set("../computer-class/#science-matter-waterway", resources.get("../science/#matter/viscosity"));
+  resources.set("../science/waterway-investigation.html", resources.get("../science/#matter/viscosity"));
+  resources.set("../science/density-practice.html", resources.get("../science/#matter/density"));
+  resources.set("../science/matter-diagnostic.html", resources.get("../science/#matter/states"));
+
   let figureNumber = 0;
   function render(lastResource) {
     const item = resources.get(lastResource?.href);
