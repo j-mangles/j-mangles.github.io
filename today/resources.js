@@ -21,6 +21,8 @@ g.MissionResources={
  lessons:[
   {id:"math-home",subject:"math",kind:"Lesson hub",title:"Grade 7 Mathematics",href:"../math/",description:"Open the current Math 7 unit and lessons."},
   {id:"math-percent",subject:"math",kind:"Interactive lesson",title:"Percent Strategy Studio",href:"../math/#fdp/l05",description:"Explore the connection between fractions, decimals and percents."},
+  {id:"sci-density-practice",subject:"sci",kind:"Practice",title:"Density Practice Studio",href:"../science/density-practice.html",description:"Randomized calculations with three difficulty levels and worked feedback."},
+  {id:"sci-waterway",subject:"sci",kind:"Simulation",title:"Waterway Incident",href:"../science/waterway-investigation.html",description:"Compare fictional spill samples and response plans using model evidence."},
   {id:"sci-microscope-sim",subject:"sci",kind:"Simulation",title:"Virtual Microscope",href:"../science/#cells/theory/virtual-microscope",description:"Focus a specimen and measure how the field of view changes."},
   {id:"sci-systems-rally",subject:"sci",kind:"Review game",title:"Body Systems Rally",href:"../science/systems-rally.html",description:"Trace fuel and oxygen through a player’s body in four partner rounds."},
   {id:"sci-cells-systems-review",subject:"sci",kind:"Unit review",title:"Cells and Systems Unit Review",href:"../science/cells-systems-review.html",description:"Write an answer for every lesson in the unit, then compare it with the answer and mark yourself."},
