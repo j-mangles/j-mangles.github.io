@@ -116,4 +116,22 @@ add("winter-lake","Lab 06 · Why Manitoba lakes survive winter","50 min","Use a 
  S("Scientific explanation · 10 min","Bring together density, heat capacity and life.",[
  T("wa-cer","Write a short explanation for a visitor to a Manitoba lake. Use model evidence to explain why ice forms above liquid water, how water's thermal properties help moderate temperatures, and one reason winter survival is not guaranteed.",45,"The lake freezes at the surface because...")])
  ]);
+add("waterway","Lab 07 · Waterway incident","60 min","Identify a fictional spill, compare controlled model trials and defend a response plan.","water","Culminating application · Density, viscosity, temperature and environmental decision-making",
+ ["A fictional spill threatens a Manitoba wetland. Your job is to act as a scientific adviser, not as a cleanup worker. You will calculate liquid density, compare flow indexes at different temperatures and evaluate response plans within a seven-credit model budget.",
+ "The samples and plan results are invented teaching data, not actual spill forecasts. Real responders require professional training, site-specific evidence and authorization."],
+ [
+ S("Establish the evidence · 10 min","Freshwater has a density of approximately 1.00 g/mL. Sample A has mass 88 g and volume 100 mL; sample B has mass 104 g and volume 100 mL.",[
+ N("sp-density","Calculate sample A's density in g/mL.",.88,"88 ÷ 100 = 0.88 g/mL."),
+ C("sp-position","If the liquids do not mix, which sample is expected to float on freshwater?",["A","B","Both"],0,"Sample A has a lower density than freshwater; sample B has a higher density."),
+ T("sp-predict","Predict what will happen to the flow index of the same liquid when it warms. Explain how you will make a controlled comparison.",15,"I predict... I will keep...")]),
+ {title:"Run the investigation · 25 min",intro:"Open the Waterway Incident model. Record samples A and B at 15°C, then A at 5°C or 25°C. Compare at least three response plans, including two under identical temperature and wind. Write your model recommendation, download the report and return here.",source:{href:"../science/waterway-investigation.html",title:"Open Waterway Incident model"},questions:[
+ E("sp-report","Import your completed investigation report.","Choose waterway-investigation.txt","Use two same-sample measurements to explain the relationship between temperature and flow index.",24,"At ___°C, ..."),
+ T("sp-plans","Compare two plans at identical weather settings. Give the plan names, costs, recovered units and shoreline exposure. Explain why this is a fairer comparison than changing weather as well.",30,"Plan 1... Plan 2...") ]},
+ S("Evaluate the trade-offs · 12 min","All 100 model units are assigned to recovered, shoreline exposure or remaining away from shore. Remaining liquid can still cause harm.",[
+ C("sp-limit","Why is the plan with the least shoreline exposure not necessarily the best in reality?",["The model includes every ecosystem impact","Unrecovered liquid and safety, cost and site conditions also matter","Temperature has no effect"],1,"A single simplified outcome cannot establish the overall best real-world response."),
+ T("sp-particles","Explain why most liquids flow more easily when warmed using particle motion and attractions. Distinguish viscosity from density.",24,"When temperature increases..."),
+ T("sp-ecosystem","Explain two ways floating pollution could affect a wetland and identify one piece of real environmental evidence missing from the model.",25,"One possible effect...")]),
+ S("Briefing for the response team · 13 min","Write an evidence-based recommendation for the fictional model scenario only.",[
+ T("sp-cer","Recommend one model response plan within budget. Cite specific results from at least two matched-weather trials, explain the trade-off, and identify two limits of the simulation. Include what additional information professionals would need before acting.",60,"Recommendation... Evidence... Reasoning... Limitations...")])
+ ]);
 })(window);
