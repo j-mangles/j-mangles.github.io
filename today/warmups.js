@@ -735,6 +735,13 @@
     if (warmup) resources.set(href, warmup);
   }
 
+  // Retrieval for the architecture investigations, including the upcoming Rome unit.
+  const aqueductWarmup = {recall:"What force normally carried water through Roman open-channel aqueducts?",caption:"Schematic aqueduct route",evidence:["Spring: 100 m","Valley floor: 79 m","Channel over valley: 97 m","City reservoir: 92 m"],interpret:"Why might the channel need arches at the valley? Is knowing that the spring is higher than the city enough to prove the whole route works?",answer:"Gravity moves water along a descending channel. Arches can hold a channel above low ground; every open-channel segment must descend, not just the overall route."};
+  resources.set("../social-studies/#rome-l9", aqueductWarmup);
+  resources.set("../social-studies/rome-aqueduct-engineering.html", aqueductWarmup);
+  resources.set("../computer-class/#social-rome-aqueduct", aqueductWarmup);
+  for(const href of ["../social-studies/parthenon-studio.html","../computer-class/#social-greece-parthenon"]) resources.set(href, resources.get("../social-studies/#greece-l8"));
+
   let figureNumber = 0;
   function render(lastResource) {
     const item = resources.get(lastResource?.href);
