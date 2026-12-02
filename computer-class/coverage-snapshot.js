@@ -981,6 +981,213 @@ window.CoverageSnapshot={
           "video": false
         }
       ]
+    },
+    {
+      "id": "modern-world",
+      "name": "Shaping the Modern World",
+      "status": "soon",
+      "activities": [
+        {
+          "href": "modern-world-lab.html#print",
+          "title": "Printing Workshop"
+        },
+        {
+          "href": "modern-world-lab.html#voyages",
+          "title": "Voyage Atlas"
+        },
+        {
+          "href": "modern-world-lab.html#law",
+          "title": "Rule of Law Case Desk"
+        },
+        {
+          "href": "modern-world-lab.html#industry",
+          "title": "Industrial Change Lab"
+        },
+        {
+          "href": "../computer-class/#social-modern-l1-inquiry",
+          "title": "Modern world · A Connected World, c. 1400–1850"
+        },
+        {
+          "href": "../computer-class/#social-modern-l2-inquiry",
+          "title": "Modern world · Renaissance Ideas and Humanism"
+        },
+        {
+          "href": "../computer-class/#social-modern-l3-inquiry",
+          "title": "Modern world · Art, Architecture and Observation"
+        },
+        {
+          "href": "../computer-class/#social-modern-l4-inquiry",
+          "title": "Modern world · Printing and the Movement of Ideas"
+        },
+        {
+          "href": "../computer-class/#social-modern-l5-inquiry",
+          "title": "Modern world · The Protestant Reformation"
+        },
+        {
+          "href": "../computer-class/#social-modern-l6-inquiry",
+          "title": "Modern world · Ocean Voyages and Their Motives"
+        },
+        {
+          "href": "../computer-class/#social-modern-l7-inquiry",
+          "title": "Modern world · Encounters, Colonization and Exchange"
+        },
+        {
+          "href": "../computer-class/#social-modern-l8-inquiry",
+          "title": "Modern world · Atlantic Slavery and Resistance"
+        },
+        {
+          "href": "../computer-class/#social-modern-l9-inquiry",
+          "title": "Modern world · Science, Evidence and Technology"
+        },
+        {
+          "href": "../computer-class/#social-modern-l10-inquiry",
+          "title": "Modern world · Rule of Law and Representative Government"
+        },
+        {
+          "href": "../computer-class/#social-modern-l11-inquiry",
+          "title": "Modern world · Revolution and Rights"
+        },
+        {
+          "href": "../computer-class/#social-modern-l12-inquiry",
+          "title": "Modern world · The Industrial Revolution"
+        },
+        {
+          "href": "../computer-class/#social-modern-l13-inquiry",
+          "title": "Modern world · Legacies: How the Modern World Was Shaped"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "A Connected World, c. 1400–1850",
+          "released": true,
+          "notes": 5,
+          "check": 2,
+          "activity": "",
+          "diagram": false,
+          "video": false
+        },
+        {
+          "id": "l2",
+          "title": "Renaissance Ideas and Humanism",
+          "released": true,
+          "notes": 5,
+          "check": 2,
+          "activity": "",
+          "diagram": false,
+          "video": false
+        },
+        {
+          "id": "l3",
+          "title": "Art, Architecture and Observation",
+          "released": true,
+          "notes": 5,
+          "check": 2,
+          "activity": "",
+          "diagram": false,
+          "video": false
+        },
+        {
+          "id": "l4",
+          "title": "Printing and the Movement of Ideas",
+          "released": true,
+          "notes": 5,
+          "check": 2,
+          "activity": "modern-world-lab.html#print",
+          "diagram": false,
+          "video": false
+        },
+        {
+          "id": "l5",
+          "title": "The Protestant Reformation",
+          "released": true,
+          "notes": 5,
+          "check": 2,
+          "activity": "",
+          "diagram": false,
+          "video": false
+        },
+        {
+          "id": "l6",
+          "title": "Ocean Voyages and Their Motives",
+          "released": true,
+          "notes": 5,
+          "check": 2,
+          "activity": "modern-world-lab.html#voyages",
+          "diagram": false,
+          "video": false
+        },
+        {
+          "id": "l7",
+          "title": "Encounters, Colonization and Exchange",
+          "released": true,
+          "notes": 5,
+          "check": 2,
+          "activity": "",
+          "diagram": false,
+          "video": false
+        },
+        {
+          "id": "l8",
+          "title": "Atlantic Slavery and Resistance",
+          "released": true,
+          "notes": 5,
+          "check": 2,
+          "activity": "",
+          "diagram": false,
+          "video": false
+        },
+        {
+          "id": "l9",
+          "title": "Science, Evidence and Technology",
+          "released": true,
+          "notes": 5,
+          "check": 2,
+          "activity": "",
+          "diagram": false,
+          "video": false
+        },
+        {
+          "id": "l10",
+          "title": "Rule of Law and Representative Government",
+          "released": true,
+          "notes": 5,
+          "check": 2,
+          "activity": "modern-world-lab.html#law",
+          "diagram": false,
+          "video": false
+        },
+        {
+          "id": "l11",
+          "title": "Revolution and Rights",
+          "released": true,
+          "notes": 5,
+          "check": 2,
+          "activity": "",
+          "diagram": false,
+          "video": false
+        },
+        {
+          "id": "l12",
+          "title": "The Industrial Revolution",
+          "released": true,
+          "notes": 5,
+          "check": 2,
+          "activity": "modern-world-lab.html#industry",
+          "diagram": false,
+          "video": false
+        },
+        {
+          "id": "l13",
+          "title": "Legacies: How the Modern World Was Shaped",
+          "released": true,
+          "notes": 5,
+          "check": 2,
+          "activity": "",
+          "diagram": false,
+          "video": false
+        }
+      ]
     }
   ],
   "scienceLabs": [
