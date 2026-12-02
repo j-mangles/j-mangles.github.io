@@ -33,7 +33,7 @@ const activities=[
 {
  id:"social-mesopotamia",subject:"ss",subjectName:"Social Studies",grade:"Grade 8",title:"Mesopotamia: Building a River Civilization",time:"35–40 min",
  summary:"Investigate geography, irrigation, leadership and laws using a classroom source scenario.",
- lesson:"../social-studies/",lessonText:"Open the Social Studies atlas",focus:"Ancient Societies · Mesopotamia · GRAPES",
+ lesson:"../social-studies/#mesopotamia-l1",lessonText:"Read Sumer: The First Cities",focus:"Ancient Societies · Mesopotamia · GRAPES",
  reading:[
   "Mesopotamia developed between the Tigris and Euphrates rivers. River water and fertile soil supported farming, but floods could be unpredictable. Communities built canals and other irrigation works to bring water to crops.",
   "Classroom scenario (fictional reconstruction, not an ancient document): A settlement beside a river has one canal that supplies three farming areas. After a dry month, farmers disagree about who should use the water first. A group of workers proposes repairing the canal. A leader asks families to contribute grain to support the workers, while another resident argues that the plan is unfair to families with poor harvests.",
