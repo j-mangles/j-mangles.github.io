@@ -160,6 +160,270 @@
   resources.set("../computer-class/#science-organelle-rescue", cells.animal);
   resources.set("../computer-class/#science-oxygen-systems", cells.circulatory);
 
+  // Short retrieval tasks using explicitly labelled practice evidence, not primary-source quotations.
+  for (const [href, item] of [
+  [
+    "../social-studies/#early-humans-l1",
+    {
+      "recall": "Define an artifact.",
+      "caption": "Fictional Site 14 evidence",
+      "evidence": [
+        "Painted pottery near a hearth",
+        "Flint blade and bone needle",
+        "Burial with beads"
+      ],
+      "interpret": "Which clue supports pottery-making? Can you establish what the painted spiral meant?",
+      "answer": "An artifact is an object people made or used. Pottery near a hearth supports pottery-making; its spiral does not establish a particular belief without more evidence."
+    }
+  ],
+  [
+    "../social-studies/#early-humans-l2",
+    {
+      "recall": "Name two features often associated with civilizations.",
+      "caption": "Fictional settlement records",
+      "evidence": [
+        "Site A: seasonal camp, shared tools",
+        "Site B: permanent town, specialized potters, food storage, leaders"
+      ],
+      "interpret": "Which site has stronger evidence of a civilization? Explain using two details without calling the other people less intelligent.",
+      "answer": "Site B has more of the features we study, such as specialized work and organized leadership. Both groups can have complex knowledge and culture."
+    }
+  ],
+  [
+    "../social-studies/#early-humans-l3",
+    {
+      "recall": "Name two ways hunter-gatherers obtained food.",
+      "caption": "Fictional camp options",
+      "evidence": [
+        "Riverbank: fish, water, flood risk",
+        "Hillside: good view, exposed to wind",
+        "Woodland: shelter, longer walk to water"
+      ],
+      "interpret": "Choose a camp for the rainy season. Explain a benefit and a tradeoff.",
+      "answer": "Hunting, gathering or fishing. A hillside might reduce flood risk but expose people to wind. Other choices are valid with supporting reasoning."
+    }
+  ],
+  [
+    "../social-studies/#mesopotamia-l0",
+    {
+      "recall": "What does BCE stand for?",
+      "caption": "Timeline in BCE",
+      "evidence": [
+        "3100: Uruk grows",
+        "2334: Sargon's reign begins",
+        "1792: Hammurabi's reign begins"
+      ],
+      "interpret": "Which event is earliest? How many years separate the beginning of Sargon's and Hammurabi's reigns?",
+      "answer": "Before Common Era. 3100 BCE is earliest. 2334 − 1792 = 542 years."
+    }
+  ],
+  [
+    "../social-studies/#mesopotamia-l1",
+    {
+      "recall": "What is a city-state?",
+      "caption": "Evidence from early cities",
+      "evidence": [
+        "Uruk: large population, wall, writing",
+        "Eridu: successive temple layers",
+        "Sumer: multiple independent cities"
+      ],
+      "interpret": "Which evidence suggests urban organization rather than merely a large village?",
+      "answer": "A city-state is a city and its surrounding territory governed independently. Uruk's walls and writing suggest organized labour and administration; the temple layers show long-term construction."
+    }
+  ],
+  [
+    "../social-studies/#mesopotamia-l2",
+    {
+      "recall": "What material did Mesopotamian scribes usually write on?",
+      "caption": "Fictional tablet records",
+      "evidence": [
+        "Tablet A: 12 baskets of barley received",
+        "Tablet B: 7 baskets issued",
+        "Tablet C: name of worker receiving grain"
+      ],
+      "interpret": "What problem could writing solve for the person responsible for the grain store?",
+      "answer": "Clay tablets. Written records could track supplies, people and transactions; five baskets remain if those are the only transactions."
+    }
+  ],
+  [
+    "../social-studies/#mesopotamia-l3",
+    {
+      "recall": "What was a ziggurat?",
+      "caption": "Fictional city evidence",
+      "evidence": [
+        "Raised temple platform",
+        "Grain offerings recorded by scribes",
+        "Workers assigned to temple maintenance"
+      ],
+      "interpret": "How does this evidence suggest religion was connected to the economy?",
+      "answer": "A ziggurat was a stepped temple platform. Grain offerings and assigned labour show that temple institutions could organize resources and work as well as religious activity."
+    }
+  ],
+  [
+    "../social-studies/#mesopotamia-l4a",
+    {
+      "recall": "How does an empire differ from a city-state?",
+      "caption": "Two accounts of Sargon",
+      "evidence": [
+        "King List: palace cupbearer who took power",
+        "Later legend: rescued infant, chosen by a goddess"
+      ],
+      "interpret": "Which account includes a claim about divine approval? Why might a ruler value that story?",
+      "answer": "An empire rules multiple peoples or territories. The later legend claims divine approval, which could help justify a ruler's authority. Neither account should be accepted uncritically."
+    }
+  ],
+  [
+    "../social-studies/#mesopotamia-l4b",
+    {
+      "recall": "What was Hammurabi's stele used to display?",
+      "caption": "Simplified comparison of penalties",
+      "evidence": [
+        "Injury to someone of equal high status: bodily penalty",
+        "Injury to someone of lower status: monetary penalty in some cases"
+      ],
+      "interpret": "Does the comparison support the claim that written laws treated everyone equally?",
+      "answer": "The stele displayed a law collection. No: penalties could depend on social status. Written rules can create order without equal treatment."
+    }
+  ],
+  [
+    "../social-studies/#mesopotamia-l5",
+    {
+      "recall": "Why was long-distance trade important to Mesopotamia?",
+      "caption": "Illustrative trade inventory",
+      "evidence": [
+        "Local: grain, clay, wool",
+        "Imported: timber, metal ores, stone"
+      ],
+      "interpret": "Choose a material needed for a metal tool. Explain why trade mattered to the craftsperson.",
+      "answer": "Southern Mesopotamia lacked many raw materials. Imported metal ores or metals supported crafts that local grain and clay could not supply."
+    }
+  ],
+  [
+    "../social-studies/#mesopotamia-l6",
+    {
+      "recall": "What does social hierarchy mean?",
+      "caption": "Fictional household records",
+      "evidence": [
+        "Official: directs labour, receives goods",
+        "Craftsperson: makes tools, receives rations",
+        "Enslaved worker: limited personal freedom"
+      ],
+      "interpret": "Which evidence shows a difference in power rather than just a difference in occupation?",
+      "answer": "A social hierarchy ranks groups by status and power. Directing others' labour and having limited freedom show unequal power."
+    }
+  ],
+  [
+    "../social-studies/#mesopotamia-l6b",
+    {
+      "recall": "Why can a myth be historical evidence even if its events cannot be verified?",
+      "caption": "Adapted story clues",
+      "evidence": [
+        "Enkidu dies",
+        "Gilgamesh searches for immortality",
+        "Utnapishtim survives a flood"
+      ],
+      "interpret": "What concern links the three clues? Does the story prove a worldwide flood occurred?",
+      "answer": "Myths can reveal values and beliefs. The clues concern death, survival and immortality. The story alone cannot establish that a worldwide flood occurred."
+    }
+  ],
+  [
+    "../social-studies/#mesopotamia-l7",
+    {
+      "recall": "Name one feature of Mesopotamian civilization.",
+      "caption": "Mixed evidence challenge",
+      "evidence": [
+        "Clay ration tablet",
+        "City wall",
+        "Law stele"
+      ],
+      "interpret": "Match each clue to a different feature of civilization. Explain one connection.",
+      "answer": "Tablet: writing or economy; wall: organized labour or defence; stele: law or government. The tablet documents transactions, helping manage supplies."
+    }
+  ],
+  [
+    "../science/#skills/obs",
+    {
+      "recall": "What is the difference between observation and inference?",
+      "caption": "Fictional laboratory scene",
+      "evidence": [
+        "Bench is wet",
+        "Empty beaker lies on its side",
+        "No one saw it fall"
+      ],
+      "interpret": "Which statements are observations? Offer an inference and one alternative.",
+      "answer": "The first two describe observable evidence; the third reports the absence of a witness. The beaker may have spilled, but water could have come from another source."
+    }
+  ],
+  [
+    "../science/#skills/what",
+    {
+      "recall": "Why should a scientific claim be testable?",
+      "caption": "Two proposed claims",
+      "evidence": [
+        "A: seedlings grow taller with more light",
+        "B: seedlings grow because an undetectable force likes them"
+      ],
+      "interpret": "Which claim can be tested using measurements? What data would you collect?",
+      "answer": "A can be tested by varying light and measuring seedling growth while keeping other conditions alike. B is not testable as stated."
+    }
+  ],
+  [
+    "../science/#skills/fair",
+    {
+      "recall": "What is the independent variable?",
+      "caption": "Fictional melting experiment",
+      "evidence": [
+        "Trial A: small ice cube, warm room",
+        "Trial B: large ice cube, cool room"
+      ],
+      "interpret": "Why is this not a fair comparison of room temperature? How would you improve it?",
+      "answer": "The independent variable is deliberately changed. Ice size also changes, so use equal-sized cubes at the same starting temperature and measure melting time."
+    }
+  ],
+  [
+    "../science/#skills/graph",
+    {
+      "recall": "Which variable usually goes on the horizontal axis?",
+      "caption": "Simulated growth data",
+      "evidence": [
+        "Day 0: 2 cm",
+        "Day 2: 4 cm",
+        "Day 4: 7 cm",
+        "Day 6: 7 cm"
+      ],
+      "interpret": "Between which two recorded days was growth greatest? What happened after day 4?",
+      "answer": "The independent variable usually goes on the horizontal axis. Growth was greatest from day 2 to day 4 (3 cm). Height stayed at 7 cm from day 4 to day 6."
+    }
+  ],
+  [
+    "../science/#skills/si",
+    {
+      "recall": "Which instrument measures liquid volume accurately?",
+      "caption": "Illustrative graduated cylinder readings",
+      "evidence": [
+        "Water alone: 35 mL",
+        "Water plus submerged stone: 48 mL"
+      ],
+      "interpret": "Find the stone's volume. State the unit and explain the subtraction.",
+      "answer": "A graduated cylinder. The displaced water is 48 − 35 = 13 mL, equal to 13 cm³ of stone volume."
+    }
+  ],
+  [
+    "../science/#skills/mini",
+    {
+      "recall": "What is the dependent variable in a sugar-dissolving investigation?",
+      "caption": "Simulated trial results (equal sugar and water)",
+      "evidence": [
+        "10°C: 95 s",
+        "25°C: 54 s",
+        "50°C: 24 s"
+      ],
+      "interpret": "Describe the trend. Identify one condition that must stay the same and one reason to repeat each trial.",
+      "answer": "Time to dissolve. Higher temperatures were associated with shorter times. Keep sugar amount, water volume or stirring constant. Repeats help identify variability and improve reliability."
+    }
+  ]
+]) resources.set(href, item);
+
   let figureNumber = 0;
   function render(lastResource) {
     const item = resources.get(lastResource?.href);
@@ -174,6 +438,10 @@
     } else if (item.image) {
       figure = '<figure><img loading="lazy" src="../science/img/' + item.image + '" alt="' + item.description + '">' +
         '<figcaption>' + (item.credit || 'From the Cells and Systems lesson slides.') + '</figcaption></figure>';
+    } else if (item.evidence) {
+      const escape = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+      figure = '<figure><figcaption><strong>' + escape(item.caption) + '</strong></figcaption>' +
+        '<ul class="wu-evidence-list">' + item.evidence.map(line => '<li>' + escape(line) + '</li>').join('') + '</ul></figure>';
     } else {
       figure = '<p>' + item.description + '</p>';
     }
