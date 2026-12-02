@@ -1,6 +1,6 @@
 # Matter, Density & Fluids — teacher implementation guide
 
-Grade 8 Science · six digital investigations · 2026–27
+Grade 8 Science · seven digital investigations · 2026–27
 
 Curriculum reference: [Manitoba Grade 8 Science, renewed framework](https://www.edu.gov.mb.ca/k12/framework/english/science/science_gr8.html). The activities target parts of SCI.8.E.1–E.6 and support measurement, inquiry and scientific-model interpretation. They are not a replacement for all required physical measurement, laboratory safety or practical investigations.
 
@@ -13,7 +13,7 @@ Curriculum reference: [Manitoba Grade 8 Science, renewed framework](https://www.
 5. Use Lab 05 during the phase-change lesson.
 6. Use Lab 06 as a water-properties synthesis task.
 
-Each investigation is designed for 45–50 minutes of independent work, leaving approximately 15–20 minutes in a 65-minute period for instructions, discussion or troubleshooting. Time estimates have not been classroom-tested.
+The first six investigations are designed for 45–50 minutes of independent work, leaving approximately 15–20 minutes in a 65-minute period for instructions, discussion or troubleshooting. Time estimates have not been classroom-tested.
 
 ## Collecting student work
 
@@ -53,3 +53,11 @@ Use objective self-checks diagnostically rather than adding them to this rubric 
 ## Limitations
 
 The models are idealized or illustrative, not actual laboratory observations. The pressure model fluctuates; approximate readings and anomalous trials should be accepted when honestly reported. The virtual exercises complement rather than replace physical labs. This guide contains no student information. The repository is public; do not store private student work or secure assessment keys here.
+
+## Culminating investigation and formative practice
+
+**Lab 07 — Waterway Incident (60 minutes):** use after the density, viscosity and particle-model lessons. Students compare a fictional wetland spill's samples and response plans, using a seven-credit budget and 100 invented spill units. Have them import their model report into the Computer Class assignment and submit a teacher copy. Assess whether they calculated density correctly, compared the same sample at two temperatures, compared two plans under matched weather, and defended a decision using recovery, shoreline exposure, cost and model limitations. Accept different defensible plans. This is not a real spill simulation or cleanup procedure. In a real incident, students should stay clear and notify responsible adults and authorities.
+
+**Density Practice Studio:** use for a 5–15 minute station or independent practice. Foundation focuses on calculating density, Mixed adds rearrangement for mass/volume, and Challenge adds water displacement, comparisons and unit conversion. The independent score excludes questions answered with hints or retries; reports are formative, not secure assessments.
+
+**Matter Diagnostic:** 18 objective questions, three in each of six concept areas. Use before review or after a group of lessons. A low topic score suggests a lesson to revisit, not a definitive diagnosis of mastery. The student can download a plain-text report; nothing is automatically sent to the teacher. Use written responses and physical-lab evidence alongside this snapshot.
