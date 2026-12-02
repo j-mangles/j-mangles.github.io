@@ -39,7 +39,7 @@ store.activities.push(
 {
  id:"social-hammurabi-justice",subject:"ss",subjectName:"Social Studies",grade:"Grade 8",title:"Hammurabi's Code: Justice or Control?",time:"35–40 min",
  summary:"Interpret adapted legal scenarios, compare social positions, and evaluate fairness in ancient Babylon.",
- lesson:"../social-studies/",lessonText:"Review Ancient Mesopotamia",focus:"Mesopotamia · Government, law and social structure",
+ lesson:"../social-studies/#mesopotamia-l4b",lessonText:"Read The Code of Hammurabi",focus:"Mesopotamia · Government, law and social structure",
  reading:[
   "Hammurabi ruled Babylon in the 18th century BCE. A famous collection of written laws associated with him covers disputes about property, trade, labour, family and injury. The penalties often depended on a person's social position. A written law could make rules visible, but it did not guarantee equal rights.",
   "The following cases are MODERNIZED, FICTIONAL CLASSROOM SCENARIOS illustrating questions the laws raise; they are not quotations from the ancient text.",
