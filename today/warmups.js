@@ -729,6 +729,12 @@
   resources.set("../science/density-practice.html", resources.get("../science/#matter/density"));
   resources.set("../science/matter-diagnostic.html", resources.get("../science/#matter/states"));
 
+  // Match digital investigations to related Greece lesson retrieval tasks.
+  for (const [href, id] of Object.entries({"../computer-class/#social-greece-trade":"l1","../computer-class/#social-greece-assembly":"l5","../computer-class/#social-greece-perspectives":"l6","../computer-class/#social-greece-tribute":"l8","../social-studies/greece-trade.html":"l1","../social-studies/greece-assembly.html":"l5"})) {
+    const warmup = resources.get("../social-studies/#greece-" + id);
+    if (warmup) resources.set(href, warmup);
+  }
+
   let figureNumber = 0;
   function render(lastResource) {
     const item = resources.get(lastResource?.href);
