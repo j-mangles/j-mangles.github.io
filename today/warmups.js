@@ -742,6 +742,11 @@
   resources.set("../computer-class/#social-rome-aqueduct", aqueductWarmup);
   for(const href of ["../social-studies/parthenon-studio.html","../computer-class/#social-greece-parthenon"]) resources.set(href, resources.get("../social-studies/#greece-l8"));
 
+  const colosseumWarmup = {recall:"What does seating by status reveal about Roman society?",caption:"Evidence from the amphitheatre",evidence:["Privileged spectators sat closer to the arena.","Barriers and assigned routes directed people to seats.","Underground corridors supported the spectacle."],interpret:"How did the building organize both visible privilege and hidden work?",answer:"Seating and access reflected rank, while concealed service spaces made the public spectacle possible. The structure cannot by itself reveal workers’ individual experiences."};
+  const romanCityWarmup = {recall:"Why might public fountains matter to residents without private water?",caption:"Invented model town, same layout in two conditions",evidence:["14 resident groups are near fountains.","Normal network capacity: 15 units.","Dry-period capacity: 10 units."],interpret:"Why can a neighbourhood be near a fountain yet still face water shortages?",answer:"Location and supply are different constraints. A short walk helps only if there is enough water. Public facilities do not automatically eliminate unequal access."};
+  for (const href of ["../social-studies/colosseum-studio.html","../computer-class/#social-rome-colosseum"]) resources.set(href,colosseumWarmup);
+  for (const href of ["../social-studies/rome-city-planner.html","../computer-class/#social-rome-city"]) resources.set(href,romanCityWarmup);
+
   let figureNumber = 0;
   function render(lastResource) {
     const item = resources.get(lastResource?.href);
