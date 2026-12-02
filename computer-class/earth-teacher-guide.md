@@ -25,7 +25,7 @@ Students import model reports when requested and write earlier observations sepa
 - Seafloor: 3 cm/year corresponds to 30 km/Myr. At 0, 60, 120 km the ages are 0, 2, 4 Myr. At 120 km and 6 cm/year age is 2 Myr. Magnetic intervals are illustrative.
 - Plates: 2.5 cm/year for a million years = 25 km.
 - Earthquake: at 20 km depth and 0, 60, 100 km horizontal distance, times are 4.0, 12.6, 20.4 s at the model's constant speed. At 50 km depth and 60 km distance, about 15.6 s.
-- Flood score: prescribed four trials yield 36, 52, 37, 44 (rounded index; not flood probability or measured discharge). Accept reasoned interpretations and model limitations.
+- Flood score: prescribed four trials yield 35, 52, 37, 44 (rounded index; not flood probability or measured discharge). Accept reasoned interpretations and model limitations.
 
 ## Assessment
 
