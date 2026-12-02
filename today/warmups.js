@@ -718,6 +718,12 @@
   ]
 ]) resources.set(href, item);
 
+  // A previous digital investigation should trigger the related lesson warm-up.
+  for (const [activity, lesson] of Object.entries({"mass-volume":"density","buoyancy":"density","viscosity":"viscosity","pressure":"pressure","phase":"phase","winter-lake":"water"})) {
+    const item = resources.get("../science/#matter/" + lesson);
+    if (item) resources.set("../computer-class/#science-matter-" + activity, item);
+  }
+
   let figureNumber = 0;
   function render(lastResource) {
     const item = resources.get(lastResource?.href);
