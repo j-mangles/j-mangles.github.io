@@ -51,6 +51,14 @@ window.CoverageSnapshot={
       "status": "now",
       "activities": [
         {
+          "href": "civilization-council.html#mesopotamia",
+          "title": "Civilization Council"
+        },
+        {
+          "href": "../computer-class/#social-civilization-council",
+          "title": "Comparative Civilization Council investigation"
+        },
+        {
           "href": "river-valley-lab.html?civilization=mesopotamia",
           "title": "River Valley Decision Lab"
         },
@@ -175,6 +183,14 @@ window.CoverageSnapshot={
       "name": "Ancient Egypt",
       "status": "next",
       "activities": [
+        {
+          "href": "civilization-council.html#egypt",
+          "title": "Civilization Council"
+        },
+        {
+          "href": "../computer-class/#social-civilization-council",
+          "title": "Comparative Civilization Council investigation"
+        },
         {
           "href": "river-valley-lab.html?civilization=egypt",
           "title": "River Valley Decision Lab"
@@ -358,6 +374,14 @@ window.CoverageSnapshot={
       "name": "Ancient Greece",
       "status": "soon",
       "activities": [
+        {
+          "href": "civilization-council.html#greece",
+          "title": "Civilization Council"
+        },
+        {
+          "href": "../computer-class/#social-civilization-council",
+          "title": "Comparative Civilization Council investigation"
+        },
         {
           "href": "classical-architecture.html#theatre",
           "title": "Inside a Greek theatre"
