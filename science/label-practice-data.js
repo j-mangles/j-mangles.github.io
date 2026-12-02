@@ -66,7 +66,7 @@
     // vacuoles
     '<g fill="#CFEBD2" stroke="#3F7F4B" stroke-width="4">' +
       '<ellipse cx="124" cy="166" rx="36" ry="23"/><ellipse cx="300" cy="100" rx="32" ry="21"/>' +
-      '<ellipse cx="156" cy="258" rx="30" ry="20"/><ellipse cx="470" cy="300" rx="28" ry="19"/>' +
+      '<ellipse cx="156" cy="258" rx="30" ry="20"/>' +
     '</g>' +
     // mitochondria
     mito(474, 208, 54, 27, '#E8614D', '#8E3528') +
