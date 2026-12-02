@@ -2750,5 +2750,447 @@ window.SocialAssessmentBank=[
     ],
     "c": 0,
     "why": "Population loss changed labour markets and social conditions."
+  },
+  {
+    "id": "ss-modern-world-l1-1",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l1",
+    "lessonName": "A Connected World, c. 1400–1850",
+    "href": "../social-studies/#modern-world-l1",
+    "q": "Which claim is supported?",
+    "a": [
+      "Global trade began in 1492.",
+      "Many societies had their own trade and knowledge networks before European expansion.",
+      "Only European societies had complex governments."
+    ],
+    "c": 1,
+    "why": "Existing networks linked African and Asian societies, and complex societies also existed in the Americas and Australasia."
+  },
+  {
+    "id": "ss-modern-world-l1-2",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l1",
+    "lessonName": "A Connected World, c. 1400–1850",
+    "href": "../social-studies/#modern-world-l1",
+    "q": "Why compare events across regions?",
+    "a": [
+      "To rank cultures from best to worst.",
+      "To assume everyone changed together.",
+      "To recognize overlapping histories and different experiences."
+    ],
+    "c": 2,
+    "why": "A comparative chronology avoids treating a single region's timeline as universal."
+  },
+  {
+    "id": "ss-modern-world-l2-1",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l2",
+    "lessonName": "Renaissance Ideas and Humanism",
+    "href": "../social-studies/#modern-world-l2",
+    "q": "What characterized Renaissance humanism?",
+    "a": [
+      "Study of classical texts and human affairs",
+      "Rejection of every religious belief",
+      "An end to all educational inequality"
+    ],
+    "c": 0,
+    "why": "Humanists studied texts, language, history and ethics, often alongside religious commitments."
+  },
+  {
+    "id": "ss-modern-world-l2-2",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l2",
+    "lessonName": "Renaissance Ideas and Humanism",
+    "href": "../social-studies/#modern-world-l2",
+    "q": "Why did patronage matter?",
+    "a": [
+      "It made every person wealthy.",
+      "It provided resources for some scholars and artists.",
+      "It eliminated political influence."
+    ],
+    "c": 1,
+    "why": "Patrons supplied resources but could also influence commissioned work."
+  },
+  {
+    "id": "ss-modern-world-l3-1",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l3",
+    "lessonName": "Art, Architecture and Observation",
+    "href": "../social-studies/#modern-world-l3",
+    "q": "What does linear perspective create?",
+    "a": [
+      "An illusion of depth on a flat surface",
+      "A historical date",
+      "A new language"
+    ],
+    "c": 0,
+    "why": "Converging lines can represent depth."
+  },
+  {
+    "id": "ss-modern-world-l3-2",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l3",
+    "lessonName": "Art, Architecture and Observation",
+    "href": "../social-studies/#modern-world-l3",
+    "q": "What can a commissioned artwork suggest?",
+    "a": [
+      "Every viewer's private thoughts",
+      "The interests of its patron and the artist's choices",
+      "The exact income of every worker"
+    ],
+    "c": 1,
+    "why": "Art provides evidence of choices and contexts but cannot establish every experience."
+  },
+  {
+    "id": "ss-modern-world-l4-1",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l4",
+    "lessonName": "Printing and the Movement of Ideas",
+    "href": "../social-studies/#modern-world-l4",
+    "q": "Why did reusable type matter?",
+    "a": [
+      "Pages could be reproduced without rewriting each copy.",
+      "Every book became free.",
+      "Printing began nowhere else before Gutenberg."
+    ],
+    "c": 0,
+    "why": "Type could be rearranged and reused for multiple copies."
+  },
+  {
+    "id": "ss-modern-world-l4-2",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l4",
+    "lessonName": "Printing and the Movement of Ideas",
+    "href": "../social-studies/#modern-world-l4",
+    "q": "What did printing not guarantee?",
+    "a": [
+      "More opportunities for circulation",
+      "Accurate information or universal literacy",
+      "Multiple copies of a text"
+    ],
+    "c": 1,
+    "why": "Access and reliability remained dependent on many factors."
+  },
+  {
+    "id": "ss-modern-world-l5-1",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l5",
+    "lessonName": "The Protestant Reformation",
+    "href": "../social-studies/#modern-world-l5",
+    "q": "Which factor helped reform ideas circulate?",
+    "a": [
+      "Printing",
+      "The disappearance of all rulers",
+      "Universal agreement"
+    ],
+    "c": 0,
+    "why": "Printed texts spread arguments to wider audiences."
+  },
+  {
+    "id": "ss-modern-world-l5-2",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l5",
+    "lessonName": "The Protestant Reformation",
+    "href": "../social-studies/#modern-world-l5",
+    "q": "Why did authority shift differently across regions?",
+    "a": [
+      "Every ruler followed identical beliefs.",
+      "Local rulers, institutions and religious movements made different choices.",
+      "Religious disputes never affected government."
+    ],
+    "c": 1,
+    "why": "Political and religious circumstances varied."
+  },
+  {
+    "id": "ss-modern-world-l6-1",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l6",
+    "lessonName": "Ocean Voyages and Their Motives",
+    "href": "../social-studies/#modern-world-l6",
+    "q": "Who completed the first circumnavigation expedition?",
+    "a": [
+      "Columbus",
+      "Elcano and surviving members of Magellan's expedition",
+      "Cook"
+    ],
+    "c": 1,
+    "why": "Magellan died before the expedition returned; Elcano led the return."
+  },
+  {
+    "id": "ss-modern-world-l6-2",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l6",
+    "lessonName": "Ocean Voyages and Their Motives",
+    "href": "../social-studies/#modern-world-l6",
+    "q": "Why is 'discovered an empty world' inaccurate?",
+    "a": [
+      "European sailors never travelled.",
+      "No maps were made.",
+      "Indigenous peoples already inhabited the lands reached."
+    ],
+    "c": 2,
+    "why": "Voyages connected existing societies and often led to colonization."
+  },
+  {
+    "id": "ss-modern-world-l7-1",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l7",
+    "lessonName": "Encounters, Colonization and Exchange",
+    "href": "../social-studies/#modern-world-l7",
+    "q": "What does the term Columbian Exchange describe?",
+    "a": [
+      "Only trade in gold",
+      "Movement of organisms and goods between hemispheres",
+      "An agreement granting equal rights to everyone"
+    ],
+    "c": 1,
+    "why": "The exchange included crops, animals and pathogens."
+  },
+  {
+    "id": "ss-modern-world-l7-2",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l7",
+    "lessonName": "Encounters, Colonization and Exchange",
+    "href": "../social-studies/#modern-world-l7",
+    "q": "Why is a two-way map not proof of equal benefit?",
+    "a": [
+      "All exchange is necessarily equal.",
+      "No people made choices.",
+      "Power, disease and coercion shaped consequences differently."
+    ],
+    "c": 2,
+    "why": "The movement of goods does not show who benefited or bore costs."
+  },
+  {
+    "id": "ss-modern-world-l8-1",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l8",
+    "lessonName": "Atlantic Slavery and Resistance",
+    "href": "../social-studies/#modern-world-l8",
+    "q": "What distinguishes forced transport from migration by choice?",
+    "a": [
+      "The distance travelled alone",
+      "Absence of consent and freedom",
+      "The type of ship"
+    ],
+    "c": 1,
+    "why": "Enslaved people were transported under coercion."
+  },
+  {
+    "id": "ss-modern-world-l8-2",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l8",
+    "lessonName": "Atlantic Slavery and Resistance",
+    "href": "../social-studies/#modern-world-l8",
+    "q": "What does Haiti's independence illustrate?",
+    "a": [
+      "Enslaved people had no agency.",
+      "Slavery ended everywhere in 1804.",
+      "Resistance and revolution could overturn colonial rule."
+    ],
+    "c": 2,
+    "why": "The Haitian Revolution was a major challenge to slavery and colonial power."
+  },
+  {
+    "id": "ss-modern-world-l9-1",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l9",
+    "lessonName": "Science, Evidence and Technology",
+    "href": "../social-studies/#modern-world-l9",
+    "q": "What did Galileo's observations of Jupiter's moons show?",
+    "a": [
+      "All objects must orbit Earth.",
+      "Some objects orbit a planet other than Earth.",
+      "Telescopes prove every scientific claim."
+    ],
+    "c": 1,
+    "why": "The moons orbit Jupiter, challenging the idea that all celestial objects orbit Earth."
+  },
+  {
+    "id": "ss-modern-world-l9-2",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l9",
+    "lessonName": "Science, Evidence and Technology",
+    "href": "../social-studies/#modern-world-l9",
+    "q": "Why did printed scientific work matter?",
+    "a": [
+      "It made evidence unnecessary.",
+      "It prevented disagreement.",
+      "It allowed others to compare claims and observations."
+    ],
+    "c": 2,
+    "why": "Circulation helped scholars evaluate and extend ideas."
+  },
+  {
+    "id": "ss-modern-world-l10-1",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l10",
+    "lessonName": "Rule of Law and Representative Government",
+    "href": "../social-studies/#modern-world-l10",
+    "q": "What is rule of law?",
+    "a": [
+      "A ruler can ignore any law.",
+      "Public authorities and individuals are subject to law.",
+      "Every law must be approved by a monarch alone."
+    ],
+    "c": 1,
+    "why": "Law constrains public authority rather than placing rulers above it."
+  },
+  {
+    "id": "ss-modern-world-l10-2",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l10",
+    "lessonName": "Rule of Law and Representative Government",
+    "href": "../social-studies/#modern-world-l10",
+    "q": "What did the English Bill of Rights of 1689 not establish?",
+    "a": [
+      "Limits on some royal actions",
+      "A stronger parliamentary role",
+      "Equal voting rights for everyone"
+    ],
+    "c": 2,
+    "why": "The settlement left major political exclusions in place."
+  },
+  {
+    "id": "ss-modern-world-l11-1",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l11",
+    "lessonName": "Revolution and Rights",
+    "href": "../social-studies/#modern-world-l11",
+    "q": "Which comparison is most useful?",
+    "a": [
+      "Rights statements prove equality existed for everyone.",
+      "Compare stated rights with who could actually exercise them.",
+      "All revolutions produced identical governments."
+    ],
+    "c": 1,
+    "why": "The gap between principles and practice reveals historical tensions."
+  },
+  {
+    "id": "ss-modern-world-l11-2",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l11",
+    "lessonName": "Revolution and Rights",
+    "href": "../social-studies/#modern-world-l11",
+    "q": "Which revolution led to Haitian independence?",
+    "a": [
+      "The English Civil War",
+      "The Protestant Reformation",
+      "The Haitian Revolution"
+    ],
+    "c": 2,
+    "why": "Haiti declared independence in 1804 after a struggle against colonial rule and slavery."
+  },
+  {
+    "id": "ss-modern-world-l12-1",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l12",
+    "lessonName": "The Industrial Revolution",
+    "href": "../social-studies/#modern-world-l12",
+    "q": "What was one effect of industrialization?",
+    "a": [
+      "Work increasingly moved into mechanized factories.",
+      "All working hours immediately became shorter.",
+      "Cities stopped growing."
+    ],
+    "c": 0,
+    "why": "Factory production and urban growth were major changes."
+  },
+  {
+    "id": "ss-modern-world-l12-2",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l12",
+    "lessonName": "The Industrial Revolution",
+    "href": "../social-studies/#modern-world-l12",
+    "q": "Why should output not be the only measure of progress?",
+    "a": [
+      "Output tells us every worker's experience.",
+      "Living conditions, safety, wages and environmental costs also matter.",
+      "Technology has no benefits."
+    ],
+    "c": 1,
+    "why": "Social and environmental outcomes can differ from productivity."
+  },
+  {
+    "id": "ss-modern-world-l13-1",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l13",
+    "lessonName": "Legacies: How the Modern World Was Shaped",
+    "href": "../social-studies/#modern-world-l13",
+    "q": "Which is the strongest legacy claim?",
+    "a": [
+      "All modern institutions are unchanged from 1500.",
+      "The period mattered only in Europe.",
+      "Later societies adapted ideas and technologies in different ways."
+    ],
+    "c": 2,
+    "why": "Legacies involve continuity and change."
+  },
+  {
+    "id": "ss-modern-world-l13-2",
+    "subject": "ss",
+    "unit": "modern-world",
+    "unitName": "Shaping the Modern World",
+    "lesson": "l13",
+    "lessonName": "Legacies: How the Modern World Was Shaped",
+    "href": "../social-studies/#modern-world-l13",
+    "q": "What should an evidence-based exhibition include?",
+    "a": [
+      "Only achievements of powerful rulers",
+      "Benefits, costs, multiple perspectives and specific evidence",
+      "Claims without sources"
+    ],
+    "c": 1,
+    "why": "Balanced interpretation uses evidence and recognizes different experiences."
   }
 ];
