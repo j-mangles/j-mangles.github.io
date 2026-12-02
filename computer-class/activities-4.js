@@ -114,7 +114,7 @@ store.activities.push(
  id:"social-historical-source",subject:"ss",subjectName:"Social Studies",grade:"Grade 8",
  title:"Mesopotamia: The Historian's Evidence Desk",time:"35–45 min",
  summary:"Differentiate artefacts from interpretations, examine irrigation decisions, and build a historically cautious claim.",
- lesson:"../social-studies/",lessonText:"Explore Mesopotamia and its geography",focus:"Ancient Societies · Historical inquiry, geography and GRAPES",
+ lesson:"../social-studies/#mesopotamia-l2",lessonText:"Read Cuneiform and the First Writing",focus:"Ancient Societies · Historical inquiry, geography and GRAPES",
  reading:[
   "HISTORIAN'S DESK — Ancient Mesopotamia includes communities that developed near the Tigris and Euphrates rivers. Irrigation systems helped farmers bring water to fields. Surplus crops, trade and specialized jobs contributed to organized city life over time.",
   "SOURCE CARD A — A fictional classroom drawing of a clay tablet listing grain received and grain distributed by a storehouse. SOURCE CARD B — A modern textbook paragraph explaining that some officials and workers tracked grain. SOURCE CARD C — A fictional student's statement: 'Everyone in every Mesopotamian city must have received the same amount of grain.'",
