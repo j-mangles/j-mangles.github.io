@@ -558,6 +558,54 @@ window.CoverageSnapshot={
       "status": "soon",
       "activities": [
         {
+          "href": "../computer-class/#social-rome-l1-inquiry",
+          "title": "Rome's origin: legend and evidence"
+        },
+        {
+          "href": "../computer-class/#social-rome-l2-inquiry",
+          "title": "Who held republican power?"
+        },
+        {
+          "href": "../computer-class/#social-rome-l3-inquiry",
+          "title": "Citizenship and family status"
+        },
+        {
+          "href": "../computer-class/#social-rome-l4-inquiry",
+          "title": "The logistics behind expansion"
+        },
+        {
+          "href": "../computer-class/#social-rome-l5-inquiry",
+          "title": "Rome and Carthage: competing accounts"
+        },
+        {
+          "href": "../computer-class/#social-rome-l6-inquiry",
+          "title": "Greek influence under Roman power"
+        },
+        {
+          "href": "../computer-class/#social-rome-l7-inquiry",
+          "title": "Why the Republic broke down"
+        },
+        {
+          "href": "../computer-class/#social-rome-l8-inquiry",
+          "title": "Augustus: image versus power"
+        },
+        {
+          "href": "../computer-class/#social-rome-l10-inquiry",
+          "title": "Slavery: read the evidence carefully"
+        },
+        {
+          "href": "../computer-class/#social-rome-l11-inquiry",
+          "title": "Changing religious policy"
+        },
+        {
+          "href": "../computer-class/#social-rome-l12-inquiry",
+          "title": "The West changes: multiple pressures"
+        },
+        {
+          "href": "../computer-class/#social-rome-l13-inquiry",
+          "title": "What survived? A legacy audit"
+        },
+        {
           "href": "classical-architecture.html#pantheon",
           "title": "Inside the Pantheon"
         },
@@ -747,7 +795,60 @@ window.CoverageSnapshot={
       "id": "middle-ages",
       "name": "Middle Ages",
       "status": "soon",
-      "activities": [],
+      "activities": [
+        {
+          "href": "../computer-class/#social-middle-ages-l1-inquiry",
+          "title": "After Rome: change or continuity?"
+        },
+        {
+          "href": "../computer-class/#social-middle-ages-l2-inquiry",
+          "title": "Two versions of an emperor"
+        },
+        {
+          "href": "../computer-class/#social-middle-ages-l3-inquiry",
+          "title": "Belief, movement and political change"
+        },
+        {
+          "href": "../computer-class/#social-middle-ages-l4-inquiry",
+          "title": "The travelling idea"
+        },
+        {
+          "href": "../computer-class/#social-middle-ages-l5-inquiry",
+          "title": "Norse evidence file"
+        },
+        {
+          "href": "../computer-class/#social-middle-ages-l6-inquiry",
+          "title": "Who owed what on the manor?"
+        },
+        {
+          "href": "../computer-class/#social-middle-ages-l7-inquiry",
+          "title": "Read the castle landscape"
+        },
+        {
+          "href": "../computer-class/#social-middle-ages-l8-inquiry",
+          "title": "A monastery's connections"
+        },
+        {
+          "href": "../computer-class/#social-middle-ages-l9-inquiry",
+          "title": "Crusades: whose account?"
+        },
+        {
+          "href": "../computer-class/#social-middle-ages-l10-inquiry",
+          "title": "From workshop to market"
+        },
+        {
+          "href": "../computer-class/#social-middle-ages-l11-inquiry",
+          "title": "Did Magna Carta create democracy?"
+        },
+        {
+          "href": "../computer-class/#social-middle-ages-l12-inquiry",
+          "title": "Silk Road: a network, not a road"
+        },
+        {
+          "href": "../computer-class/#social-middle-ages-l13-inquiry",
+          "title": "Black Death: explain the impact"
+        }
+      ],
       "lessons": [
         {
           "id": "l1",
