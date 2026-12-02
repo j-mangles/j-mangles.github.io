@@ -300,6 +300,7 @@ figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.35}
 <script src="greece-atlas.js"></script>
 <script src="rome-lessons.js?v=20261102b"></script>
 <script src="middle-ages-lessons.js?v=20261116a"></script>
+<script src="modern-world-lessons.js?v=20261202"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script>
@@ -837,7 +838,437 @@ const UNITS = [
     {d:"1347 CE",t:"Plague reaches parts of Europe",p:"constantinople"},
     {d:"1453 CE",t:"Constantinople conquered",p:"constantinople"}
   ],
-  lessons:window.MiddleAgesLessons }
+  lessons:window.MiddleAgesLessons },
+{
+  "id": "modern-world",
+  "n": "6",
+  "name": "Shaping the Modern World",
+  "status": "soon",
+  "span": "c. 1400 – 1850 CE",
+  "bbox": [
+    -175,
+    -60,
+    175,
+    75
+  ],
+  "anchor": [
+    -25,
+    28
+  ],
+  "intro": "Explore a connected world: Renaissance, Reformation, voyages and colonization, scientific change, rights and industrialization.",
+  "footnote": "Manitoba Cluster 5. This global overview uses modern place coordinates for orientation, not historical political boundaries.",
+  "places": [
+    {
+      "id": "beijing",
+      "name": "Beijing",
+      "ll": [
+        116.4,
+        39.9
+      ],
+      "kind": "city",
+      "date": "Ming and Qing China",
+      "text": "Capital of the Ming and Qing empires during much of this period."
+    },
+    {
+      "id": "benin",
+      "name": "Benin City",
+      "ll": [
+        5.63,
+        6.34
+      ],
+      "kind": "city",
+      "date": "Kingdom of Benin",
+      "text": "West African court arts, regional trade and encounters with Portuguese merchants."
+    },
+    {
+      "id": "istanbul",
+      "name": "Constantinople / Istanbul",
+      "ll": [
+        28.98,
+        41.01
+      ],
+      "kind": "city",
+      "date": "Ottoman capital from 1453",
+      "text": "A major centre connecting Europe and Asia."
+    },
+    {
+      "id": "tenochtitlan",
+      "name": "Tenochtitlan",
+      "ll": [
+        -99.13,
+        19.43
+      ],
+      "kind": "city",
+      "date": "Mexica capital",
+      "text": "Major Indigenous city conquered in 1521; modern Mexico City occupies the area."
+    },
+    {
+      "id": "cusco",
+      "name": "Cusco",
+      "ll": [
+        -71.97,
+        -13.52
+      ],
+      "kind": "city",
+      "date": "Inca capital",
+      "text": "Political centre of the Inca state in the Andes."
+    },
+    {
+      "id": "florence",
+      "name": "Florence",
+      "ll": [
+        11.25,
+        43.77
+      ],
+      "kind": "city",
+      "date": "Renaissance",
+      "text": "Centre of artistic patronage, scholarship and architecture."
+    },
+    {
+      "id": "rome",
+      "name": "Rome",
+      "ll": [
+        12.48,
+        41.9
+      ],
+      "kind": "city",
+      "date": "Renaissance and Catholic reform",
+      "text": "Centre of papal patronage and religious authority."
+    },
+    {
+      "id": "mainz",
+      "name": "Mainz",
+      "ll": [
+        8.27,
+        49.99
+      ],
+      "kind": "city",
+      "date": "c. 1455",
+      "text": "Gutenberg's European movable-type printing system."
+    },
+    {
+      "id": "wittenberg",
+      "name": "Wittenberg",
+      "ll": [
+        12.65,
+        51.87
+      ],
+      "kind": "city",
+      "date": "1517",
+      "text": "Associated with Martin Luther and the Reformation."
+    },
+    {
+      "id": "london",
+      "name": "London",
+      "ll": [
+        -0.12,
+        51.5
+      ],
+      "kind": "city",
+      "date": "1689",
+      "text": "Parliamentary government and later industrial and scientific change."
+    },
+    {
+      "id": "lisbon",
+      "name": "Lisbon",
+      "ll": [
+        -9.14,
+        38.72
+      ],
+      "kind": "city",
+      "date": "1497",
+      "text": "Departure of Vasco da Gama's expedition to India."
+    },
+    {
+      "id": "bristol",
+      "name": "Bristol",
+      "ll": [
+        -2.6,
+        51.45
+      ],
+      "kind": "city",
+      "date": "1497",
+      "text": "John Cabot sailed from this port."
+    },
+    {
+      "id": "seville",
+      "name": "Seville",
+      "ll": [
+        -5.99,
+        37.39
+      ],
+      "kind": "city",
+      "date": "1519",
+      "text": "The Magellan–Elcano expedition began its voyage from this region."
+    },
+    {
+      "id": "calicut",
+      "name": "Calicut (Kozhikode)",
+      "ll": [
+        75.78,
+        11.25
+      ],
+      "kind": "city",
+      "date": "1498",
+      "text": "Established Indian Ocean trading port reached by da Gama."
+    },
+    {
+      "id": "caribbean",
+      "name": "Caribbean landfall region",
+      "ll": [
+        -74.5,
+        24
+      ],
+      "kind": "city",
+      "date": "1492",
+      "text": "Approximate region of Columbus's first landfall; exact island disputed."
+    },
+    {
+      "id": "botany",
+      "name": "Botany Bay",
+      "ll": [
+        151.2,
+        -34
+      ],
+      "kind": "city",
+      "date": "1770",
+      "text": "Cook's first Pacific expedition visited lands already inhabited by Aboriginal peoples."
+    },
+    {
+      "id": "cebu",
+      "name": "Cebu",
+      "ll": [
+        123.9,
+        10.3
+      ],
+      "kind": "city",
+      "date": "1521",
+      "text": "Part of the Magellan–Elcano voyage route."
+    },
+    {
+      "id": "haiti",
+      "name": "Haiti",
+      "ll": [
+        -72.3,
+        18.55
+      ],
+      "kind": "city",
+      "date": "1804",
+      "text": "Independence after a revolution against slavery and colonial rule."
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "ll": [
+        2.35,
+        48.86
+      ],
+      "kind": "city",
+      "date": "1789",
+      "text": "Centre of major events of the French Revolution."
+    },
+    {
+      "id": "philadelphia",
+      "name": "Philadelphia",
+      "ll": [
+        -75.16,
+        39.95
+      ],
+      "kind": "city",
+      "date": "1776",
+      "text": "The Declaration of Independence was adopted here."
+    },
+    {
+      "id": "manchester",
+      "name": "Manchester",
+      "ll": [
+        -2.24,
+        53.48
+      ],
+      "kind": "city",
+      "date": "c. 1800",
+      "text": "Major centre of textile industrialization."
+    }
+  ],
+  "timeline": [
+    {
+      "d": "1405–1433",
+      "t": "Zheng He's voyages",
+      "p": "beijing"
+    },
+    {
+      "d": "1436",
+      "t": "Florence Cathedral dome completed",
+      "p": "florence"
+    },
+    {
+      "d": "1453",
+      "t": "Ottoman conquest of Constantinople",
+      "p": "istanbul"
+    },
+    {
+      "d": "c. 1455",
+      "t": "Gutenberg Bible printed",
+      "p": "mainz"
+    },
+    {
+      "d": "1492",
+      "t": "Columbus reaches Caribbean",
+      "p": "caribbean"
+    },
+    {
+      "d": "1497",
+      "t": "Cabot sails from Bristol",
+      "p": "bristol"
+    },
+    {
+      "d": "1498",
+      "t": "Da Gama reaches Calicut",
+      "p": "calicut"
+    },
+    {
+      "d": "1517",
+      "t": "Luther circulates objections",
+      "p": "wittenberg"
+    },
+    {
+      "d": "1519–1522",
+      "t": "Magellan–Elcano expedition",
+      "p": "seville"
+    },
+    {
+      "d": "1521",
+      "t": "Conquest of Tenochtitlan",
+      "p": "tenochtitlan"
+    },
+    {
+      "d": "1543",
+      "t": "Copernicus publishes planetary model"
+    },
+    {
+      "d": "1687",
+      "t": "Newton publishes Principia",
+      "p": "london"
+    },
+    {
+      "d": "1689",
+      "t": "English Bill of Rights",
+      "p": "london"
+    },
+    {
+      "d": "c. 1760–1850",
+      "t": "Industrialization expands",
+      "p": "manchester"
+    },
+    {
+      "d": "1768–1771",
+      "t": "Cook's first Pacific voyage",
+      "p": "botany"
+    },
+    {
+      "d": "1776",
+      "t": "American Declaration of Independence",
+      "p": "philadelphia"
+    },
+    {
+      "d": "1789",
+      "t": "French Revolution begins",
+      "p": "paris"
+    },
+    {
+      "d": "1791–1804",
+      "t": "Haitian Revolution and independence",
+      "p": "haiti"
+    }
+  ],
+  "activities": [
+    {
+      "href": "modern-world-lab.html#print",
+      "title": "Printing Workshop",
+      "blurb": "Compare hand copying and printing."
+    },
+    {
+      "href": "modern-world-lab.html#voyages",
+      "title": "Voyage Atlas",
+      "blurb": "Trace five approximate ocean voyages."
+    },
+    {
+      "href": "modern-world-lab.html#law",
+      "title": "Rule of Law Case Desk",
+      "blurb": "Evaluate constitutional constraints."
+    },
+    {
+      "href": "modern-world-lab.html#industry",
+      "title": "Industrial Change Lab",
+      "blurb": "Compare production and labour trade-offs."
+    },
+    {
+      "href": "../computer-class/#social-modern-l1-inquiry",
+      "title": "Modern world · A Connected World, c. 1400–1850",
+      "blurb": "45 min · The world was already connected before European overseas expansion; different societies changed in overlapping ways."
+    },
+    {
+      "href": "../computer-class/#social-modern-l2-inquiry",
+      "title": "Modern world · Renaissance Ideas and Humanism",
+      "blurb": "45 min · Renaissance thinkers studied classical texts, human experience and the natural world while working within existing religious and political traditions."
+    },
+    {
+      "href": "../computer-class/#social-modern-l3-inquiry",
+      "title": "Modern world · Art, Architecture and Observation",
+      "blurb": "50 min · Renaissance artists and architects used techniques such as linear perspective, classical forms and close observation to produce new representations."
+    },
+    {
+      "href": "../computer-class/#social-modern-l4-inquiry",
+      "title": "Modern world · Printing and the Movement of Ideas",
+      "blurb": "50 min · Printing reduced the effort of reproducing texts and changed who could circulate ideas, although access remained unequal."
+    },
+    {
+      "href": "../computer-class/#social-modern-l5-inquiry",
+      "title": "Modern world · The Protestant Reformation",
+      "blurb": "50 min · Religious debate, printing and political interests changed Christian institutions and relations between religious and state authority."
+    },
+    {
+      "href": "../computer-class/#social-modern-l6-inquiry",
+      "title": "Modern world · Ocean Voyages and Their Motives",
+      "blurb": "55 min · European overseas voyages sought trade, power and religious goals using navigational knowledge developed across societies."
+    },
+    {
+      "href": "../computer-class/#social-modern-l7-inquiry",
+      "title": "Modern world · Encounters, Colonization and Exchange",
+      "blurb": "50 min · Overseas connections moved crops, ideas and people, but colonization created unequal and often coercive relationships."
+    },
+    {
+      "href": "../computer-class/#social-modern-l8-inquiry",
+      "title": "Modern world · Atlantic Slavery and Resistance",
+      "blurb": "50 min · The Atlantic slave trade and plantation systems enriched some institutions through the coerced labour and displacement of enslaved people, who resisted in many ways."
+    },
+    {
+      "href": "../computer-class/#social-modern-l9-inquiry",
+      "title": "Modern world · Science, Evidence and Technology",
+      "blurb": "50 min · New instruments, mathematics and methods changed explanations of nature and practical technology; ideas developed through debate rather than a single sudden revolution."
+    },
+    {
+      "href": "../computer-class/#social-modern-l10-inquiry",
+      "title": "Modern world · Rule of Law and Representative Government",
+      "blurb": "50 min · Rule of law limits arbitrary power; representative institutions developed unevenly and did not initially grant equal political rights."
+    },
+    {
+      "href": "../computer-class/#social-modern-l11-inquiry",
+      "title": "Modern world · Revolution and Rights",
+      "blurb": "50 min · Revolutions challenged established authority and articulated rights, yet the gap between proclaimed principles and lived equality remained."
+    },
+    {
+      "href": "../computer-class/#social-modern-l12-inquiry",
+      "title": "Modern world · The Industrial Revolution",
+      "blurb": "55 min · Mechanized production and new energy systems transformed work, settlement and the environment, producing benefits and serious costs."
+    },
+    {
+      "href": "../computer-class/#social-modern-l13-inquiry",
+      "title": "Modern world · Legacies: How the Modern World Was Shaped",
+      "blurb": "50 min · The period's legacies include knowledge, institutions and technologies as well as continuing inequalities and contested histories."
+    }
+  ],
+  lessons:window.ModernWorldLessons }
 ];
 
 /* Fertile Crescent band */
@@ -1235,6 +1666,7 @@ function renderSheet(keepTicketOpen=false){
     ${u.id==="rome"&&l.id==="l9"?'<p><a class="atlas-compare-link" href="colosseum-studio.html">Explore the Colosseum</a> · <a href="../computer-class/#social-rome-colosseum">Digital investigation</a></p><p><a class="atlas-compare-link" href="rome-city-planner.html">Plan a Roman town</a> · <a href="../computer-class/#social-rome-city">Digital investigation</a></p>':""}
     ${u.id==="rome"&&l.id==="l9"?'<p><a class="atlas-compare-link" href="rome-aqueduct-engineering.html">Build a Roman aqueduct</a> · <a href="../computer-class/#social-rome-aqueduct">Digital investigation</a></p>':""}
     ${((u.id==="rome"&&l.id!=="l9")||u.id==="middle-ages")?`<p><a class="atlas-compare-link" href="../computer-class/#social-${u.id}-${l.id}-inquiry">Open the full-period digital investigation</a></p>`:""}
+    ${u.id==="modern-world"?`<p><a class="atlas-compare-link" href="../computer-class/#social-modern-${l.id}-inquiry">Open the full-period digital investigation</a></p>`:""}
     <h3>Check yourself</h3>${qs}
     ${nAns===l.check.length?`<div class="qscore">${nRight} out of ${l.check.length}${nRight===l.check.length?". Nice, you've got this lesson.":". Have another look at the notes above, then try again."} <button class="btn ghost" id="retry" style="margin-left:8px">Try again</button></div>`:""}
     <details class="exit-ticket" id="ss-exit-ticket">
