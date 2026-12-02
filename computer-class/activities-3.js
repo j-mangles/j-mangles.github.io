@@ -55,7 +55,7 @@ store.activities.push(
 {
  id:"social-trade-network",subject:"ss",subjectName:"Social Studies",grade:"Grade 8",title:"Mesopotamian Trade: City-State Decisions",time:"35–45 min",
  summary:"Investigate specialization, trade-offs, and river geography in an ancient city-state scenario.",
- lesson:"../social-studies/",lessonText:"Explore the Mesopotamia lessons",focus:"Mesopotamia · Economy, geography and political choices",
+ lesson:"../social-studies/#mesopotamia-l5",lessonText:"Read Trade, Technology and Everyday Life",focus:"Mesopotamia · Economy, geography and political choices",
  reading:[
   "CLASSROOM SCENARIO — A fictional Mesopotamian city-state beside a river has produced extra grain during a good harvest. It needs timber for building, stone for tools, and copper for metalworking. These resources are not all easily available nearby. Merchants propose trading some grain for materials from other regions.",
   "The city also faces a problem: canals need repairs before the next dry season. Leaders are debating how much grain to reserve locally, how much to trade, and how much to support workers repairing the canals.",
