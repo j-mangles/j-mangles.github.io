@@ -27,7 +27,16 @@ function checkOverflow(actual,where,width){assert.ok(actual.scroll<=actual.viewp
   assert.equal(await assignmentsLink.getAttribute("href"),"computer-class/");
   await assignmentsLink.click();
   await page.locator(".cc-entry").first().waitFor({state:"visible"});
-  assert.equal(await page.locator(".cc-entry").count(),23,"All 23 assignments listed");
+  const catalogue = await page.evaluate(() => window.ComputerClassData.activities.map(activity => "#" + activity.id));
+  const links = await page.locator(".cc-entry").evaluateAll(entries => entries.map(entry => entry.getAttribute("href")));
+  assert.deepEqual(links.sort(), catalogue.sort(), "Every registered assignment is reachable");
+  for (const id of ["science-recovery-broadcast","social-ballot-exhibit","math-store-sheet","ela-projector-scene","thinking-case-hearing"]) {
+   await page.goto(BASE+"/computer-class/#"+id);
+   await page.locator(".cc-question textarea").first().fill("Workshop draft for the browser check.");
+   await page.reload();
+   assert.equal(await page.locator(".cc-question textarea").first().inputValue(),"Workshop draft for the browser check.");
+   checkOverflow(await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:window.innerWidth})),id,width);
+  }
   assert.ok(await page.locator(".cc-policy").innerText().then(x=>x.includes("Nothing is submitted")));
   checkOverflow(await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:window.innerWidth})),"directory",width);
   for(const id of routes){
@@ -286,6 +295,6 @@ function checkOverflow(actual,where,width){assert.ok(actual.scroll<=actual.viewp
   assert.deepEqual(errors,[],"No uncaught JS errors at "+width+"px");
   await page.close();
  }
- console.log("Computer Class Chrome pass: 23 assignments, local Science evidence hand-offs, teacher review backup/restore, six labs and two screen sizes.");
+ console.log("Computer Class Chrome pass: assignments, local Science evidence hand-offs, teacher review backup/restore, six labs and two screen sizes.");
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -138,3 +138,27 @@ assert.match(html,/src="app.js/);
 for(const name of ["activities-2.js","activities-3.js","activities-4.js","labs.js"])assert.ok(html.includes('src="'+name));
 assert.match(fs.readFileSync(path.join(root,"computer-class","style.css"),"utf8"),/@media print/);
 console.log("Computer Class passed:",data.activities.length,"assignments,",qids.size,"responses, reports, links and evidence.");
+
+const originalCount=data.activities.length;
+vm.runInNewContext(fs.readFileSync(path.join(root,"computer-class","production-workshops.js"),"utf8"),ctx);
+const workshops=data.activities.slice(originalCount);
+assert.deepEqual(Array.from(workshops,a=>a.subject).sort(),["ct","ela","math","sci","ss"]);
+for(const page of ["index.html","teacher.html"]){
+ const source=fs.readFileSync(path.join(root,"computer-class",page),"utf8");
+ assert.ok(source.includes('src="production-workshops.js"'),page+" registers the workshops");
+}
+for(const activity of workshops){
+ loc.hash="#"+activity.id;win.handlers.hashchange();
+ assert.ok(domRoot.innerHTML.includes(activity.title),activity.id+" opens");
+ for(const q of engine.allQuestions(activity)){
+  assert.ok(!qids.has(q.id));qids.add(q.id);
+  if(q.type==="choice")assert.ok(engine.grade(q,String(q.correct)));
+  if(q.type==="number")assert.ok(engine.grade(q,String(q.answer)));
+ }
+ const response=engine.allQuestions(activity).find(q=>q.type==="text");
+ domRoot.listeners.input({target:{dataset:{id:response.id},value:"My completed workshop product."}});
+ assert.match(engine.reportText(),/My completed workshop product/);
+ assert.equal(engine.teacherPayload().answers[response.id],"My completed workshop product.");
+}
+assert.equal(fs.readFileSync(path.join(root,"computer-class","store-repair.csv"),"utf8").trim().split("\n")[1],"Binder,40,25%,10%,=B2*(1-C2)+B2*D2");
+console.log("Five production workshops passed catalogue, routing, answer, export and starter checks.");
