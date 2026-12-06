@@ -61,6 +61,7 @@ function mount(hsi){
  '<label>Explain: choose two structures from different systems and describe how they work together.'+
  '<textarea id="oi-explain" placeholder="The lungs... and the heart... cooperate because..."></textarea></label>'+
  '<div class="oi-actions"><button type="button" id="oi-export">Download my organ investigation</button></div>'+
+ '<p><a href="rally-investigation.html">After the whistle · Trace gases between lungs and muscles</a></p>'+
  '<p id="oi-download-status" class="oi-feedback" role="status"></p>'+
  '<p class="hint">A simplified diagram for learning—not anatomically to scale. This activity records progress only within the current browser tab.</p>';
  const quiz=hsi.querySelector(".quiz");
