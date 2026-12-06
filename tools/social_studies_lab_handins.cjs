@@ -50,4 +50,25 @@ module.exports = async function socialStudiesLabHandins(page, origin) {
   assert.match(sargon, /The king is larger/);
   assert.match(sargon, /Loyal governors/);
   assert.match(sargon, /\[Unanswered\]/);
+
+  await page.goto(origin + "/social-studies/#mesopotamia-l4b");
+  await page.locator('#sheet a[href="hammurabi-court-lab.html"]').click();
+  const courtDownload = page.locator("[data-download]");
+  await courtDownload.click();
+  assert.match(await page.locator("[data-download-status]").innerText(), /two sources/);
+  await page.locator("#predict-a").fill("I would ask for witnesses.");
+  await page.locator('[name=position][value=order]').check();
+  await page.locator('[name=evidence][value=law1]').check();
+  await page.locator('[name=evidence][value=prologue]').check();
+  await page.locator("[data-build-argument]").click();
+  await courtDownload.click();
+  assert.match(await page.locator("[data-download-status]").innerText(), /Explain how/);
+  await page.locator("#explain").fill("The penalty could discourage unproved accusations.");
+  await page.locator("#challenge").fill("The prologue promises protection, but the penalty gives little room for error.");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  const court = await textFile(page, courtDownload, "hammurabi-court-argument.txt");
+  assert.match(court, /more concerned with order/);
+  assert.match(court, /Law 1 · the unproved accusation/);
+  assert.match(court, /prologue promises protection/);
+  assert.match(court, /Case A · The unproved accusation\nMy prediction: I would ask for witnesses/);
 };

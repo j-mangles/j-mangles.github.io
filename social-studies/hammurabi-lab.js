@@ -50,6 +50,37 @@
       form.querySelector("[data-argument-output]").textContent=result.text;
       form.querySelector("[data-argument-output]").classList.toggle("ready",result.ok);
     });
+    root.querySelector("[data-download]").addEventListener("click", () => {
+      const position = form.querySelector("[name=position]:checked");
+      const sources = [...form.querySelectorAll("[name=evidence]:checked")];
+      const explanation = root.querySelector("#explain");
+      const challenge = root.querySelector("#challenge");
+      const status = root.querySelector("[data-download-status]");
+      if (!position || sources.length < 2) {
+        status.textContent = "Choose a position and at least two sources for your argument.";
+        form.querySelector(position ? "[name=evidence]:not(:checked)" : "[name=position]").focus();
+        return;
+      }
+      for (const field of [explanation, challenge]) {
+        if (!field.value.trim()) {
+          status.textContent = field === explanation ? "Explain how your sources support your position." : "Respond to a detail someone might use to challenge your argument.";
+          field.focus();
+          return;
+        }
+      }
+      const lines = ["Hammurabi’s Court — My Argument", "", position.labels[0].textContent.trim(),
+        "", "Sources I used", ...sources.map(field => field.labels[0].textContent.trim()),
+        "", "How my sources support my position", explanation.value.trim(),
+        "", "A challenge and my response", challenge.value.trim()];
+      root.querySelectorAll("[data-case-card]").forEach(card => {
+        const prediction = card.querySelector("textarea").value.trim();
+        if (prediction) lines.push("", card.querySelector("h3").textContent, "My prediction: " + prediction);
+      });
+      const observation = root.querySelector("#class-observation").value.trim();
+      if (observation) lines.push("", "My observation about injury and social class", observation);
+      window.downloadLabText("hammurabi-court-argument.txt", lines);
+      status.textContent = "Hand in hammurabi-court-argument.txt using your teacher’s instructions.";
+    });
     const reset=root.querySelector("[data-clear]");
     if(reset)reset.addEventListener("click",function(){
       root.querySelectorAll("textarea").forEach(x=>x.value="");
@@ -57,7 +88,7 @@
       root.querySelectorAll("select").forEach(x=>x.selectedIndex=0);
       root.querySelectorAll("[data-case-outcome],[data-eye-details]").forEach(x=>x.hidden=true);
       root.querySelectorAll("[data-reveal]").forEach(x=>{x.disabled=false;x.textContent="Reveal the historical decision";});
-      root.querySelectorAll("[data-case-status],[data-eye-feedback],[data-argument-output]").forEach(x=>x.textContent="");
+      root.querySelectorAll("[data-case-status],[data-eye-feedback],[data-argument-output],[data-download-status]").forEach(x=>x.textContent="");
     });
   }
   window.HammurabiCourtLab={cases:cases,classes:classes,evidence:evidence,buildArgument:buildArgument,mount:mount};
