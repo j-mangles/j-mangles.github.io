@@ -69,11 +69,33 @@
       const reason=root.querySelector("[data-advice-reason]").value;
       root.querySelector("[data-advice-output]").textContent=buildAdvice(tool,reason);
     });
+    root.querySelector("[data-download]").addEventListener("click", () => {
+      const output = root.querySelector("[data-download-status]");
+      const fields = [...root.querySelectorAll("main select, main textarea")];
+      if (!fields.some(field => field.value.trim())) {
+        output.textContent = "Record a choice or an observation before downloading.";
+        fields[0].focus();
+        return;
+      }
+      const lines = ["Sargon’s Empire — Evidence Report"];
+      for (const section of root.querySelectorAll("main section")) {
+        const items = [...section.querySelectorAll("select, textarea")];
+        if (!items.length) continue;
+        lines.push("", section.querySelector("h2").textContent);
+        for (const field of items) {
+          const prompt = field.labels[0]?.textContent || field.closest(".claim-row")?.querySelector("p").textContent || field.parentElement.firstChild.textContent;
+          const answer = field.tagName === "SELECT" && field.value ? field.selectedOptions[0].textContent : field.value.trim();
+          lines.push(prompt.trim(), answer || "[Unanswered]", "");
+        }
+      }
+      window.downloadLabText("sargon-evidence-report.txt", lines);
+      output.textContent = "Hand in sargon-evidence-report.txt using your teacher’s instructions.";
+    });
     const clear=root.querySelector("[data-clear]");
     if(clear)clear.addEventListener("click",function(){
       root.querySelectorAll("select").forEach(x=>x.selectedIndex=0);
       root.querySelectorAll("textarea").forEach(x=>x.value="");
-      root.querySelectorAll("[data-claim-output],[data-empire-output],[data-advice-output]").forEach(x=>x.textContent="");
+      root.querySelectorAll("[data-claim-output],[data-empire-output],[data-advice-output],[data-download-status]").forEach(x=>x.textContent="");
     });
   }
   window.SargonSourceLab={claims:claims,empire:empire,score:score,claimFeedback:claimFeedback,empireFeedback:empireFeedback,buildAdvice:buildAdvice,mount:mount};

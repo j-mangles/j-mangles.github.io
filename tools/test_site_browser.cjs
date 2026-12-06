@@ -676,6 +676,8 @@ async function settlement(page,width){
   page=await browser.newPage({viewport:{width:1280,height:800},deviceScaleFactor:1,reducedMotion:"reduce"});
   const jsErrors=[];
   page.on("pageerror",err=>jsErrors.push({url:page.url(),message:err.message}));
+  stage="Social Studies lab hand-ins";
+  await require("./social_studies_lab_handins.cjs")(page,origin);
   stage="homepage";
   await goto(page,"/",".home-tiles .home-tile");
   assert.equal(await page.locator(".home-tile").count(),5,"Homepage should have five course cards");
@@ -1194,6 +1196,8 @@ async function settlement(page,width){
   await goto(phone,"/",".home-tiles .home-tile");
   await checkNoHorizontalOverflow(phone,"Homepage mobile");
   await capture(phone,"home-mobile");
+  stage="Social Studies lab hand-ins on phones";
+  await require("./social_studies_lab_handins.cjs")(phone,origin);
   stage="illustrated directory and smartboard reveals on mobile";
   await illustratedDirectory(phone,390);
   await unitAssessmentPair(phone,390);
