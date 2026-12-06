@@ -491,7 +491,9 @@ async function rallyAssessments(page,width){
   if(i===2){
    await loc("rally-minute").fill("4");assert.match(await loc("rally-reading").innerText(),/92 beats/);
    await checkNoHorizontalOverflow(page,"projected graph "+width);
-   await page.locator('[data-round]:visible .pulse-chart').screenshot({path:path.join(artifacts,"rally-graph-"+width+".png")});
+   const round = page.locator("[data-round]:visible");
+   assert.equal(await round.locator(".pulse-chart").count(),2,"Recovery round presents both rates");
+   await round.screenshot({path:path.join(artifacts,"rally-graph-"+width+".png")});
   }
   await loc("reveal").click();
   const pairs=page.locator("#marks button");assert.equal(await pairs.count(),3);

@@ -80,6 +80,10 @@ window.GreeceLessons=[
     "activity": {
       "href": "greek-inquiry-lab.html#found",
       "title": "Try the Found a City Lab"
+    },
+    "additionalActivity": {
+      "href": "corinth-cargo.html",
+      "title": "Plan a cargo route to Corinth"
     }
   },
   {
@@ -372,6 +376,10 @@ window.GreeceLessons=[
     "activity": {
       "href": "greek-inquiry-lab.html#ostracism",
       "title": "Open the Mystery in the Well Investigation"
+    },
+    "additionalActivity": {
+      "href": "greek-inquiry-lab.html#citizens",
+      "title": "Assess eight residents in Citizen for a Day"
     }
   },
   {

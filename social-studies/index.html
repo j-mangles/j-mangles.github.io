@@ -296,7 +296,7 @@ figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.35}
 <script src="../assets/model3d.js"></script>
 <script src="egypt-3d.js"></script>
 <script src="egypt-lessons.js"></script>
-<script src="greece-lessons.js?v=20261116a"></script>
+<script src="greece-lessons.js?v=20261206a"></script>
 <script src="greece-atlas.js"></script>
 <script src="rome-lessons.js?v=20261102b"></script>
 <script src="middle-ages-lessons.js?v=20261116a"></script>
@@ -1656,7 +1656,7 @@ function renderSheet(keepTicketOpen=false){
     ${places.length?`<h3>On the map</h3><div class="chips">${places.map(p=>`<button class="chip" data-place="${p.id}">${glyph(p.kind)}${esc(p.name)}</button>`).join("")}</div>`:""}
     <h3>Your work</h3><p>${esc(l.work)}</p>
     ${u.id==="egypt"&&l.id==="l13"?'<nav class="lesson-activities" aria-label="Egypt assessment"><a href="egypt-fact-myth.html#quiz"><span class="activity-format" data-format="quiz">Quiz</span> Egypt evidence quiz</a><a href="egypt-exhibit-test.html"><span class="activity-format" data-format="test">Test</span> Egypt on Exhibit</a></nav>':""}
-    ${activity?`<p><a class="atlas-compare-link" href="${esc(activity.href)}">${u.id==="egypt"&&l.id==="l13"?'<span class="activity-format" data-format="review">Review game</span> · ':""}${esc(activity.title||"Open investigation")}</a></p>`:""}<p class="fine">Get the handout from Mr. Mangles if you don't have it.</p>
+    ${activity?`<p><a class="atlas-compare-link" href="${esc(activity.href)}">${u.id==="egypt"&&l.id==="l13"?'<span class="activity-format" data-format="review">Review game</span> · ':""}${esc(activity.title||"Open investigation")}</a></p>`:""}${l.additionalActivity?`<p><a class="atlas-compare-link" href="${esc(l.additionalActivity.href)}">${esc(l.additionalActivity.title)}</a></p>`:""}<p class="fine">Get the handout from Mr. Mangles if you don't have it.</p>
     ${u.id==="egypt"&&l.id==="l3"?'<p><a class="atlas-compare-link" href="../computer-class/#social-giza-field-report">Giza Harbour · Individual evidence assignment</a></p>':""}
     ${u.id==="egypt"&&["l1","l8"].includes(l.id)?'<p><a class="atlas-compare-link" href="../computer-class/#social-nile-advantage">Was the Nile always an advantage? · Computer Class investigation</a></p>':""}
     ${u.id==="greece"&&["l1","l5","l6","l8"].includes(l.id)?`<p><a class="atlas-compare-link" href="../computer-class/#social-greece-${({l1:"trade",l5:"assembly",l6:"perspectives",l8:"tribute"})[l.id]}">Complete the digital investigation · Computer Class</a></p>`:""}

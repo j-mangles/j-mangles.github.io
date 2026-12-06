@@ -26,9 +26,10 @@ const lives=[
 ["Unfree person","Enslaved worker in home, shop, farm or mine.","Helot forced to farm and surrender part of harvest."],
 ["Free outsider","A metic can trade but cannot vote.","A perioikos can trade and serve in army but cannot vote."]
 ];
-const memory={},scores={},votes={};let tab=activities.includes(location.hash.slice(1))?location.hash.slice(1):"found";
+const prompts={},memory={},scores={},votes={};let tab=activities.includes(location.hash.slice(1))?location.hash.slice(1):"found";
 let selected="A",role=0;
 function textArea(key,label){
+ prompts[key]=label;
  const wrap=document.createElement("label");wrap.className="write";wrap.textContent=label;
  const ta=document.createElement("textarea");ta.dataset.key=key;ta.placeholder="Use details from the sources to explain your reasoning.";
  ta.value=memory[key]||"";ta.addEventListener("input",()=>memory[key]=ta.value);
@@ -195,16 +196,27 @@ function siteGame(){
 function citizenGame(){
  intro("05","Citizen for a Day","Athens, 440 BCE. All eight residents are invented, but the citizenship rules reflect the student task. Ask who could participate in the Assembly.");
  const root=container();
- voters.forEach((p,i)=>{
-  const el=card(p[0],"Would this resident be allowed to vote?");
-  const feedback=document.createElement("p");feedback.className="status";
-  function respond(yes){
-   votes[i]=yes;feedback.textContent=(yes===p[1]?"Supported. ":"Reconsider. ")+p[2];
-   count.textContent=Object.keys(votes).length+" of 8 assessed; "+voters.filter((v,j)=>votes[j]===v[1]).length+" match the rule.";
+ const count=document.createElement("p");count.className="status";count.setAttribute("role","status");
+ function showCount(){
+  const matching=voters.filter((resident,index)=>votes[index]===resident[1]).length;
+  count.textContent=Object.keys(votes).length+" of "+voters.length+" assessed; "+matching+" match the rule.";
+ }
+ voters.forEach(([resident,eligible,reason],i)=>{
+  const el=card(resident,"Would this resident be allowed to vote?");
+  const feedback=document.createElement("p");feedback.className="status";feedback.setAttribute("aria-live","polite");
+  const yes=button("Could vote",()=>respond(true)),no=button("Could not vote",()=>respond(false));
+  function showChoice(){
+   const choice=votes[i];
+   yes.setAttribute("aria-pressed",String(choice===true));
+   no.setAttribute("aria-pressed",String(choice===false));
+   feedback.textContent=choice===undefined ? "" : (choice?"Could vote. ":"Could not vote. ")+(choice===eligible?"Supported. ":"Reconsider. ")+reason+".";
   }
-  const yes=button("Could vote",()=>respond(true)),no=button("Could not vote",()=>respond(false));yes.dataset.person=String(i);no.dataset.person=String(i);el.append(yes,no,feedback);root.append(el);
+  function respond(choice){votes[i]=choice;showChoice();showCount();}
+  yes.dataset.person=String(i);no.dataset.person=String(i);
+  showChoice();el.append(yes,no,feedback);root.append(el);
  });
- const count=document.createElement("p");count.className="status";count.textContent="0 of 8 assessed";root.append(count);
+ showCount();root.append(count);
+ root.append(textArea("citizen-comparison","Compare Theron and Kephalos. Who could vote in Athens in 440 BCE? Use one detail about each man to explain whether wealth decided the outcome."));
  root.append(card("The Themistocles ostraka","In a well, excavators found 190 pottery votes with the same name, written by only 14 hands. What could explain the pattern? What cannot it prove?"));
  root.append(textArea("citizen-ostraka","What does the pottery evidence suggest?"));
  root.append(textArea("citizen-judgement","Compare democracy in ancient Athens and modern Canada."));
@@ -258,10 +270,15 @@ function ostracismGame(){
  const caution=document.createElement("p");caution.className="hint";caution.textContent="Historical interpretation: the pottery clues do not identify the people who prepared the pieces or establish their motive. Treat each explanation as a hypothesis until more evidence is available.";root.append(caution);
 }
 function report(){
- return ["GRADE 8 ANCIENT GREECE — INQUIRY RESPONSE","Activity: "+tab,"Selected colony: "+selected,"Role: "+lives[role][0],
- "Scoring: "+JSON.stringify(scores),"Voting: "+JSON.stringify(votes),
+ return ["GRADE 8 ANCIENT GREECE — INQUIRY RESPONSE","Activity: "+document.querySelector('[data-tab="'+tab+'"]').textContent,
+ ...(tab==="found"||originalPlan||Object.keys(scores).length||memory["found-why"]||memory["found-risk"]?["Selected colony: "+selected,...cities.flatMap(([id])=>{
+  const ratings=siteNeeds.filter(need=>scores[id+":"+need]).map(need=>need+" "+scores[id+":"+need]+"/3");
+  return ratings.length?["Site "+id+": "+ratings.join(", ")]:[];
+ })]:[]),
+ ...(tab==="lot"||Object.keys(memory).some(key=>key.startsWith("lot-"))?["Role: "+lives[role][0]]:[]),...(Object.keys(votes).length?["Voting in Athens, 440 BCE",...voters.flatMap(([name,eligible,reason],i)=>
+   votes[i]===undefined?[]:[name+"\nMy decision: "+(votes[i]?"Could vote":"Could not vote")+"\nRule check: "+(votes[i]===eligible?"Supported. ":"Reconsider. ")+reason])]:[]),
  ...(originalPlan?[councilReport()]:[]),
- ...Object.entries(memory).map(([k,v])=>k+"\n"+v),
+ ...Object.entries(memory).map(([k,v])=>(prompts[k]||k)+"\n"+v),
  (tab==="ostracism"?"Historical clues are observations; proposed explanations are student hypotheses.":"Fictional examples are teaching simulations.")].join("\n\n");
 }
 $("#download").onclick=()=>{

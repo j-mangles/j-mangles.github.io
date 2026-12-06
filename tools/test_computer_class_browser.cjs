@@ -27,7 +27,9 @@ function checkOverflow(actual,where,width){assert.ok(actual.scroll<=actual.viewp
   assert.equal(await assignmentsLink.getAttribute("href"),"computer-class/");
   await assignmentsLink.click();
   await page.locator(".cc-entry").first().waitFor({state:"visible"});
-  assert.equal(await page.locator(".cc-entry").count(),23,"All 23 assignments listed");
+  const listed = await page.locator(".cc-entry").evaluateAll(entries => entries.map(entry => entry.hash.slice(1)).sort());
+  const expected = await page.evaluate(() => window.ComputerClassData.activities.map(activity => activity.id).sort());
+  assert.deepEqual(listed,expected,"Directory lists every registered assignment exactly once");
   assert.ok(await page.locator(".cc-policy").innerText().then(x=>x.includes("Nothing is submitted")));
   checkOverflow(await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:window.innerWidth})),"directory",width);
   for(const id of routes){
