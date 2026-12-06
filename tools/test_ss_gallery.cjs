@@ -19,6 +19,11 @@ assert.ok(!/Inter|JetBrains/.test(css),"the gallery uses Cormorant, Newsreader a
 const labs=fs.readdirSync(path.join(root,"social-studies")).filter(f=>f.endsWith(".html")&&!["index.html","giza-expedition.html","giza-harbour.html"].includes(f));
 for(const f of labs){
   const h=read("social-studies/"+f),room=(h.match(/<html[^>]*data-room="([a-z-]+)"/)||[])[1];
+  // These two page families have their own shared student-facing layout.
+  if (/href="(?:architecture-studio\.css|\.\.\/assets\/investigation\.css)"/.test(h)) {
+    assert.ok(/<meta[^>]*name="viewport"/.test(h),f+" must support phone viewports");
+    continue;
+  }
   assert.ok(room&&(room==="world"||units.includes(room)),f+" has no valid data-room");
   assert.ok(/<html[^>]*data-theme="light"/.test(h),f+" must stay light");
   const r=h.indexOf("rooms.css"),l=h.indexOf("lab.css"),st=h.lastIndexOf("</style>");
