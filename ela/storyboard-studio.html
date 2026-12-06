@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storyboard Studio · Grade 8 ELA</title>
+<style>
+:root{color-scheme:light;--ink:#242321;--paper:#faf8f2;--line:#aaa598;--accent:#593b66}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}main{max-width:68rem;margin:auto;padding:1.2rem clamp(1rem,4vw,3.5rem) 3rem}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(2.6rem,7vw,5rem);margin:.7rem 0 .25rem}h2{font-size:1.8rem;margin:1.8rem 0 .5rem}h3{font-size:1.2rem;margin:.35rem 0}p{max-width:75ch}a{color:var(--accent)}small{font-size:.89rem}
+.cards,.frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.card{border-top:1px solid var(--line);padding:.6rem 0}.card p{margin:.45rem 0;font-family:Georgia,serif;font-size:1.18rem}
+button,select,textarea,input{font:inherit;color:inherit}button,select{background:white;border:1px solid #79746c;border-radius:.25rem;padding:.45rem .68rem}button{cursor:pointer}button:disabled{opacity:.5}button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.actions{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:.8rem 0}.frame{border:1px solid var(--line);background:white;padding:clamp(.65rem,2vw,1.1rem);border-radius:.25rem}.frame p{margin:.3rem 0 .65rem}
+label{display:block;font-weight:600;margin-top:.55rem}textarea,input[type=text]{display:block;width:100%;border:1px solid var(--line);border-radius:.2rem;padding:.5rem;background:#fff}textarea{min-height:4.6rem;resize:vertical}.sketch{display:block;width:100%;border:1px solid #918c82;background:#fcfbf7;touch-action:none;cursor:crosshair}.art{fill:none;stroke:#282621;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid #785184;outline-offset:3px}.printed{display:none}.feedback{color:var(--accent);min-height:1.5em}.frame select{max-width:100%}@media(max-width:620px){.frames,.cards{grid-template-columns:1fr}.actions button{min-height:44px}}
+@media print{@page{margin:12mm}body,main,.frame{background:white;color:black}main{padding:0}.no-print,button,select,textarea,input,details,.feedback{display:none!important}.printed{display:block;white-space:pre-wrap;overflow-wrap:anywhere}.cards{grid-template-columns:1fr 1fr}.frames{display:block}.frame{break-inside:avoid;margin:0 0 .6rem}.sketch{width:60%;max-height:8rem}.frame label{font-size:.85rem}.frame>p{display:none}h1{font-size:2rem}h2{break-after:avoid}.empty-sketch{display:none}}
+</style>
+</head>
+<body><main>
+<header><a class="no-print" href="https://j-mangles.github.io/ela/story-lab.html">← Short Story Lab</a><h1>Storyboard Studio</h1><small>Grade 8 ELA · Short stories · 35–45 minutes</small>
+<p>Turn four prompt cards into one original scene. Give your character a choice that costs them something. Show the consequence in your final frame.</p></header>
+<section><h2>Your story draw</h2><div id="cards" class="cards"></div>
+<div class="actions no-print"><button id="shuffle" class="primary">Draw four new cards</button><small>Swap a single card to keep the rest. Your panels stay in place.</small></div><div id="announcement" role="status" class="feedback"></div></section>
+<section><h2>Your four frames</h2><p class="no-print">Sketch with a finger or mouse, or describe what we see. Add a line of dialogue, a sound cue, or a moment of silence to each frame.</p>
+<label for="title">Film title</label><input id="title" type="text" maxlength="140"><div class="printed" id="printed-title"></div>
+<div class="frames" id="frames"></div></section>
+<section><h2>Director’s note</h2><label for="note">Which shot makes the turning point clear? Explain what the audience notices and why the final frame follows from the choice.</label><textarea id="note" rows="3"></textarea><div class="printed" id="printed-note"></div>
+<details><summary>Check before handing in</summary><ul><li>Someone could identify all four cards from the story.</li><li>The third frame shows a decision and the fourth shows its effect.</li><li>At least one camera or sound choice helps the audience infer something.</li></ul></details>
+<div class="actions"><button id="save" class="primary">Download editable storyboard</button><button id="print">Print / Save PDF</button></div>
+<small class="no-print" id="draft">Drafts stay in this browser tab. Download a copy to keep or hand in.</small></section></main>
+<script type="application/json" id="saved-board">null</script>
+<script>
+"use strict";
+const banks = {
+  Character: ["A substitute mascot who hates being noticed","An apprentice magician who promised to tell the truth","A student photographer who missed the important shot","A costume designer tired of working behind the scenes","A new kid who has been mistaken for the expert","A goalkeeper who secretly writes poetry","A drummer who can never keep a secret","A mapmaker who has lost all sense of direction"],
+  Setting: ["The lost-and-found table after a crowded event","A school gym during the last minute of cleanup","A greenhouse just before the doors open","A museum beside an unfinished display","A community radio booth minutes before a live broadcast","A rehearsal room with an audience waiting outside","The last bus on a snowy evening","A booth at a fair just before closing"],
+  Problem: ["Two people have been promised the same thing.","Something borrowed has come back with one detail changed.","The wrong person is about to get credit.","An important message reached everyone except the person who needs it.","A rumour is spreading faster than anyone can correct it.","Someone the character barely knows asks them to keep a promise.","The only copy of an important list is missing.","Following the instructions exactly will let somebody down."],
+  Twist: ["Someone quietly offers to take the blame.","A familiar object turns out to be evidence.","The person everyone overlooked speaks up.","Time runs out sooner than expected.","The easiest solution would expose a friend’s secret.","A supposed mistake was a deliberate favour.","Two people remember the same moment differently.","A second message changes the meaning of the first."]
+};
+const beats = [
+  ["The opening image","Show who we should follow and what they want in this place."],
+  ["The complication","Put the problem on screen. What gets harder?"],
+  ["The turning point","Bring in the twist. Show a choice the character cannot take back."],
+  ["The consequence","Let the audience see what changed because of that choice."]
+];
+const shots=["Choose a shot","Wide shot","Medium shot","Close-up","Over-the-shoulder shot","Point-of-view shot"];
+const $=id=>document.getElementById(id);
+function el(tag,text,cls){const item=document.createElement(tag);if(text)item.textContent=text;if(cls)item.className=cls;return item}
+function pick(options,last){const available=options.filter(x=>x!==last);return available[Math.floor(Math.random()*available.length)]}
+function emptyBoard(){return {cards:Object.fromEntries(Object.entries(banks).map(([key,options])=>[key,pick(options)])),title:"",note:"",panels:beats.map(()=>({shot:"",action:"",sound:"",lines:[]}))}}
+const key="eess-storyboard-v1:"+location.pathname+":"+$("saved-board").dataset.revision;
+function restore(){
+  try{const raw=sessionStorage.getItem(key);if(raw)return JSON.parse(raw)}catch{}
+  try{return JSON.parse($("saved-board").textContent)}catch{return null}
+}
+const candidate=restore();
+const board=candidate && candidate.panels?.length===4 && Object.keys(banks).every(k=>banks[k].includes(candidate.cards?.[k])) ? candidate : emptyBoard();
+function persist(){try{sessionStorage.setItem(key,JSON.stringify(board))}catch{$("draft").textContent="Download an editable copy to keep your work. Browser draft storage is unavailable."}}
+function showCards(){const root=$("cards");root.replaceChildren();for(const name of Object.keys(banks)){
+  const box=el("div",null,"card"),value=el("p",board.cards[name]),swap=el("button","Swap "+name.toLowerCase());
+  swap.onclick=()=>{board.cards[name]=pick(banks[name],board.cards[name]);value.textContent=board.cards[name];$("announcement").textContent=name+" changed to "+board.cards[name];persist()};
+  box.append(el("h3",name),value,swap);root.append(box);
+}}
+$("shuffle").onclick=()=>{for(const name of Object.keys(banks))board.cards[name]=pick(banks[name],board.cards[name]);showCards();$("announcement").textContent="Four new cards drawn.";persist()};
+function bind(input,object,property,printed){
+  input.value=object[property];printed.textContent=input.value;
+  input.addEventListener("input",()=>{object[property]=input.value;printed.textContent=input.value;persist()});
+}
+const ns="http://www.w3.org/2000/svg";
+function drawing(parent,panel,index){
+  const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 480 200");svg.classList.add("sketch");
+  svg.setAttribute("role","img");svg.setAttribute("aria-label","Sketch for frame "+index+". The visible action can also be described below.");
+  const undo=el("button","Undo last stroke");undo.setAttribute("aria-label","Undo last stroke in frame "+index);
+  function paint(){svg.replaceChildren();for(const points of panel.lines){const line=document.createElementNS(ns,"polyline");line.setAttribute("class","art");line.setAttribute("points",points.join(" "));svg.append(line)}
+    undo.disabled=!panel.lines.length;svg.classList.toggle("empty-sketch",!panel.lines.length)}
+  let pointer=null;
+  function point(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const at=p.matrixTransform(svg.getScreenCTM().inverse());return Math.round(at.x)+","+Math.round(at.y)}
+  svg.onpointerdown=e=>{if(pointer!==null||e.button!==0)return;pointer=e.pointerId;svg.setPointerCapture(pointer);const p=point(e);panel.lines.push([p,p]);paint()};
+  svg.onpointermove=e=>{if(e.pointerId!==pointer)return;const line=panel.lines.at(-1),p=point(e);if(line.at(-1)!==p){line.push(p);svg.lastChild.setAttribute("points",line.join(" "))}};
+  function finish(e){if(pointer===e.pointerId){pointer=null;persist()}}
+  svg.onpointerup=finish;svg.onlostpointercapture=finish;svg.onpointercancel=finish;
+  undo.onclick=()=>{panel.lines.pop();paint();persist()};paint();parent.append(svg,undo);
+}
+function field(parent,tag,id,labelText){const label=el("label",labelText);label.htmlFor=id;const input=el(tag);input.id=id;const printed=el("div",null,"printed");parent.append(label,input,printed);return [input,printed]}
+showCards();
+board.panels.forEach((panel,i)=>{
+  const box=el("article",null,"frame");box.append(el("h3",(i+1)+". "+beats[i][0]),el("p",beats[i][1]));drawing(box,panel,i+1);
+  const [select,printed]=field(box,"select","shot-"+i,"Camera framing");shots.forEach((shot,n)=>select.add(new Option(shot,n?shot:"")));bind(select,panel,"shot",printed);
+  for(const [property,label] of [["action","What the audience sees"],["sound","What the audience hears"]]){
+    const [input,copy]=field(box,"textarea",property+"-"+i,label);bind(input,panel,property,copy)
+  }
+  $("frames").append(box)
+});
+bind($("title"),board,"title",$("printed-title"));bind($("note"),board,"note",$("printed-note"));persist();
+$("print").onclick=()=>window.print();
+$("save").onclick=()=>{
+  const copy=document.documentElement.cloneNode(true);
+  for(const id of ["cards","frames","announcement","printed-title","printed-note"])copy.querySelector("#"+id).replaceChildren();
+  copy.querySelector("#saved-board").dataset.revision=String(Date.now());
+  copy.querySelector("#saved-board").textContent=JSON.stringify(board).replace(/</g,"\\u003c");
+  const link=document.createElement("a");link.href=URL.createObjectURL(new Blob(["<!doctype html>\n",copy.outerHTML],{type:"text/html;charset=utf-8"}));
+  link.download=(board.title.trim().replace(/[^a-z0-9-]+/gi,"-").slice(0,65)||"My-storyboard")+".html";
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+};
+</script></body></html>

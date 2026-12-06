@@ -63,7 +63,7 @@ function showDirectory(){
  '<h1>Computer Class</h1><p>Choose a subject. Read the instructions, complete each activity on this page, and save a copy of your answers when you finish.</p>'+
  '<div class="cc-intro-facts"><span>5 subjects</span><span>'+ACT.length+' complete assignments</span><span>Interactive trials, self-checks and written responses</span></div></div>'+
  '<div class="cc-directory">'+groups.map(s=>'<section class="cc-subject-section"><div class="cc-group-head"><h2>'+escape(subjectLabels[s])+'</h2><span>'+ACT.filter(a=>a.subject===s).length+' activities</span></div>'+
- '<div class="cc-entry-list">'+ACT.filter(a=>a.subject===s).map(directoryCard).join("")+'</div></section>').join("")+'</div>'+
+ '<div class="cc-entry-list">'+ACT.filter(a=>a.subject===s).map(directoryCard).join("")+'</div>'+(s==="ela"?'<p><a href="../ela/storyboard-studio.html">Storyboard Studio · Draw four prompt cards and plan an original four-frame scene</a></p>':"")+'</section>').join("")+'</div>'+
  '<div class="cc-policy"><strong>How saving works</strong><p>Draft answers save in this browser only, not across different devices. Nothing is submitted to your teacher automatically. Download your work or print a copy to hand in as instructed. On a shared computer, clear your answers after saving your copy.</p><p><a href="teacher.html">Teacher review desk</a> · Import downloaded teacher copies on a trusted device; no upload.</p></div>';
 }
 function inputFor(q,i){
