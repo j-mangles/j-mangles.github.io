@@ -235,6 +235,18 @@ function lotGame(){
  root.append(textArea("lot-perspective","Would another person choose differently? Why?"));
  const p=document.createElement("p");p.className="hint";p.textContent="Caution: The profiles simplify historical experiences. Forced labour and enslavement were systems of coercion and harm, not game roles in real life.";root.append(p);
 }
+const choiceLabels = {};
+function recordWellChoice(key, field, feedback) {
+ prompts[key] = field.getAttribute("aria-label");
+ field.value = memory[key] || "";
+ function update() {
+  memory[key] = field.value;
+  choiceLabels[key] = field.value ? field.selectedOptions[0].textContent : "";
+  if (feedback) feedback();
+ }
+ field.addEventListener("change", update);
+ if (field.value) update();
+}
 function ostracismGame(){
  intro("05","Mystery in the Well","Athens, around 480 BCE. Investigate a puzzling group of pottery ballots naming Themistocles. Separate what excavators observed from what those clues might mean.");
  const root=container();
@@ -244,29 +256,26 @@ function ostracismGame(){
  const check=card("Quick check · observation or inference?","Which statement repeats an observation from the evidence?");
  const select=document.createElement("select");select.setAttribute("aria-label","Choose the statement that is an observation");
  [["","Choose one"],["obs","190 pieces named Themistocles and were written by about 14 hands."],["inf","One powerful politician organized the ballots to control the vote."],["inf2","Every voter agreed that Themistocles should be exiled."]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;select.append(o);});
- select.value=memory["well-observation-choice"]||"";
  const feedback=document.createElement("p");feedback.className="status";feedback.setAttribute("aria-live","polite");
- select.onchange=()=>{memory["well-observation-choice"]=select.value;feedback.textContent=select.value==="obs"?"Yes. That statement describes the reported clues. The other statements add explanations that the clues do not prove.":select.value?"That goes beyond the reported observations. Look for a statement that simply describes the pieces and handwriting.":"";};
+ recordWellChoice("well-observation-choice",select,()=>{feedback.textContent=select.value==="obs"?"Yes. That statement describes the reported clues. The other statements add explanations that the clues do not prove.":select.value?"That goes beyond the reported observations. Look for a statement that simply describes the pieces and handwriting.":"";});
  check.append(select,feedback);root.append(check);
  const check2=card("Quick check · what can the evidence establish?","Choose the most careful conclusion based on these clues.");
  const select2=document.createElement("select");select2.setAttribute("aria-label","Choose the conclusion best supported by the evidence");
  [["","Choose one"],["careful","The group is unusual and worth investigating, but the clues alone do not show who prepared the ballots or why."],["over","The evidence proves Themistocles' opponents secretly planned the vote."],["over2","The evidence proves all 190 pieces were written by one person."]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;select2.append(o);});
- select2.value=memory["well-conclusion-choice"]||"";
  const feedback2=document.createElement("p");feedback2.className="status";feedback2.setAttribute("aria-live","polite");
- select2.onchange=()=>{memory["well-conclusion-choice"]=select2.value;feedback2.textContent=select2.value==="careful"?"Supported: the pattern invites questions, while motive and organizer remain uncertain.":select2.value?"That claim says more than the reported clues can establish. Try a conclusion that keeps the unanswered questions open.":"";};
+ recordWellChoice("well-conclusion-choice",select2,()=>{feedback2.textContent=select2.value==="careful"?"Supported: the pattern invites questions, while motive and organizer remain uncertain.":select2.value?"That claim says more than the reported clues can establish. Try a conclusion that keeps the unanswered questions open.":"";});
  check2.append(select2,feedback2);root.append(check2);
  const possible=card("Build two explanations","The next ideas are hypotheses, not facts. Choose one possibility to test, then create a different explanation of your own.");
  const hypothesis=document.createElement("select");hypothesis.setAttribute("aria-label","Select a possible hypothesis");
  [["","Select a possible hypothesis"],["shared","Some ballots may have been prepared together before the gathering."],["helped","Some voters may have received help writing their names."],["other","I have a different explanation."]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;hypothesis.append(o);});
- hypothesis.value=memory["well-hypothesis-choice"]||"";
- hypothesis.onchange=()=>memory["well-hypothesis-choice"]=hypothesis.value;
+ recordWellChoice("well-hypothesis-choice",hypothesis);
  possible.append(hypothesis);root.append(possible);
  root.append(textArea("well-observations","List two observations from the excavation report"),textArea("well-hypothesis","Explain your selected hypothesis. Which clue fits it, and what remains uncertain?"),textArea("well-alternative","Offer a different explanation. What clue might fit it?"));
  const evidenceNeed=document.createElement("label");evidenceNeed.className="write";evidenceNeed.textContent="How strongly do the current clues support your selected hypothesis?";
  const strength=document.createElement("select");strength.setAttribute("aria-label","Rate how strongly the evidence supports the hypothesis");
  [["","Choose a rating"],["limited","Limited: it is possible, but the clues do not distinguish it from alternatives."],["some","Some: at least one clue fits, though other explanations remain."],["strong","Strong: several clues fit and important alternatives have been ruled out."]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;strength.append(o);});
- strength.value=memory["well-strength"]||"";strength.onchange=()=>memory["well-strength"]=strength.value;evidenceNeed.append(strength);root.append(evidenceNeed);
- root.append(textArea("well-next-evidence","What additional evidence would help distinguish the explanations?"),textArea("well-conclusion","Write a careful conclusion. Use an observation, explain what it may suggest, and name one limit."));
+ recordWellChoice("well-strength",strength);evidenceNeed.append(strength);root.append(evidenceNeed);
+ root.append(textArea("well-next-evidence","Which clue could fit both explanations? What new evidence would help you tell them apart?"),textArea("well-conclusion","Write a careful conclusion. Use an observation, explain what it may suggest, and name one limit."));
  const caution=document.createElement("p");caution.className="hint";caution.textContent="Historical interpretation: the pottery clues do not identify the people who prepared the pieces or establish their motive. Treat each explanation as a hypothesis until more evidence is available.";root.append(caution);
 }
 function report(){
@@ -278,7 +287,7 @@ function report(){
  ...(tab==="lot"||Object.keys(memory).some(key=>key.startsWith("lot-"))?["Role: "+lives[role][0]]:[]),...(Object.keys(votes).length?["Voting in Athens, 440 BCE",...voters.flatMap(([name,eligible,reason],i)=>
    votes[i]===undefined?[]:[name+"\nMy decision: "+(votes[i]?"Could vote":"Could not vote")+"\nRule check: "+(votes[i]===eligible?"Supported. ":"Reconsider. ")+reason])]:[]),
  ...(originalPlan?[councilReport()]:[]),
- ...Object.entries(memory).map(([k,v])=>(prompts[k]||k)+"\n"+v),
+ ...Object.entries(memory).filter(([,value])=>value.trim()).map(([k,v])=>(prompts[k]||k)+"\n"+(choiceLabels[k]??v)),
  (tab==="ostracism"?"Historical clues are observations; proposed explanations are student hypotheses.":"Fictional examples are teaching simulations.")].join("\n\n");
 }
 $("#download").onclick=()=>{
