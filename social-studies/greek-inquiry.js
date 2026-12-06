@@ -250,7 +250,12 @@ function recordWellChoice(key, field, feedback) {
 function ostracismGame(){
  intro("05","Mystery in the Well","Athens, around 480 BCE. Investigate a puzzling group of pottery ballots naming Themistocles. Separate what excavators observed from what those clues might mean.");
  const root=container();
- const evidence=card("Evidence from the excavation","The class source reports 190 pottery pieces naming Themistocles, found together in a well. Handwriting comparison suggested they were written by only 14 different people. The pieces seemed unused.");
+ const evidence=card("Evidence from the excavation","The excavation report describes 191 inscribed pottery pieces in the well. Of those, 190 name Themistocles. Handwriting comparison suggested that about 14 people wrote the inscriptions. The pieces seemed unused.");
+ const source=document.createElement("a");
+ source.href="https://www.ascsa.edu.gr/uploads/media/hesperia/146626.pdf#page=68";
+ source.target="_blank";source.rel="noopener";
+ source.textContent="Read the original excavation report (PDF, opens in a new tab)";
+ evidence.append(source);
  root.append(evidence);
  const note=document.createElement("p");note.className="hint";note.textContent="Start with the observations. A shared handwriting pattern raises questions about how the ballots were prepared; by itself, it does not reveal who arranged them or why.";root.append(note);
  const check=card("Quick check · observation or inference?","Which statement repeats an observation from the evidence?");
