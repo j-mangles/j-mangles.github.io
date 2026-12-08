@@ -98,6 +98,7 @@ const units=[
  ["Winter Lake Density Lab","Explore why ice floats and where denser freshwater settles.","matter/water"]
  ]},
  {id:"light",name:"Solar Energy & Light",status:"Coming soon",items:[
+ ["Light Materials Lab","Test transmission, reflection, absorption and scattering; record results and design a privacy window.","light-materials-lab.html"],
  ["Solar Spectrum & Albedo","Explore electromagnetic waves and reflection of sunlight.","light"],
  ["Energy Transfer Studio","Track energy conservation and potential-to-kinetic changes.","light/u3t1-energy"],
  ["Energy on a Hill","Watch gravitational potential energy become kinetic energy.","light/u3t1-stores"],
@@ -127,7 +128,7 @@ function render(){
   if(!matches.length)return "";
   total+=matches.length;
   return '<section class="unit" id="unit-'+u.id+'"><div class="unit-head"><h2>'+escape(u.name)+'</h2><span class="unit-meta">'+u.status+' · '+matches.length+' activities</span></div><div class="rows">'+matches.map(item=>{
-   const number=u.items.indexOf(item)+1,available=u.status==="Available";
+   const number=u.items.indexOf(item)+1,available=u.status==="Available"||item[2]==="light-materials-lab.html";
    return '<article class="entry"><span class="index">'+String(number).padStart(2,"0")+'</span><div><h3>'+escape(item[0])+'</h3><p>'+escape(item[1])+'</p></div>'+
     (available?'<a href="'+(item[2].includes(".html")?"":"./#")+encodeURI(item[2])+'">'+(item[2].includes(".html")?"Open activity":"Open lesson")+'</a>':'<span class="soon">Coming soon</span>')+'</article>';
   }).join("")+'</div></section>';
