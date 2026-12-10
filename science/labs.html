@@ -100,6 +100,9 @@ const units=[
  {id:"light",name:"Solar Energy & Light",status:"Coming soon",items:[
  ["Mirror Maze","Rotate a mirror to reach three sensors.","mirror-maze.html"],
  ["Surface Heating Lab","Compare controlled heating curves for sand and water.","surface-heating-lab.html"],
+ ["Virtual Spectrometer","Match mystery emission spectra using wavelength readings.","virtual-spectrometer.html"],
+ ["Human Eye Explorer","Trace light and focus near and far objects onto the retina.","human-eye-explorer.html"],
+ ["Solar Panel Challenge","Adjust panel tilt and investigate electrical power output.","solar-panel-challenge.html"],
  ["Light Materials Lab","Test transmission, reflection, absorption and scattering; record results and design a privacy window.","light-materials-lab.html"],
  ["Solar Spectrum & Albedo","Explore electromagnetic waves and reflection of sunlight.","light"],
  ["Energy Transfer Studio","Track energy conservation and potential-to-kinetic changes.","light/u3t1-energy"],
@@ -130,7 +133,7 @@ function render(){
   if(!matches.length)return "";
   total+=matches.length;
   return '<section class="unit" id="unit-'+u.id+'"><div class="unit-head"><h2>'+escape(u.name)+'</h2><span class="unit-meta">'+u.status+' · '+matches.length+' activities</span></div><div class="rows">'+matches.map(item=>{
-   const number=u.items.indexOf(item)+1,available=u.status==="Available"||["light-materials-lab.html","mirror-maze.html","surface-heating-lab.html"].includes(item[2]);
+   const number=u.items.indexOf(item)+1,available=u.status==="Available"||["light-materials-lab.html","mirror-maze.html","surface-heating-lab.html","virtual-spectrometer.html","human-eye-explorer.html","solar-panel-challenge.html"].includes(item[2]);
    return '<article class="entry"><span class="index">'+String(number).padStart(2,"0")+'</span><div><h3>'+escape(item[0])+'</h3><p>'+escape(item[1])+'</p></div>'+
     (available?'<a href="'+(item[2].includes(".html")?"":"./#")+encodeURI(item[2])+'">'+(item[2].includes(".html")?"Open activity":"Open lesson")+'</a>':'<span class="soon">Coming soon</span>')+'</article>';
   }).join("")+'</div></section>';
