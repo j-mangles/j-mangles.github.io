@@ -14,6 +14,22 @@ async function goto(page,route,selector){
  if(response)assert.equal(response.status(),200,"HTTP error at "+route); // hash-only navigation has no HTTP response
  await page.locator(selector).first().waitFor({state:"visible",timeout:20000});
 }
+async function checkAtlasHeader(page){
+ await goto(page,"/social-studies/","#tabs [data-id=modern-world]");
+ const tabs=page.locator("#tabs");
+ assert.deepEqual(await tabs.locator("button").evaluateAll(buttons=>buttons.map(b=>b.dataset.id)),
+  ["world","early-humans","mesopotamia","egypt","greece","rome","middle-ages","modern-world"]);
+ assert.equal(await page.locator("header.top a[href*=computer-class]").count(),0);
+ assert.ok(await tabs.evaluate(nav=>{
+  const box=nav.getBoundingClientRect();
+  return Array.from(nav.children).every(button=>{
+   const r=button.getBoundingClientRect();
+   return r.left>=box.left-1 && r.right<=Math.min(innerWidth,box.right)+1 && r.top>=box.top-1 && r.bottom<=box.bottom+1;
+  });
+ }),"Every unit fits in the header without horizontal scrolling");
+ await tabs.locator("[data-id=modern-world]").click();
+ assert.equal(await tabs.locator('[aria-current="true"]').getAttribute("data-id"),"modern-world");
+}
 async function capture(page,label){
  await page.screenshot({path:path.join(artifacts,label+".png"),fullPage:true,animations:"disabled"});
 }
@@ -678,6 +694,7 @@ async function settlement(page,width){
   page.on("pageerror",err=>jsErrors.push({url:page.url(),message:err.message}));
   stage="Social Studies lab hand-ins";
   await require("./social_studies_lab_handins.cjs")(page,origin);
+  await checkAtlasHeader(page);
   stage="homepage";
   await goto(page,"/",".home-tiles .home-tile");
   assert.equal(await page.locator(".home-tile").count(),5,"Homepage should have five course cards");
@@ -1192,6 +1209,7 @@ async function settlement(page,width){
   assert.equal(await page.locator('[data-script="0"]').getAttribute("aria-pressed"),"true");
   stage="mobile layout";
   const phone=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,reducedMotion:"reduce",isMobile:true,hasTouch:true});
+  await checkAtlasHeader(phone);
   phone.on("pageerror",err=>jsErrors.push({url:phone.url(),message:err.message}));
   await goto(phone,"/",".home-tiles .home-tile");
   await checkNoHorizontalOverflow(phone,"Homepage mobile");
