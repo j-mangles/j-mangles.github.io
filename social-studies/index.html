@@ -50,6 +50,17 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .tab[aria-current="true"] b{color:var(--accent)}
 .tab.soon{opacity:.62}
 .tab .soonlab{font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-left:6px;font-weight:700}
+.lab-menu{position:relative;z-index:8;font:600 15px var(--f-ui)}
+.lab-menu summary{cursor:pointer;padding:10px 14px;border:1px solid var(--gilt);color:var(--gilt);min-height:44px}
+.lab-menu summary:hover,.lab-menu[open] summary{background:var(--gilt);color:var(--room)}
+.lab-menu summary:focus-visible{outline:3px solid var(--gilt);outline-offset:3px}
+.lab-menu nav{position:absolute;top:100%;left:0;background:var(--sheet);border:1px solid var(--room);width:min(355px,100%);max-height:60vh;overflow:auto}
+.lab-menu a{display:block;padding:12px 16px;color:var(--ink);text-decoration:none;line-height:1.3}
+.lab-menu a+a{border-top:1px solid var(--rule)}
+.lab-menu a:is(:hover,:focus-visible){background:var(--room);color:var(--room-ink)}
+.lab-menu span{display:block;font-weight:400;font-size:13px;margin-top:3px}
+@media(min-width:800px){.lab-menu nav{width:355px;left:50%;transform:translateX(-50%)}}
+@media(max-width:799px){.lab-menu{width:100%}.lab-menu summary{text-align:center}}
 .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .seg{display:flex;border:1px solid var(--rule);border-radius:7px;overflow:hidden}
 .seg button{background:none;border:0;padding:7px 12px;cursor:pointer;font-size:14px;font-weight:500;color:var(--muted)}
@@ -255,6 +266,16 @@ figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.35}
 <div class="app">
   <header class="top">
     <div class="brand"><small><a href="../" style="color:inherit;text-decoration:none">Mr. Mangles' Class</a> · Grade 8 Social Studies</small><h1>Societies of the Past Atlas</h1></div>
+    <details class="lab-menu" id="lab-menu">
+      <summary>Social Studies Labs</summary>
+      <nav aria-label="Social Studies labs">
+        <a href="nile-settlement.html">Where would you settle along the Nile?<span>Ancient Egypt · 20–25 min</span></a>
+        <a href="giza-harbour.html">The Missing Stone Shipment<span>Ancient Egypt · Giza harbour</span></a>
+        <a href="river-valley-lab.html?civilization=egypt#settlement">Which river would you choose?<span>Egypt and Mesopotamia</span></a>
+        <a href="hammurabi-court-lab.html">Hammurabi’s court<span>Mesopotamia</span></a>
+        <a href="evidence.html">Artifact Evidence Desk<span>Early Humans</span></a>
+      </nav>
+    </details>
     <div class="controls">
       <div class="seg" id="modes" role="group" aria-label="Mode">
         <button id="m-explore" data-mode="explore" aria-pressed="true">Explore</button>
@@ -288,6 +309,22 @@ figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.35}
   </div>
 </div>
 
+<script>
+const labMenu = document.getElementById("lab-menu");
+document.addEventListener("click", event => {
+  if (!labMenu.contains(event.target) || event.target.closest("a")) labMenu.open = false;
+});
+document.addEventListener("focusin", event => {
+  if (!labMenu.contains(event.target)) labMenu.open = false;
+});
+document.addEventListener("keydown", event => {
+  if (labMenu.open && event.key === "Escape") {
+    event.stopImmediatePropagation();
+    labMenu.open = false;
+    labMenu.querySelector("summary").focus();
+  }
+});
+</script>
 <script src="../assets/review.js?v=20261124"></script>
 <script src="egypt-diagrams.js"></script>
 <script src="egypt-interactives.js"></script>
@@ -684,7 +721,8 @@ const UNITS = [
 {
   id:"egypt", n:"2", name:"Ancient Egypt", status:"next",
   span:"c. 3100 – 30 BCE",
-  activities:[{href:"civilization-council.html#egypt",title:"Civilization Council",blurb:"Play an eight-season settlement campaign and compare geography, labour and resources."},{href:"../computer-class/#social-civilization-council",title:"Comparative Civilization Council investigation",blurb:"65 min · Compare two campaigns and historical evidence."},{href:"river-valley-lab.html?civilization=egypt",title:"River Valley Decision Lab",blurb:"Lesson 1: living with the Nile flood."},{href:"river-valley-lab.html?civilization=egypt#settlement",title:"Which River Would You Choose?",blurb:"Use three geographic details to choose land for a farming family."},{href:"river-council.html#review",title:"River Council and Settlement Test",blurb:"Weigh new field reports in pairs, then defend a settlement independently."},{href:"giza-harbour.html",title:"The Missing Stone Shipment",blurb:"Lesson 3: a 3D mystery at the Giza harbour."},{href:"temple-walkthrough.html",title:"Inside an Egyptian Temple",blurb:"Lesson 5: walk from the pylon to the sanctuary."},
+  activities:[{href:"nile-settlement.html",title:"Where would you settle along the Nile?",blurb:"Lesson 1 · Test three sites and defend your choice with two observations."},
+    {href:"civilization-council.html#egypt",title:"Civilization Council",blurb:"Play an eight-season settlement campaign and compare geography, labour and resources."},{href:"../computer-class/#social-civilization-council",title:"Comparative Civilization Council investigation",blurb:"65 min · Compare two campaigns and historical evidence."},{href:"river-valley-lab.html?civilization=egypt",title:"River Valley Decision Lab",blurb:"Lesson 1: living with the Nile flood."},{href:"river-valley-lab.html?civilization=egypt#settlement",title:"Which River Would You Choose?",blurb:"Use three geographic details to choose land for a farming family."},{href:"river-council.html#review",title:"River Council and Settlement Test",blurb:"Weigh new field reports in pairs, then defend a settlement independently."},{href:"giza-harbour.html",title:"The Missing Stone Shipment",blurb:"Lesson 3: a 3D mystery at the Giza harbour."},{href:"temple-walkthrough.html",title:"Inside an Egyptian Temple",blurb:"Lesson 5: walk from the pylon to the sanctuary."},
     {href:"egypt-tomb-investigation.html",title:"Inside Tomb 27",blurb:"Investigate six fictional archaeological clues using real museum comparisons."},
     {href:"pyramid-engineering.html",title:"Pyramid Engineering",blurb:"Balance ramp slope, pulling force, land and materials in a fictional engineering challenge."},
     {href:"mummification-investigation.html",title:"Mummification Investigation",blurb:"Compare virtual drying treatments and examine real museum evidence for funerary practices."},
@@ -1657,6 +1695,7 @@ function renderSheet(keepTicketOpen=false){
     ${places.length?`<h3>On the map</h3><div class="chips">${places.map(p=>`<button class="chip" data-place="${p.id}">${glyph(p.kind)}${esc(p.name)}</button>`).join("")}</div>`:""}
     <h3>Your work</h3><p>${esc(l.work)}</p>
     ${u.id==="egypt"&&l.id==="l13"?'<nav class="lesson-activities" aria-label="Egypt assessment"><a href="egypt-fact-myth.html#quiz"><span class="activity-format" data-format="quiz">Quiz</span> Egypt evidence quiz</a><a href="egypt-exhibit-test.html"><span class="activity-format" data-format="test">Test</span> Egypt on Exhibit</a></nav>':""}
+    ${u.id==="egypt"&&l.id==="l1"?'<p><a class="atlas-compare-link" href="nile-settlement.html">Where would you settle along the Nile? · Map lab</a></p>':""}
     ${activity?`<p><a class="atlas-compare-link" href="${esc(activity.href)}">${u.id==="egypt"&&l.id==="l13"?'<span class="activity-format" data-format="review">Review game</span> · ':""}${esc(activity.title||"Open investigation")}</a></p>`:""}${l.additionalActivity?`<p><a class="atlas-compare-link" href="${esc(l.additionalActivity.href)}">${esc(l.additionalActivity.title)}</a></p>`:""}<p class="fine">Get the handout from Mr. Mangles if you don't have it.</p>
     ${u.id==="egypt"&&l.id==="l3"?'<p><a class="atlas-compare-link" href="../computer-class/#social-giza-field-report">Giza Harbour · Individual evidence assignment</a></p>':""}
     ${u.id==="egypt"&&["l1","l8"].includes(l.id)?'<p><a class="atlas-compare-link" href="../computer-class/#social-nile-advantage">Was the Nile always an advantage? · Computer Class investigation</a></p>':""}
