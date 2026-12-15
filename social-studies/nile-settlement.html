@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-CA" data-room="egypt" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101B33">
+<title>Where would you settle along the Nile? · Grade 8 Social Studies</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="rooms.css">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="nile-settlement.css">
+<script defer src="lab-draft.js"></script>
+<script defer src="lab-text-file.js"></script>
+<script defer src="nile-map.js"></script>
+<script defer src="nile-settlement.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="./#egypt">← Social Studies Atlas</a>
+    <a href="./#egypt-l1">Gift of the Nile</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="title">
+    <h1>Where would you settle along the Nile?</h1>
+    <p>Ancient Egypt · Lesson 1 · 20–25 min</p>
+  </div>
+  <p class="brief">Your village needs grain to eat, dry homes and a way to trade. Try three sites along the Nile. Which would you choose if you didn’t know how high next year’s flood would rise?</p>
+
+  <div class="survey">
+    <figure>
+      <div class="settings">
+        <h2 id="flood-label">Flood height</h2>
+        <div class="switch" role="group" aria-labelledby="flood-label">
+          <button type="button" data-level="low">Low</button>
+          <button type="button" data-level="usual">Usual</button>
+          <button type="button" data-level="high">High</button>
+        </div>
+      </div>
+      <div id="map" role="group" aria-label="Select a village site">
+        <canvas width="1640" height="1040" role="img" aria-label="The Nile flows north. Low Bank lies on the east bank in the north, High Ridge to the west, and Boat Landing on the east bank in the south. Select a letter for its field report."></canvas>
+        <button type="button" data-site="A" aria-label="A · Low Bank">A</button>
+        <button type="button" data-site="B" aria-label="B · High Ridge">B</button>
+        <button type="button" data-site="C" aria-label="C · Boat Landing">C</button>
+      </div>
+      <figcaption>
+        <span><i class="dry"></i>Dry field</span>
+        <span><i class="wet"></i>Flooded field</span>
+        <span><i class="trail"></i>Route to boat</span>
+      </figcaption>
+      <p class="caption">The three sites and travel times are fictional. Each site has four equal fields.</p>
+    </figure>
+    <div class="report">
+      <h2>Field report</h2>
+      <p>Select A, B or C on the map. Change the flood height to see what happens.</p>
+      <div aria-live="polite" aria-atomic="true">
+        <h3 id="site-title"></h3>
+        <dl>
+          <div><dt>Fields reached by water</dt><dd id="fields"></dd></div>
+          <div><dt>Homes</dt><dd id="homes"></dd></div>
+          <div><dt>Walk to a boat</dt><dd id="walk"></dd></div>
+        </dl>
+        <p id="impact"></p>
+      </div>
+      <div class="record">
+        <button id="keep" type="button">Keep observation</button>
+        <a id="jump" href="#notes">Notebook (0)</a>
+      </div>
+      <p id="status" role="status"></p>
+    </div>
+  </div>
+  <div class="notebook" id="notes">
+    <div>
+      <h2>Field notebook</h2>
+      <p>Keep observations from at least two flood heights. Compare the sites before you decide.</p>
+      <ol id="observations"></ol>
+      <a href="#flood-label">Return to the map ↑</a>
+    </div>
+    <form id="decision">
+      <input type="hidden" id="survey-draft">
+      <h2>Make your case</h2>
+      <label for="choice">Where would you build?</label>
+      <select id="choice" required>
+        <option value="">Choose a site</option>
+        <option value="A">A · Low Bank</option>
+        <option value="B">B · High Ridge</option>
+        <option value="C">C · Boat Landing</option>
+      </select>
+      <label for="reason">Use two observations to explain your choice. What advantage would you give up at another site?</label>
+      <textarea id="reason" rows="5" required></textarea>
+      <div class="record">
+        <button type="submit">Download my decision</button>
+        <button type="button" id="clear" class="secondary">Start over</button>
+      </div>
+      <p id="result" role="status"></p>
+    </form>
+  </div>
+  <footer>Only this tab keeps your draft. Download the text file to hand in your work.</footer>
+</main>
+</body>
+</html>

@@ -30,6 +30,60 @@ async function checkAtlasHeader(page){
  await tabs.locator("[data-id=modern-world]").click();
  assert.equal(await tabs.locator('[aria-current="true"]').getAttribute("data-id"),"modern-world");
 }
+async function checkNileSettlement(page){
+ const viewport=page.viewportSize();
+ const width=viewport.width;
+ if(width===1280)await page.setViewportSize({width,height:900});
+ await page.locator('#tabs [data-id="egypt"]').click();
+ const menu=page.locator("#lab-menu");
+ await menu.locator("summary").click();
+ await checkNoHorizontalOverflow(page,"Atlas labs menu");
+ await page.screenshot({path:path.join(artifacts,"atlas-labs-"+width+".png")});
+ await page.keyboard.press("Escape");
+ assert.equal(await menu.getAttribute("open"),null);
+ assert.equal(await page.locator("#tabs [aria-current=true]").getAttribute("data-id"),"egypt");
+ await menu.locator("summary").click();
+ await menu.locator('a[href="nile-settlement.html"]').click();
+ await page.locator('#map [data-site=A][aria-pressed=true]').waitFor();
+ await checkNoHorizontalOverflow(page,"Nile village sites");
+ await capture(page,"nile-map-"+width);
+ await page.locator("[data-level=high]").click();
+ assert.equal(await page.locator("#homes").innerText(),"Flooded");
+ await page.locator("#keep").click();
+ assert.ok(await page.locator("#keep").isDisabled());
+ await page.locator("[data-site=B]").click();
+ assert.equal(await page.locator("#homes").innerText(),"Dry");
+ await page.locator("[data-level=low]").click();
+ assert.equal(await page.locator("#fields").innerText(),"1 of 4");
+ await page.locator("[data-site=C]").click();
+ assert.equal(await page.locator("#fields").innerText(),"0 of 4");
+ await page.locator("#keep").click();
+ await page.locator("#jump").click();
+ await page.locator("#choice").selectOption("B");
+ const argument="I would build on the ridge. A high flood reaches the homes at A and a low flood misses all four fields at C. I would accept a longer walk.";
+ await page.locator("#reason").fill(argument);
+ await page.reload();
+ assert.equal(await page.locator("#reason").inputValue(),argument);
+ assert.equal(await page.locator("#choice").inputValue(),"B");
+ assert.equal(await page.locator("#observations li").count(),2);
+ const submit=page.locator('#decision button[type="submit"]');
+ const [file]=await Promise.all([page.waitForEvent("download"),submit.click()]);
+ assert.equal(file.suggestedFilename(),"nile-settlement.txt");
+ const work=fs.readFileSync(await file.path(),"utf8");
+ for(const detail of ["B · High Ridge","Low Bank · High flood","Boat Landing · Low flood",argument])assert.ok(work.includes(detail));
+ await page.locator("#observations button").first().click();
+ await submit.click();
+ assert.match(await page.locator("#result").innerText(),/two different flood heights/);
+ await page.goto(origin+"/social-studies/#egypt-l1");
+ await page.locator('#sheet a[href="nile-settlement.html"]').click();
+ assert.ok(await page.locator("#keep").isDisabled());
+ page.once("dialog",dialog=>dialog.accept());
+ await page.locator("#clear").click();
+ await page.reload();
+ assert.equal(await page.locator("#observations li").count(),0);
+ assert.equal(await page.locator("#reason").inputValue(),"");
+ await page.setViewportSize(viewport);
+}
 async function capture(page,label){
  await page.screenshot({path:path.join(artifacts,label+".png"),fullPage:true,animations:"disabled"});
 }
@@ -695,6 +749,8 @@ async function settlement(page,width){
   stage="Social Studies lab hand-ins";
   await require("./social_studies_lab_handins.cjs")(page,origin);
   await checkAtlasHeader(page);
+  stage="Nile settlement map and hand-in";
+  await checkNileSettlement(page);
   stage="homepage";
   await goto(page,"/",".home-tiles .home-tile");
   assert.equal(await page.locator(".home-tile").count(),5,"Homepage should have five course cards");
@@ -1210,6 +1266,7 @@ async function settlement(page,width){
   stage="mobile layout";
   const phone=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,reducedMotion:"reduce",isMobile:true,hasTouch:true});
   await checkAtlasHeader(phone);
+  await checkNileSettlement(phone);
   phone.on("pageerror",err=>jsErrors.push({url:phone.url(),message:err.message}));
   await goto(phone,"/",".home-tiles .home-tile");
   await checkNoHorizontalOverflow(phone,"Homepage mobile");
