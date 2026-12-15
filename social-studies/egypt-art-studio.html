@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-CA" data-room="egypt" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101B33">
+<title>Draw like an Egyptian · Grade 8 Social Studies</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="rooms.css">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="egypt-art-studio.css">
+<script defer src="portrait-canvas.js"></script>
+<script defer src="egypt-art-studio.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="./#egypt">← Social Studies Atlas</a>
+    <a href="./#egypt-l5">Lesson 5 notes</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <h1>Draw like an Egyptian</h1>
+    <p>Ancient Egypt · Lesson 5 · 35–45 min</p>
+  </div>
+  <nav class="steps" aria-label="Studio steps">
+    <button data-step="study" aria-current="step">1. Study</button>
+    <button data-step="draw">2. Draw</button>
+    <button data-step="label">3. Explain</button>
+  </nav>
+
+  <div class="spread" id="study">
+    <figure>
+      <div class="painting">
+        <img src="img/nebamun-marshes.jpg" width="960" height="818" alt="Nebamun stands in a boat among birds and reeds. His face points left, one eye is fully visible and both shoulders face us. His wife stands behind him and his smaller daughter sits at his feet. Blue water with fish runs below the boat.">
+        <div id="markers" role="group" aria-label="Painting details"></div>
+      </div>
+      <figcaption>
+        <div><em>Nebamun hunting in the marshes</em>
+          <span>Thebes, c. 1350 BCE · British Museum · Public domain</span>
+        </div>
+        <button class="secondary" id="zoom" aria-pressed="false">Zoom in</button>
+      </figcaption>
+    </figure>
+    <div class="lesson">
+      <h2>Read the painting</h2>
+      <p>Imagine this scene on the wall of a tomb chapel. What did the artist want to show about Nebamun? Explore the four numbered details.</p>
+      <div class="question">
+        <p id="progress"></p>
+        <h3 id="prompt" tabindex="-1"></h3>
+        <div id="options" role="group" aria-labelledby="prompt"></div>
+        <p id="feedback" role="status"></p>
+        <button id="next" hidden>Next detail</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="spread" id="draw" hidden>
+    <div class="easel">
+      <div class="bar">
+        <div class="row">
+          <button class="secondary" id="undo" disabled>Undo</button>
+          <button class="secondary" id="redo" disabled>Redo</button>
+        </div>
+        <button class="secondary" id="grid" aria-pressed="true">Hide grid</button>
+      </div>
+      <div class="paper">
+        <canvas id="drawing" width="960" height="1200" tabindex="0" aria-label="Portrait drawing area, 16 squares across. Draw between the hairline and the ground line." aria-describedby="keys"></canvas>
+        <span class="guide hair">Hairline</span>
+        <span class="guide ground">Feet</span>
+        <span id="pencil" hidden></span>
+      </div>
+    </div>
+    <div class="tools">
+      <h2>Make a portrait</h2>
+      <p>Choose someone important to you. Sketch their hairline at the upper gold line and their feet on the lower one, 18 squares below.</p>
+      <div class="bar">
+        <div class="row" role="group" aria-label="Drawing tool">
+          <button class="secondary" data-tool="brush" aria-pressed="true">Brush</button>
+          <button class="secondary" data-tool="line" aria-pressed="false">Line</button>
+          <button class="secondary" data-tool="erase" aria-pressed="false">Eraser</button>
+        </div>
+        <label>Size
+          <select id="size">
+            <option value="5">Fine</option>
+            <option value="12">Medium</option>
+            <option value="32">Wide</option>
+          </select>
+        </label>
+      </div>
+      <div id="colours" role="group" aria-label="Paint colour"></div>
+      <p id="meaning" aria-live="polite"></p>
+      <h3>Check your drawing</h3>
+      <ul>
+        <li>Show the head and feet from the side.</li>
+        <li>Draw the eye and both shoulders from the front.</li>
+        <li>Add a smaller person or pet to show rank.</li>
+        <li>Put both figures on the same ground line.</li>
+        <li>Use a colour for its meaning.</li>
+      </ul>
+      <p id="keys">Drag to draw. With the canvas focused, use the arrow keys to move and Space to start or finish a stroke. Hold Shift for bigger steps.</p>
+      <div class="row">
+        <button data-go="label">Write my label</button>
+        <button class="secondary" id="clear">Clear drawing</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="spread" id="label" hidden>
+    <figure class="easel">
+      <canvas id="preview" width="960" height="1200" aria-label="Your portrait without the grid"></canvas>
+      <figcaption><button class="secondary" data-go="draw">Edit drawing</button></figcaption>
+    </figure>
+    <form id="gallery">
+      <h2>Write your gallery label</h2>
+      <p>Give a visitor enough detail to understand your choices.</p>
+      <label for="subject">Who did you draw?</label>
+      <input id="subject" maxlength="60" placeholder="A title such as My coach" required>
+      <label for="choices">How do size and colour show what matters in your portrait?</label>
+      <textarea id="choices" rows="3" maxlength="450" required></textarea>
+      <label for="purpose">Why show a face from the side and an eye from the front? Use a detail from Nebamun’s painting to explain what he hoped to take into the afterlife.</label>
+      <textarea id="purpose" rows="4" maxlength="550" required></textarea>
+      <div class="row">
+        <button type="submit">Download my work</button>
+        <button type="button" class="secondary" id="reset">Start over</button>
+      </div>
+      <p id="result" role="status"></p>
+    </form>
+  </div>
+  <footer><span id="storage" role="status">Your draft stays in this tab.</span> Download the portrait and label together as one PNG image before closing it.</footer>
+</main>
+</body>
+</html>
