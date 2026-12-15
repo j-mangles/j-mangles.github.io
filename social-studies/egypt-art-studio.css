@@ -1,0 +1,130 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,figure{margin:0}
+html{scrollbar-color:var(--label) var(--paper)}
+::selection{background:var(--gilt);color:var(--room)}
+.wrap{width:min(1140px,93%);margin:auto}
+header .wrap,.bar,.heading,.row,figcaption{
+  display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px
+}
+header .wrap{padding-top:13px}
+html[data-room] body>header a:focus-visible{outline-color:var(--gilt)}
+.heading{padding:22px 0 15px;align-items:baseline}
+html[data-room] .heading h1{
+  text-transform:none;font-size:clamp(2.1rem,4.3vw,3.5rem);letter-spacing:-.02em;text-wrap:balance
+}
+.heading p,#progress,figcaption span,#meaning,#keys,#result{
+  color:var(--muted);font:500 .91rem/1.4 var(--f-label)
+}
+button,select{cursor:pointer}
+html[data-room] button:disabled{cursor:default;opacity:.53}
+html[data-room] .secondary:enabled:hover{background:var(--gilt);color:var(--room)}
+.steps{display:flex;border-bottom:2px solid var(--room);gap:4px}
+html[data-room] .steps button{
+  text-transform:none;font-size:1rem;letter-spacing:0;border:0;background:transparent;
+  color:var(--room);padding:.65rem 1.6rem
+}
+html[data-room] .steps button[aria-current=step]{background:var(--room);color:var(--room-ink)}
+html[data-room] .steps button:hover{background:var(--gilt);color:var(--room)}
+.spread{
+  display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,4vw,60px);
+  padding:22px 0 26px;align-items:start
+}
+.spread>*{min-width:0}
+.spread h2+p{margin:10px 0 18px;font-size:1.13rem}
+.row{justify-content:flex-start;gap:8px}
+.painting{position:relative;overflow:hidden;border:1px solid var(--rule);background:var(--sheet)}
+.painting img,canvas{display:block;width:100%;height:auto}
+.painting img{transition:transform 240ms ease-out}
+.painting.close-up img{transform:scale(2.2)}
+@media(prefers-reduced-motion:reduce){.painting img{transition:none}}
+html[data-room] #markers button{
+  position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);
+  border:0;padding:0;background:none;display:grid;place-items:center
+}
+#markers button span{
+  display:grid;place-items:center;background:var(--room);color:var(--sheet);
+  width:33px;height:33px;outline:1px solid var(--room);border:2px solid var(--sheet);
+  font-size:1.05rem;border-radius:50%!important
+}
+#markers button[aria-pressed=true] span{background:var(--mark);outline:3px solid var(--room)}
+#markers button:is(:hover,:focus-visible) span{background:var(--gilt);color:var(--room)}
+figcaption{margin-top:12px}
+figcaption em{font-size:1.15rem}
+figcaption span{display:block;font-size:.82rem}
+.question{border-top:1px solid var(--rule);padding-top:18px}
+#progress{margin-bottom:8px;font-variant-numeric:tabular-nums;color:var(--label)}
+html[data-room] #prompt{font-size:clamp(1.45rem,2.2vw,1.85rem);line-height:1.13}
+#options{display:grid;gap:8px;margin:18px 0}
+html[data-room] #options button{font-size:1rem;line-height:1.4;text-align:left;letter-spacing:0}
+html[data-room] #options button[aria-pressed=true]{background:var(--room);color:var(--room-ink)}
+html[data-room] #options button.right{background:var(--good);color:white}
+#feedback{font-size:1.08rem;line-height:1.4;margin-bottom:14px}
+#draw,#label{grid-template-columns:1fr 1.05fr}
+.easel{width:min(100%,480px);justify-self:center}
+.paper{position:relative;background:var(--sheet);outline:1px solid var(--coast);isolation:isolate}
+.paper::before,.paper::after{content:"";position:absolute;inset:0;z-index:-1}
+.paper::before{
+  background-image:linear-gradient(to right,var(--rule) 1px,transparent 1px),
+    linear-gradient(to bottom,var(--rule) 1px,transparent 1px);
+  background-size:6.25% 5%
+}
+.paper::after{inset:5% 0;border-block:2px solid var(--label)}
+.guide{position:absolute;left:6px;pointer-events:none;color:var(--label);font:600 clamp(10px,1.1vw,14px)/1 var(--f-label)}
+.hair{top:2.5%;transform:translateY(-50%)}
+.ground{bottom:2.5%;transform:translateY(50%)}
+.plain::before,.plain::after,.plain .guide{display:none}
+#drawing{touch-action:none;cursor:crosshair}
+#drawing:focus-visible{outline:3px solid var(--label);outline-offset:3px}
+#pencil{position:absolute;pointer-events:none;transform:translate(-50%,-50%);width:12px;height:12px;outline:2px solid var(--room);border:2px solid white}
+#pencil.active{background:var(--mark)}
+.bar{margin-bottom:12px;gap:8px}
+html[data-room] .bar button{padding:8px 12px}
+.bar label{font-size:.92rem;font-weight:600}
+.bar select{padding:8px;min-height:44px}
+#colours{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+html[data-room] #colours button{
+  padding:5px 5px 4px;display:grid;gap:5px;letter-spacing:0;
+  font-size:.87rem;background:var(--sheet);color:var(--ink);border:1px solid var(--rule)
+}
+#colours i{height:23px}
+html[data-room] #colours button[aria-pressed=true]{outline:2px solid var(--room);border-color:var(--room)}
+html[data-room] #colours button:hover{border-color:var(--room)}
+#meaning{margin:11px 0 22px;color:var(--ink)}
+html[data-room] .tools h3{font-size:1.6rem}
+ul{padding-left:22px;margin:8px 0 16px}
+li+li{margin-top:4px}
+#keys{font-size:.85rem;margin-bottom:18px}
+#preview{background:var(--sheet);border:1px solid var(--coast)}
+#gallery label{display:block;font-weight:600;font-size:1rem;line-height:1.45;margin:16px 0 6px}
+#gallery :is(input,textarea){padding:10px 12px;width:100%;display:block;resize:vertical;line-height:1.45;caret-color:var(--label)}
+#gallery input::placeholder{color:var(--muted)}
+#gallery .row{margin-top:20px}
+#result{margin-top:12px}
+footer{padding:14px 0 22px}
+@media(max-width:850px){
+  .wrap{width:min(620px,92%)}
+  .spread,#draw,#label{grid-template-columns:1fr;gap:18px}
+  .tools{display:contents}
+  .tools h2,.tools h2+p,.tools .bar,#colours,#meaning{order:-1;margin:0}
+  .tools h2+p,#meaning{margin-top:-10px}
+  .tools ul,#keys{margin-block:0}
+  .easel .bar{margin-bottom:10px}
+  .tools .bar{gap:8px}
+  html[data-room] .bar button{padding:8px 10px}
+  .heading{gap:6px;padding-top:16px}
+  .spread{padding-top:16px}
+}
+@media(max-width:490px){
+  html[data-room] body>header a{font-size:.72rem;letter-spacing:.02em}
+  .steps{gap:0}
+  html[data-room] .steps button{flex:1;padding:8px 3px;font-size:.9rem}
+  figcaption em{font-size:1.03rem}
+  figcaption span{font-size:.75rem}
+  #markers button span{width:29px;height:29px;font-size:.95rem}
+  html[data-room] .bar button{font-size:.9rem;padding:7px 9px}
+  .bar .row{gap:5px}
+  .bar select{padding:6px}
+  .tools .bar label{flex-grow:1}
+  html[data-room] .row button{padding:.6rem .65rem}
+}

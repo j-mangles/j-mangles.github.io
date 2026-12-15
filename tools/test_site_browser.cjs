@@ -91,6 +91,85 @@ async function checkNileSettlement(page){
  assert.equal(await page.locator("#reason").inputValue(),"");
  await page.setViewportSize(viewport);
 }
+async function checkEgyptPortrait(page){
+ const viewport=page.viewportSize();
+ const width=viewport.width;
+ if(width===1280)await page.setViewportSize({width,height:900});
+ await goto(page,"/social-studies/","#lab-menu summary");
+ await page.locator("#lab-menu summary").click();
+ await page.locator('#lab-menu a[href="egypt-art-studio.html"]').click();
+ const painting=page.locator(".painting img");
+ await painting.evaluate(img=>img.decode());
+ assert.equal(await painting.evaluate(img=>img.naturalWidth),960);
+ await page.evaluate(()=>document.fonts.ready);
+ await capture(page,"egypt-art-study-"+width);
+ await checkNoHorizontalOverflow(page,"Study the painting");
+ assert.ok(await page.locator(".painting").evaluate(frame=>{
+  const bounds=frame.getBoundingClientRect();
+  return [...frame.querySelectorAll("button")].every(marker=>{
+   const box=marker.getBoundingClientRect();
+   return box.left>=bounds.left && box.right<=bounds.right && box.top>=bounds.top && box.bottom<=bounds.bottom;
+  });
+ }),"The painting should contain every detail button");
+ await page.locator("#markers button").first().click();
+ await page.locator("#zoom").click();
+ assert.ok(await page.locator("#markers").isHidden());
+ await page.locator("#zoom").click();
+ const options=page.locator("#options button");
+ await options.first().click();
+ assert.match(await page.locator("#feedback").innerText(),/Look again/);
+ for(const index of [1,0,2,1]){
+  await options.nth(index).click();
+  await page.locator("#next").click();
+ }
+ const pad=page.locator("#drawing");
+ await pad.waitFor();
+ await checkNoHorizontalOverflow(page,"Portrait grid");
+ await capture(page,"egypt-art-draw-"+width);
+ await page.locator("#colours button").filter({hasText:"Blue"}).click();
+ assert.match(await page.locator("#meaning").innerText(),/New life/);
+ await page.locator("#grid").click();
+ assert.equal(await page.locator(".hair").isVisible(),false);
+ const centre=()=>pad.evaluate(c=>Array.from(c.getContext("2d").getImageData(c.width/2,c.height/2,1,1).data));
+ if(width===390)await pad.tap();
+ else await pad.click();
+ assert.ok((await centre())[3]>0,"A tap should leave ink");
+ await page.locator("#undo").click();
+ assert.equal((await centre())[3],0);
+ await page.locator("#redo").click();
+ await page.locator("[data-tool=line]").click();
+ await pad.evaluate(c=>c.scrollIntoView({block:"center"}));
+ const box=await pad.boundingBox();
+ await page.mouse.move(box.x+box.width*.2,box.y+box.height*.75);
+ await page.mouse.down();
+ await page.mouse.move(box.x+box.width*.8,box.y+box.height*.75,{steps:6});
+ await page.mouse.up();
+ const ink=await pad.evaluate(c=>c.toDataURL());
+ await page.reload();
+ assert.equal(await pad.evaluate(c=>c.toDataURL()),ink,"Portrait must survive reload");
+ await page.locator("[data-go=label]").click();
+ await page.locator("#subject").fill("My coach");
+ await page.locator("#choices").fill("I painted a small dog beside my coach. I used blue for new life.");
+ await page.locator("#purpose").fill("The full eye makes it easy to recognize. The fish show the lively marsh Nebamun hoped to enjoy again.");
+ await page.reload();
+ assert.equal(await page.locator("#subject").inputValue(),"My coach");
+ await checkNoHorizontalOverflow(page,"Portrait gallery label");
+ await capture(page,"egypt-art-label-"+width);
+ const [file]=await Promise.all([page.waitForEvent("download"),page.locator("#gallery button[type=submit]").click()]);
+ assert.equal(file.suggestedFilename(),"egyptian-portrait.png");
+ const image=fs.readFileSync(await file.path());
+ assert.equal(image.toString("ascii",1,4),"PNG");
+ assert.equal(image.readUInt32BE(16),1870);
+ assert.ok(image.readUInt32BE(20)>=1360);
+ await file.saveAs(path.join(artifacts,"egypt-art-handin-"+width+".png"));
+ page.once("dialog",dialog=>dialog.accept());
+ await page.locator("#reset").click();
+ await page.goto(origin+"/social-studies/#egypt-l5");
+ await page.locator('#sheet a[href="egypt-art-studio.html"]').click();
+ await page.locator("[data-step=draw]").click();
+ assert.equal((await centre())[3],0,"New artists should have a blank grid");
+ await page.setViewportSize(viewport);
+}
 async function capture(page,label){
  await page.screenshot({path:path.join(artifacts,label+".png"),fullPage:true,animations:"disabled"});
 }
@@ -758,6 +837,8 @@ async function settlement(page,width){
   await checkAtlasHeader(page);
   stage="Nile settlement map and hand-in";
   await checkNileSettlement(page);
+  stage="Egyptian portrait studio";
+  await checkEgyptPortrait(page);
   stage="homepage";
   await goto(page,"/",".home-tiles .home-tile");
   assert.equal(await page.locator(".home-tile").count(),5,"Homepage should have five course cards");
@@ -1274,6 +1355,8 @@ async function settlement(page,width){
   const phone=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,reducedMotion:"reduce",isMobile:true,hasTouch:true});
   await checkAtlasHeader(phone);
   await checkNileSettlement(phone);
+  stage="Egyptian portrait studio on phones";
+  await checkEgyptPortrait(phone);
   phone.on("pageerror",err=>jsErrors.push({url:phone.url(),message:err.message}));
   await goto(phone,"/",".home-tiles .home-tile");
   await checkNoHorizontalOverflow(phone,"Homepage mobile");
