@@ -104,6 +104,13 @@ async function checkEgyptPortrait(page){
  await page.evaluate(()=>document.fonts.ready);
  await capture(page,"egypt-art-study-"+width);
  await checkNoHorizontalOverflow(page,"Study the painting");
+ assert.ok(await page.locator(".painting").evaluate(frame=>{
+  const bounds=frame.getBoundingClientRect();
+  return [...frame.querySelectorAll("button")].every(marker=>{
+   const box=marker.getBoundingClientRect();
+   return box.left>=bounds.left && box.right<=bounds.right && box.top>=bounds.top && box.bottom<=bounds.bottom;
+  });
+ }),"The painting should contain every detail button");
  await page.locator("#markers button").first().click();
  await page.locator("#zoom").click();
  assert.ok(await page.locator("#markers").isHidden());

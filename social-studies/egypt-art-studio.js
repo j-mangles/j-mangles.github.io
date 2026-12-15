@@ -27,7 +27,7 @@
       finding:"The boat gives the figures a shared ground line. Lines like this helped artists arrange scenes in orderly rows."
     },
     {
-      name:"Colour and life", marker:[40,95], centre:[38,82],
+      name:"Colour and life", marker:[26,90], centre:[38,82],
       prompt:"The blue water is full of fish. What other idea could blue suggest in a tomb painting?",
       choices:["The danger of the desert", "New life after death", "The gold skin of a god"],
       answer:1,
