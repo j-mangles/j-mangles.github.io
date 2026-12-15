@@ -46,6 +46,13 @@ async function checkNileSettlement(page){
  await menu.locator('a[href="nile-settlement.html"]').click();
  await page.locator('#map [data-site=A][aria-pressed=true]').waitFor();
  await checkNoHorizontalOverflow(page,"Nile village sites");
+ assert.ok(await page.locator("#map").evaluate(map=>{
+  const frame=map.getBoundingClientRect();
+  return [...map.querySelectorAll("button")].every(pin=>{
+   const r=pin.getBoundingClientRect();
+   return r.left>=frame.left && r.right<=frame.right && r.top>=frame.top && r.bottom<=frame.bottom;
+  });
+ }),"All three village markers should fit inside the map");
  await capture(page,"nile-map-"+width);
  await page.locator("[data-level=high]").click();
  assert.equal(await page.locator("#homes").innerText(),"Flooded");

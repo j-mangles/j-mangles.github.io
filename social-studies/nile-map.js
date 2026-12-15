@@ -30,7 +30,7 @@
     return points;
   }
   function band(start, end, left, right, fill, stroke, weight) {
-    path([...curve(start,end,left), ...curve(start,end,right).reverse()], fill, stroke, weight);
+    path([...curve(start,end,left), ...curve(start,end,right).reverse(), [left(start),start]], fill, stroke, weight);
   }
 
   // Use a repeatable layout so a flood comparison changes only the water.
@@ -131,17 +131,17 @@
     const villageY = row+103, villageX = point(villageY,house);
     const marker = document.querySelector('[data-site="' + id + '"]');
     marker.style.left = (villageX+side*76)/width*100+"%";
-    marker.style.top = (villageY-3)/height*100+"%";
+    marker.style.top = "min(" + (villageY-3)/height*100 + "%, 100% - 34px)";
 
     const limit = 12 + plotWidth*report.fields;
-    const nearHome = report.wet ? house+32 : Math.min(house-31,limit);
+    const nearHome = report.wet ? house+48 : Math.min(house-31,limit);
     function edge(y) {
       if (y < row) return limit * (y-row+25)/25;
       if (y < row+plotHeight) return limit;
       if (y < villageY) return limit + (nearHome-limit)*(y-row-plotHeight)/(villageY-row-plotHeight);
-      return nearHome * (1 - (y-villageY)/28);
+      return nearHome * Math.min(1, (villageY+28-y)/10);
     }
-    village(villageX,villageY);
+
     band(row-25,villageY+28,y=>point(y,-1),y=>point(y,edge(y)),"#479faac9");
     path(curve(row-25,villageY+28,y=>point(y,edge(y))),null,"#e1f3cc",2);
     for (let i=0;i<4;i++) {
@@ -159,8 +159,13 @@
         }
       }
     }
-    if (selected) band(row-2,row+plotHeight+2,y=>point(y,10),y=>point(y,limitOfFields+2),null,colour("mark"),4);
+    if (selected) {
+      band(row-2,row+plotHeight+2,y=>point(y,10),y=>point(y,limitOfFields+2),null,colour("mark"),4);
+    }
+    village(villageX,villageY);
     if (report.wet) {
+      ctx.fillStyle = "#479faa80";
+      ctx.fillRect(villageX-23,villageY-5,54,26);
       for (const y of [villageY-6,villageY+6,villageY+18]) {
         path([[villageX-24,y],[villageX-9,y-2],[villageX,y+1],[villageX+15,y-2],[villageX+23,y]],null,"#dff4e6",2);
       }

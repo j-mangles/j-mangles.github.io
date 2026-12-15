@@ -5,7 +5,7 @@
     A: {
       name: "Low Bank", walk: 15, fields: {low:3, usual:4, high:4},
       low: "Even in a low year, water brings fresh silt to most of the fields here. Compare that with the fields at Boat Landing.",
-      usual: "The flood leaves fertile silt across all four fields as it recedes. The houses stand just above the water. Try a higher flood.",
+      usual: "As the water recedes, it leaves silt, a fine, fertile soil, on all four fields. The houses stand just above the water. Try a higher flood.",
       high: "All four fields get water, but the flood also reaches the houses. What could happen to grain stored inside?"
     },
     B: {
@@ -34,7 +34,9 @@
       site = data.site;
       level = data.level;
       for (const key of data.notes) {
-        if (typeof key === "string" && valid(...key.split("/")) && key.split("/").length === 2) notes.add(key);
+        if (typeof key !== "string") continue;
+        const pair = key.split("/");
+        if (pair.length === 2 && valid(...pair)) notes.add(key);
       }
     }
   } catch { /* The map also works without a saved survey. */ }
@@ -85,8 +87,8 @@
     byId("keep").disabled = kept;
     byId("keep").textContent = kept ? "Observation kept" : "Keep observation";
     byId("jump").textContent = "Notebook (" + notes.size + ")";
-    byId("status").textContent = ready() ? "You have two flood heights to compare. Make your case below." :
-      notes.size ? "Keep a reading at a different flood height." : "Keep a reading from each of two different floods.";
+    byId("status").textContent = ready() ? "Compare your observations and make your case below." :
+      notes.size ? "Keep a reading at a different flood height." : "Keep observations from two different flood heights.";
     byId("result").textContent = "";
   }
 

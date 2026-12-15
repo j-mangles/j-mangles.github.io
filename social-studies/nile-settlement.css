@@ -75,6 +75,7 @@ footer{padding:14px 0 24px}
   .notebook form{border-top:1px solid var(--rule);padding-top:18px}
 }
 @media(max-width:550px){
+  #map button:is([data-site="A"],[data-site="C"]){margin-left:13%}
   html[data-room] body>header a{font-size:.74rem;letter-spacing:.025em}
   header .wrap{gap:6px}
   .title{padding-top:18px}
