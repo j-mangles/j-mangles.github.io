@@ -537,7 +537,7 @@ async function checkFieldActivities(page){
   const [d]=await Promise.all([page.waitForEvent("download"),click(s)]);
   assert.equal(d.suggestedFilename(),filename);
   const content=fs.readFileSync(await d.path(),"utf8");
-  for(const phrase of phrases)assert.ok(content.includes(phrase),filename+" must contain "+phrase);
+  for(const phrase of phrases)assert.ok(content.includes(phrase),filename+" must contain "+phrase+" in "+content);
  }
  await goto(page,"/science/#earth/e11-quakes/eq-case","#eq-test");
  await click("#eq-ring1");

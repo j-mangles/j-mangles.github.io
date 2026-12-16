@@ -15,12 +15,12 @@ function evaluate(c,p){return c.stations.map((s,i)=>Math.round((km(s,p)-reading(
 H.stationCore={cases,km,reading,evaluate};
 H.epicentre=function(host,saved){
  const $=id=>host.querySelector("#eq-"+id);
- const blank=()=>({rings:[true,false,false],point:null,first:null,last:null,checked:false});
+ const blank=()=>({rings:[true,false,false],point:null,first:"",checked:false});
  let active=cases[saved.active]?Number(saved.active):0;
  const work=cases.map((c,i)=>{
   const s=saved.work?.[i];
   if(!s||!Array.isArray(s.rings)||s.rings.length!==3)return blank();
-  return {rings:s.rings.map(Boolean),point:valid(s.point)?s.point:null,first:valid(s.first)?s.first:null,last:valid(s.last)?s.last:null,checked:!!s.checked};
+  return {rings:s.rings.map(Boolean),point:valid(s.point)?s.point:null,first:/^[A-K][1-9]$/.test(s.first)?s.first:"",checked:!!s.checked};
  });
  const solved=i=>work[i].checked&&work[i].point&&evaluate(cases[i],work[i].point).every(n=>!n);
  const X=i=>52+40*i,Y=i=>44+40*i;
@@ -68,7 +68,7 @@ H.epicentre=function(host,saved){
    const diffs=evaluate(c,s.point);
    feedback=solved(active)?code(s.point)+" fits all three distances. The focus is directly below this point.":code(s.point)+" · "+diffs.map((d,i)=>label(i)+(d===0?" fits":d>0?" is too far away":" is too close")).join(". ")+". Move the pin and check again.";
   }
-  $("guide").textContent=feedback;
+  $("guide").textContent=feedback+(s.first&&s.point&&s.first!==code(s.point)?" First check: "+s.first+".":"");
  }
  function pick(p){if(!valid(p))return;work[active].point=p;work[active].checked=false;draw()}
  $("map").onclick=ev=>{
@@ -86,14 +86,15 @@ H.epicentre=function(host,saved){
   const s=work[active];
   if(!s.point){$("guide").textContent="Select a column and row first.";return;}
   if(!s.rings.every(Boolean)){$("guide").textContent="Show all three station circles to check your location.";return;}
-  s.first??=s.point;s.last=s.point;s.checked=true;draw();
+  if(!s.first)s.first=code(s.point);
+  s.checked=true;draw();
  };
  $("retry").onclick=()=>{work[active]=blank();draw()};
  draw();
  return {read:()=>({active,work}),reset(){active=0;cases.forEach((_,i)=>work[i]=blank());draw()},report(){
   return ["Epicentre investigation · model surface distances",...work.map((s,i)=>{
    const c=cases[i];
-   return "Quake "+(i+1)+" · "+c.stations.map((p,j)=>label(j)+" at "+code(p)+" = "+reading(c,j)+" km").join(", ")+"\nFirst check: "+(s.first?code(s.first):"—")+" · Current pin: "+(s.point?code(s.point):"—")+" · "+(solved(i)?"All three match":s.checked?"Revise":"Unchecked");
+   return "Quake "+(i+1)+" · "+c.stations.map((p,j)=>label(j)+" at "+code(p)+" = "+reading(c,j)+" km").join(", ")+"\nFirst check: "+(s.first||"—")+" · Current pin: "+(s.point?code(s.point):"—")+" · "+(solved(i)?"All three match":s.checked?"Revise":"Unchecked");
   }),"My explanation", $("proof").value.trim()];
  }};
 };
