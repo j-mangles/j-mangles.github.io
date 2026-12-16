@@ -26,6 +26,13 @@ for(const f of labs){
   }
   assert.ok(room&&(room==="world"||units.includes(room)),f+" has no valid data-room");
   assert.ok(/<html[^>]*data-theme="light"/.test(h),f+" must stay light");
+  // Full-screen game controls sit over the world instead of in a lesson sheet.
+  if(f==="troy.html"){
+    assert.equal(room,"greece");
+    assert.ok(h.includes('name="viewport"')&&h.includes('href="troy.css"'));
+    assert.ok(h.includes('<canvas id="scene"')&&h.includes('src="troy-game.js"'));
+    continue;
+  }
   const r=h.indexOf("rooms.css"),l=h.indexOf("lab.css"),st=h.lastIndexOf("</style>");
   assert.ok(r>st&&l>r,f+" must load rooms.css then lab.css after its own styles");
 }
