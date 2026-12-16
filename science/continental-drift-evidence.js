@@ -62,7 +62,7 @@ function reconstruction(separation){
 function render(el){
  let separation=100,answers={},checked=false;
  const $=q=>el.querySelector(q);
- el.innerHTML='<section class="wed"><style>'+css+'</style><h2>Continental Drift Evidence Detective</h2>'+
+ el.innerHTML='<section class="wed"><style>'+css+'</style><h2>Continental Drift Evidence Detective</h2><div id="wed-case" class="field-case" tabindex="-1"></div><h3>Explore the Atlantic margins</h3>'+
  '<p class="note">Wegener used several kinds of evidence to argue that the continents were once joined. Reconstruct the pattern, classify the clues, and make a scientific claim.</p>'+
  '<div class="layout"><div class="diagram" id="wed-map"></div><div class="controls">'+
  '<h3>Reconstruct the continents</h3><label for="wed-distance">Move the continents <output id="wed-separation">Apart</output></label>'+
@@ -81,7 +81,7 @@ function render(el){
  '<textarea id="wed-limitation" placeholder="The matching clues did not yet explain..."></textarea>'+
  '<div class="actions"><button type="button" id="wed-download">Download evidence investigation</button></div>'+
  '<p class="note" id="wed-message" role="status"></p>'+
- '<p class="note">Continental drift evidence was strengthened by later seafloor spreading and plate tectonics research. A single clue is rarely enough for a strong scientific conclusion.</p></section>';
+ '<p class="note">Continental drift evidence was strengthened by later seafloor spreading and plate tectonics research. A single clue is rarely enough for a strong scientific conclusion.</p><div class="field-end"><button type="button" id="wed-erase">Clear all work</button><p>Drafts stay in this tab when storage is available. Download your work before closing it. Nothing is submitted online.</p></div></section>';
  function paintMap(){
   $("#wed-map").innerHTML=reconstruction(separation);
   $("#wed-separation").textContent=separation===0?"Joined":separation===100?"Apart":"Moving";
@@ -119,14 +119,24 @@ function render(el){
  $("#wed-reset").onclick=()=>{answers={};checked=false;paintCards();$("#wed-total").textContent="Select the best evidence types to begin.";};
  $("#wed-download").onclick=()=>{
   const score=evaluate(answers);
-  const lines=["Continental Drift Evidence Detective — Science 8","Evidence matches:",...EVIDENCE.map((e,i)=>(i+1)+". "+e.clue+"\n   Chosen: "+(EVIDENCE.find(x=>x.id===answers[e.id])?.label||"Not chosen")+
+  const lines=["Continental Drift Evidence Detective — Science 8",...(companion?.report()||[]),"Evidence matches:",...EVIDENCE.map((e,i)=>(i+1)+". "+e.clue+"\n   Chosen: "+(EVIDENCE.find(x=>x.id===answers[e.id])?.label||"Not chosen")+
    "\n   "+(answers[e.id]===e.id?"Correct match":"Needs review")+"\n   Evidence limitation: "+e.caveat),
    "Evidence score: "+score.correct+" out of 4","Claim:",$("#wed-claim").value.trim(),"Reasoning:",$("#wed-reason").value.trim(),"Model limitation:",$("#wed-limitation").value.trim()];
   const url=URL.createObjectURL(new Blob([lines.join("\n\n")],{type:"text/plain;charset=utf-8"})),a=document.createElement("a");
   a.href=url;a.download="continental-drift-evidence.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
   $("#wed-message").textContent="Evidence investigation downloaded.";
  };
- paintMap();paintCards();$("#wed-total").textContent="Select the best evidence types to begin.";
+ const companion=H.fieldNotes?.(el,"wed",{
+  read:()=>({separation,answers,checked}),
+  restore(s){
+   if(Number.isInteger(s.separation)&&s.separation>=0&&s.separation<=100)separation=s.separation;
+   for(const id of ORDER)if(ORDER.includes(s.answers?.[id]))answers[id]=s.answers[id];
+   checked=!!s.checked;
+  },
+  reset(){separation=100;$("#wed-distance").value=100;paintMap();$("#wed-reset").onclick();$("#wed-message").textContent="Work cleared."}
+ },H.pangaea);
+ $("#wed-distance").value=separation;
+ paintMap();paintCards();if(!checked)$("#wed-total").textContent="Select the best evidence types to begin.";
  el.evidenceLab={get separation(){return separation},get answers(){return {...answers}},get score(){return evaluate(answers)},setSeparation(value){separation=value;paintMap();}};
 }
 H.driftEvidenceCore={evidence:EVIDENCE,evaluate,reconstruction};

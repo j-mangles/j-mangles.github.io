@@ -1,14 +1,193 @@
-<!doctype html><html lang="en" data-room="rome" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Republic Power Map · Ancient Rome</title><style>
-:root{--ink:#24333d;--muted:#53636b;--paper:#faf7ef;--card:#fff;--line:#d8d4c9;--accent:#7a3e2f;--soft:#f5eae4}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:clamp(1rem,4vw,2.5rem)}header,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(1rem,3vw,1.5rem);margin:1rem 0}h1,h2{line-height:1.2}h1{font-size:clamp(1.8rem,5vw,2.6rem)}.tag{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.05em}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:1rem}.panel{margin:0}label{display:block;margin:.6rem 0;font-weight:600}select,textarea,button{font:inherit}select,textarea{width:100%;padding:.65rem;border:1px solid #78878c;border-radius:8px;background:white;color:var(--ink)}textarea{min-height:120px}button{background:var(--accent);color:white;border:0;border-radius:8px;padding:.65rem 1rem;cursor:pointer}button.ghost{background:white;color:var(--accent);border:1px solid var(--accent)}button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d98b32;outline-offset:3px}.muted{color:var(--muted)}.feedback{min-height:1.7em;font-weight:650;color:var(--accent)}.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}a{color:#075c57}
-</style><link rel="stylesheet" href="../assets/fonts.css?v=20261114a">
-<link rel="stylesheet" href="rooms.css?v=20261114a">
-<link rel="stylesheet" href="lab.css?v=20261114a">
-</head><body><main><header><p class="tag">Grade 8 Social Studies · Ancient Rome · Lesson 2</p><h1>Republic Power Map</h1><p>Match each Roman institution to its role, then check how power was shared and limited. The Roman Republic was not a modern democracy: political participation depended on status, wealth, gender and citizenship.</p></header>
-<div class="grid"><section class="panel"><h2>Who did what?</h2><label for="r1">Led government and armies</label><select id="r1"><option value="">Choose an institution</option><option value="consuls">Consuls</option><option value="senate">Senate</option><option value="assemblies">Assemblies</option><option value="tribunes">Tribunes</option></select>
+<!doctype html>
+<html lang="en" data-room="rome" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Republic Power Map</title>
+<style>
+#decision{background:var(--soft);padding:16px;margin:12px 0}
+#key dt{font-weight:bold}
+#key dd{margin:0 0 10px}
+#situation{font-size:1.18rem}
+#outcome{font-weight:bold}
+#decision button[aria-pressed=true]{background:var(--room);color:var(--room-ink)}
+#issue .office-list button{overflow-wrap:anywhere}
+</style>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="rooms.css">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="origins.css">
+<link rel="stylesheet" href="civic-labs.css">
+</head>
+<body>
+<main>
+<header><div><h1>Republic Power Map</h1><p class="hint">Grade 8 Social Studies · Ancient Rome · Lesson 2</p></div><a href="./#rome-l2">← Back to the atlas</a></header>
+<p class="lede">One consul wants a tax. A second consul can stop it. Is that a failure of government or a sign that the rules are working?</p>
+<section class="panel">
+<h2>Who decides?</h2>
+<p>Work through eight problems from the Roman Republic. Choose who has the authority, then explain which rule applies. Two decisions give you a chance to exercise a veto.</p>
+<div class="case-list" id="situations" role="group" aria-label="Choose a situation"></div>
+<p class="counter" id="progress" role="status"></p>
+<input type="hidden" id="active">
+<div class="rule" id="issue">
+ <h3 id="headline"></h3>
+ <p id="situation"></p>
+ <div class="office-list" id="offices" role="group" aria-label="Who handles this problem?"></div>
+ <p class="feedback" role="status" id="advice"></p>
+ <div id="decision" hidden><h3 id="choice-title"></h3><p id="stake"></p>
+ <div class="actions"><button id="block">Use the veto</button><button id="allow">Let it proceed</button></div>
+ <p id="outcome" class="guide" role="status"></p></div>
+ <div id="writing"></div>
+ <div class="actions"><button class="primary" id="next">Next problem</button><button id="retry">Reconsider</button></div>
+</div>
+<details><summary>Consult the offices of the Republic</summary><dl id="key"></dl></details>
+<details><summary>Try the four role matches</summary><label for="r1">Led government and armies</label><select id="r1"><option value="">Choose an institution</option><option value="consuls">Consuls</option><option value="senate">Senate</option><option value="assemblies">Assemblies</option><option value="tribunes">Tribunes</option></select>
 <label for="r2">Advised and influenced finance and foreign affairs</label><select id="r2"><option value="">Choose an institution</option><option value="consuls">Consuls</option><option value="senate">Senate</option><option value="assemblies">Assemblies</option><option value="tribunes">Tribunes</option></select>
 <label for="r3">Voted on officials and laws</label><select id="r3"><option value="">Choose an institution</option><option value="consuls">Consuls</option><option value="senate">Senate</option><option value="assemblies">Assemblies</option><option value="tribunes">Tribunes</option></select>
 <label for="r4">Protected plebeian interests</label><select id="r4"><option value="">Choose an institution</option><option value="consuls">Consuls</option><option value="senate">Senate</option><option value="assemblies">Assemblies</option><option value="tribunes">Tribunes</option></select>
-<p id="check" class="feedback" aria-live="polite"></p><button id="checkBtn" type="button">Check the map</button></section>
-<section class="panel"><h2>What could a citizen do?</h2><p class="muted">Use a specific example from the power map. Then name one group who had less or no political access.</p><label for="explain">My explanation</label><textarea id="explain" placeholder="The institution of… could… One limit was…"></textarea><p id="local" class="muted" aria-live="polite">Your response stays in this page.</p></section></div>
-<section class="panel"><h2>Think about the limits</h2><p>Institutions could check or influence one another, but political power was unequal. Plebeians organized for protections such as tribunes and written laws; women, enslaved people and many non-citizens did not vote in assemblies.</p><div class="actions"><button id="clear" class="ghost" type="button">Clear my work</button><a href="index.html#rome-l2">Back to the Rome lesson</a></div></section>
-<script>(function(){"use strict";const key={r1:"consuls",r2:"senate",r3:"assemblies",r4:"tribunes"};document.getElementById("checkBtn").addEventListener("click",function(){let n=0;Object.keys(key).forEach(function(id){if(document.getElementById(id).value===key[id])n++;});document.getElementById("check").textContent="You matched "+n+" of 4 institutions. Consuls led government and armies; the Senate advised and influenced finance and foreign affairs; assemblies voted on officials and laws; tribunes protected plebeian interests.";});document.getElementById("clear").addEventListener("click",function(){Object.keys(key).forEach(function(id){document.getElementById(id).selectedIndex=0;});document.getElementById("explain").value="";document.getElementById("check").textContent="";document.getElementById("local").textContent="Your response stays in this page.";document.getElementById("r1").focus();});})();</script></main></body></html>
+<p id="check" class="feedback" aria-live="polite"></p><button id="checkBtn" type="button">Check the map</button></details>
+</section>
+<section class="panel">
+<h2>Who benefits from a veto?</h2>
+<p>Compare the debt case with the tax dispute. Blocking an action can protect someone. It can also stop a government from acting.</p>
+<div class="grid" id="veto-notes"></div>
+<label for="veto">Was the system working when the consuls disagreed? Give a benefit and a cost.</label>
+<textarea id="veto" rows="3"></textarea>
+<h3 class="rule">Did writing down the laws make them fair?</h3>
+<p>The Twelve Tables made laws public around 450 BCE. Later Roman writers preserved parts of the laws. The original tablets are lost.</p>
+<ul><li>Someone who admitted a debt had thirty days to pay.</li><li>Patricians and plebeians were forbidden to marry one another.</li></ul>
+<p class="note">Two laws paraphrased from the class handout.</p>
+<label for="laws">Which rule offered some protection? Which kept groups apart? Explain why plebeians wanted the laws in public view.</label>
+<textarea id="laws" rows="3"></textarea>
+</section>
+<section class="panel">
+<h2>Was the Republic a democracy?</h2>
+<details><summary>Read my decisions</summary><ol id="log"></ol></details>
+<label for="explain">Take a side. Use two decisions, explain what a citizen could do and name one group with less political power.</label>
+<textarea id="explain" rows="4"></textarea>
+<div class="actions"><button class="primary" id="download">Download my investigation</button><button id="clear">Clear my work</button></div>
+<p id="local" class="feedback" aria-live="polite"></p>
+</section><footer><a href="greece-assembly.html">Compare with the Athenian Assembly →</a><p>Work stays in this tab when storage is available. Download a copy before closing it. Nothing is submitted online.</p></footer>
+</main>
+<script src="lab-text-file.js"></script>
+<script src="lab-draft.js"></script>
+<script>
+(function republic(){
+"use strict";
+const $=id=>document.getElementById(id);
+const offices=[
+ ["Consuls","Two elected officials led the government and commanded armies for one year. One could veto the other."],
+ ["Senate","Senior officials advised Rome and influenced spending and dealings with other states."],
+ ["Assemblies","Adult male citizens voted on laws and elected officials. Votes did not carry equal weight for every citizen."],
+ ["Tribunes","Representatives of the plebeians could block actions that threatened their interests."],
+ ["Dictator","In an emergency a temporary leader could take charge for up to six months."]
+];
+const cases=[
+ ["Border","An army crosses the border","Rome needs someone to lead the legions. Which office normally commands them?",0,"Command belongs to the elected leaders. There is no call for extraordinary powers here."],
+ ["Debt","Farms are at stake","A proposed law would let patricians seize plebeian farms for debt. Who could intervene specifically to protect the plebeians?",3,"Look for the office whose job was to protect plebeians.",["You represent the plebeians","Creditors want repayment. Farmers fear losing their land. Do you stop this proposal?","The proposal is blocked. This does not cancel the debts.","The proposal can move ahead for consideration. It has not yet become law."]],
+ ["Alliance","Visitors from a Greek city","Ambassadors ask Rome for an alliance. Who advises Rome on relations with another state?",1,"This is a question of foreign affairs."],
+ ["War vote","A declaration is proposed","Rome must vote on a declaration of war against Carthage. Which body lets citizens make that decision?",2,"Distinguish the public vote from military command."],
+ ["Tax","The consuls disagree","One consul proposes a new tax. Which office does the colleague who can stop him hold?",0,"This check takes place between two officials of the same rank.",["You are the second consul","Your colleague wants a new tax. You worry about the burden on citizens. Do you stop it?","The proposal stalls. One consul cannot push this measure past the other’s veto.","The proposal can go forward for a decision. The tax has not yet been approved."]],
+ ["Emergency","Rome is in a panic","An army is trapped in the mountains. Which temporary office could take exceptional charge in this emergency?",4,"Look for a short-term emergency appointment."],
+ ["Election","A new term begins","Which body votes to choose the next pair of consuls?",2,"The office being filled and the citizens electing its holders are different."],
+ ["Treasury","A request from Spain","A general needs more money to pay soldiers. Who handles the public funds?",1,"The question concerns spending, even though the request comes from an army."]
+];
+const state=cases.map(([name],i)=>{
+ const b=document.createElement("button");
+ $("situations").append(b);b.onclick=()=>show(i);
+ const box=document.createElement("div");
+ box.innerHTML=`<input type="hidden" id="choice-${i}"><input type="hidden" id="action-${i}"><label for="rule-${i}">Which rule guided your decision? ${cases[i][5]?"Who gains or loses from your choice?":""}</label><textarea id="rule-${i}" rows="2"></textarea>`;
+ $("writing").append(box);
+ return {b,box,choice:$("choice-"+i),action:$("action-"+i),reason:$("rule-"+i)};
+});
+let active=0;
+offices.forEach(([name,rule],i)=>{
+ const b=document.createElement("button");b.textContent=name;$("offices").append(b);
+ b.onclick=()=>{
+  const s=state[active];
+  if(s.choice.value!==String(i))s.action.value="";
+  set(s.choice,i);
+ };
+ $("key").innerHTML+="<dt>"+name+"</dt><dd>"+rule+"</dd>";
+});
+const fields=[...document.querySelectorAll("main input,main textarea,main select")];
+const draft=labTabDraft("rome-republic-v1",fields);
+function set(el,val){el.value=String(val);el.dispatchEvent(new Event("input"));paint()}
+const right=i=>state[i].choice.value===String(cases[i][3]);
+const complete=i=>right(i)&&!!state[i].reason.value.trim()&&(!cases[i][5]||!!state[i].action.value);
+const office=i=>offices[state[i].choice.value]?.[0]||"Undecided";
+const effect=i=>state[i].action.value==="veto"?cases[i][5][2]:state[i].action.value==="pass"?cases[i][5][3]:"Decision pending.";
+function summary(){
+ $("log").replaceChildren();$("veto-notes").replaceChildren();
+ state.forEach((s,i)=>{
+  s.b.textContent=(complete(i)?"✓ ":"")+(i+1)+" · "+cases[i][0];
+  if(s.choice.value||s.reason.value.trim()){
+   const line=document.createElement("li");line.value=i+1;
+   line.textContent=cases[i][0]+" · "+office(i)+" — "+s.reason.value.trim();$("log").append(line);
+  }
+  if(cases[i][5]){
+   const div=document.createElement("div");
+   div.innerHTML="<h3>"+cases[i][0]+"</h3><p>"+effect(i)+"</p>";
+   const edit=document.createElement("button");edit.textContent="Review "+cases[i][0].toLowerCase()+" case";
+   edit.onclick=()=>{show(i);$("situations").scrollIntoView({block:"start"});s.b.focus({preventScroll:true})};
+   div.append(edit);$("veto-notes").append(div);
+  }
+ });
+ $("progress").textContent=state.filter((_,i)=>complete(i)).length+" of 8 explained · "+state.filter(s=>s.action.value).length+" of 2 veto decisions made";
+}
+function paint(){
+ const i=active,s=state[i],c=cases[i],picked=s.choice.value;
+ state.forEach((row,n)=>{row.b.setAttribute("aria-pressed",n===i);row.box.hidden=n!==i});
+ $("headline").textContent=c[1];$("situation").textContent=c[2];
+ Array.from($("offices").children).forEach((b,n)=>b.setAttribute("aria-pressed",picked===String(n)));
+ $("advice").textContent=!picked?"":right(i)?"That fits. "+offices[c[3]][1]:"Reconsider. "+offices[picked][1]+" "+c[4];
+ $("decision").hidden=!right(i)||!c[5];
+ if(c[5]){
+  $("choice-title").textContent=c[5][0];$("stake").textContent=c[5][1];
+  $("block").setAttribute("aria-pressed",s.action.value==="veto");
+  $("allow").setAttribute("aria-pressed",s.action.value==="pass");
+  $("outcome").textContent=effect(i);
+ }
+ $("next").textContent=i===7?"Compare the vetoes":"Next problem";
+ summary();
+}
+function show(i){active=i;set($("active"),i)}
+$("block").onclick=()=>set(state[active].action,"veto");
+$("allow").onclick=()=>set(state[active].action,"pass");
+$("retry").onclick=()=>{state[active].action.value="";set(state[active].choice,"")};
+$("next").onclick=()=>{
+ if(active===7){$("veto").focus();return;}
+ show(active+1);state[active].b.focus({preventScroll:true});$("situations").scrollIntoView({block:"start"});
+};
+const match=["consuls","senate","assemblies","tribunes"];
+$("checkBtn").onclick=()=>{
+ const n=match.filter((name,i)=>$("r"+(i+1)).value===name).length;
+ $("check").textContent=n+" of 4 matches. "+(n===4?"Use the different roles to explain a check on power.":"Review the offices above and try again.");
+};
+document.addEventListener("input",e=>{
+ $("local").textContent="";
+ if(e.target.tagName==="SELECT")$("check").textContent="";
+ if(e.target.matches("textarea"))summary();
+});
+$("download").onclick=()=>{
+ const ready=state.every((_,i)=>complete(i))&&["laws","explain","veto"].every(id=>$(id).value.trim());
+ const lines=["Who decides? · Roman Republic",ready?"Investigation":"Draft",""];
+ cases.forEach((c,i)=>{
+  const s=state[i];lines.push((i+1)+". "+c[1],office(i)+(s.choice.value&&!right(i)?" · revisit":""),s.reason.value.trim());
+  if(c[5])lines.push(effect(i));
+  lines.push("");
+ });
+ lines.push("Role matches",...match.map((_,i)=>{const f=$("r"+(i+1));return f.labels[0].textContent+" — "+(f.value?f.selectedOptions[0].textContent:"—")}));
+ lines.push("Vetoes",$("veto").value.trim(),"Twelve Tables",$("laws").value.trim(),"Democracy verdict",$("explain").value.trim());
+ downloadLabText(ready?"roman-republic.txt":"roman-republic-draft.txt",lines);
+ $("local").textContent=ready?"Investigation downloaded.":"Draft downloaded. Finish the eight explanations, two veto decisions and three written responses for a complete report.";
+};
+$("clear").onclick=()=>{
+ if(!confirm("Clear your Republic decisions and all writing?"))return;
+ draft.clear();active=0;paint();$("check").textContent="";$("local").textContent="Work cleared.";
+};
+active=cases[Number($("active").value)]?Number($("active").value):0;paint();
+})();
+</script>
+</body>
+</html>

@@ -519,6 +519,130 @@ async function checkMatterAndOrigins(page){
  assert.equal(await el("#recap li").count(),0);
  await page.setViewportSize(viewport);
 }
+async function checkFieldActivities(page){
+ const initial=page.viewportSize(),{width}=initial;
+ if(width===1280)await page.setViewportSize({width,height:900});
+ const el=s=>page.locator(s);
+ const click=s=>el(s).click();
+ const fill=(s,text)=>el(s).fill(text);
+ const select=(s,v)=>el(s).selectOption(v);
+ const reset=async s=>{page.once("dialog",d=>d.accept());await click(s)};
+ const picture=async(id,s)=>{
+  await page.evaluate(()=>document.fonts.ready);
+  await checkNoHorizontalOverflow(page,id);
+  assert.ok(await el(s).evaluate(x=>x.scrollWidth<=x.clientWidth+4),id+" should fit");
+  await el(s).screenshot({path:path.join(artifacts,"lab5-"+id+"-"+width+".png"),animations:"disabled"});
+ };
+ async function download(s,filename,phrases){
+  const [d]=await Promise.all([page.waitForEvent("download"),click(s)]);
+  assert.equal(d.suggestedFilename(),filename);
+  const content=fs.readFileSync(await d.path(),"utf8");
+  for(const phrase of phrases)assert.ok(content.includes(phrase),filename+" must contain "+phrase+" in "+content);
+ }
+ await goto(page,"/science/#earth/e11-quakes/eq-case","#eq-test");
+ await click("#eq-ring1");
+ await select("#eq-x",{label:"F"});await select("#eq-y",{label:"8"});
+ assert.match(await el("#eq-guide").innerText(),/F8/);
+ await click("#eq-test");
+ assert.match(await el("#eq-guide").innerText(),/all three station/);
+ await click("#eq-ring2");await click("#eq-test");
+ assert.match(await el("#eq-guide").innerText(),/C is too close/);
+ const box=await el("#eq-map svg").boundingBox();
+ await el("#eq-map svg").click({position:{x:box.width*252/492,y:box.height*84/396}});
+ await click("#eq-test");
+ assert.match(await el("#eq-guide").innerText(),/F2 fits/);
+ await fill("#eq-proof","C rules out F8.");
+ await fill("#eq-depth","30");await fill("#eq-distance","40");await click("#eq-record");
+ await page.reload();
+ await el("#eq-guide").waitFor();
+ assert.match(await el("#eq-result").innerText(),/1 of 3/);
+ assert.match(await el("#eq-trials").innerText(),/50.0 km/);
+ await picture("quake","#eq-case");
+ await download("#eq-download","earthquake-origins-investigation.txt",["First check: F8","Current pin: F2","C rules out F8","50.0 km"]);
+ await reset("#eq-erase");await page.reload();
+ assert.equal(await el("#eq-proof").inputValue(),"");
+ await goto(page,"/science/#light/u3t2-refraction/rr-case","#rr-test");
+ await click('[data-direction="away"]');
+ assert.match(await el("#rr-result").innerText(),/Revise/);
+ for(const [i,decision] of ["toward","toward","toward","away","reflect"].entries()){
+  await click('[data-ray="'+i+'"]');await click('[data-direction="'+decision+'"]');
+ }
+ await fill("#rr-compare","Glass bends this incoming ray more.");
+ await click("#rr-test");
+ assert.match(await el("#rr-hint").innerText(),/Increase/);
+ await fill("#rr-dial","55");await click("#rr-test");await click("#rr-record");
+ await page.reload();
+ await el("#rr-result").waitFor();
+ assert.match(await el("#rr-progress").innerText(),/5 of 5/);
+ assert.match(await el("#rr-hint").innerText(),/On target/);
+ await picture("ray","#rr-case");
+ await download("#rr-download","refraction-investigation.txt",["first Away from the normal","Glass bends","target reached","45°"]);
+ await reset("#rr-erase");
+ await goto(page,"/science/#earth/e5-drift/wed-case","#wed-board svg");
+ const put=async(i,n)=>{await click('[data-piece="'+i+'"]');await el('#wed-board [data-slot="'+n+'"]').press("Enter")};
+ await put(0,2);await click("#wed-test");
+ assert.match(await el("#wed-fit").innerText(),/another look/);
+ await click("#wed-undo");
+ for(let i=0;i<6;i++)await put(i,i);
+ await click("#wed-test");
+ await fill("#wed-note","Fossils and glacial evidence helped.");
+ await fill("#wed-distance","0");
+ await select("#wed-answer-rocks","rocks");
+ await page.reload();
+ await el("#wed-fit").waitFor();
+ assert.match(await el("#wed-fit").innerText(),/All six/);
+ assert.equal(await el("#wed-distance").inputValue(),"0");
+ assert.equal(await el("#wed-answer-rocks").inputValue(),"rocks");
+ await picture("drift","#wed-case");
+ await download("#wed-download","continental-drift-evidence.txt",["Pieces matched: 6 of 6","Fossils and glacial"]);
+ await reset("#wed-erase");
+ await goto(page,"/social-studies/","#lab-menu summary");await click("#lab-menu summary");
+ await click('#lab-menu a[href="greece-assembly.html"]');
+ await el("[data-seat]").first().waitFor();
+ assert.equal(await el("[data-seat]").count(),26);
+ await fill("#size","8");await el("#size").press("Tab");
+ await click("#reveal");
+ assert.match(await el("#prompt").innerText(),/Record a ballot/);
+ for(const [i,v] of [0,1,1,1,1,0,1,2].entries()){
+  await click('[data-seat="'+i+'"]');await click('[data-vote="'+v+'"]');
+ }
+ await click("#reveal");await click('[data-seat="1"]');
+ assert.match(await el("#eligibility").innerText(),/Melitta.*Excluded/);
+ await fill("#class-note","The inclusive vote changes the result.");
+ await page.reload();
+ await el("#tally").waitFor();
+ assert.match(await el("#old-seats").innerText(),/3 of 8/);
+ assert.match(await el("#all-seats").innerText(),/8 of 8/);
+ await picture("assembly","main");
+ await download("#vote-report","athens-class-vote.txt",["Assembly 2 · Everyone 2","Assembly 0 · Everyone 5","inclusive vote"]);
+ await click("#solo-tab");await click("#record");
+ await select("#case","1");await click("#record");
+ await fill("#reason","Citizens voted directly but most residents could not take part. For the grain question, traders and women had interests in the choices even though their voices were excluded.");
+ await download("#download","assembly-investigation.txt",["Imported grain","Public building","traders and women"]);
+ await reset("#reset");await click("#live-tab");await reset("#clear-vote");
+ await click('footer a[href="rome-republic-power-map.html"]');
+ const buttons=el("#situations button"),offices=el("#offices button");
+ await buttons.last().waitFor();
+ await offices.nth(2).click();
+ assert.match(await el("#advice").innerText(),/Reconsider/);
+ for(const [n,k] of [0,3,1,2,0,4,2,1].entries()){
+  await buttons.nth(n).click();await offices.nth(k).click();
+  if(n===1)await click("#block");
+  if(n===4)await click("#allow");
+  await fill("#rule-"+n,"My decision involved "+await offices.nth(k).innerText());
+ }
+ await fill("#veto","The cost can be a delay.");
+ await fill("#laws","Public laws could still be unfair.");
+ await fill("#explain","Only some residents could vote.");
+ await buttons.nth(1).click();await page.reload();
+ assert.match(await el("#progress").innerText(),/8 of 8/);
+ assert.match(await el("#outcome").innerText(),/blocked/);
+ await picture("republic","main");
+ await download("#download","roman-republic.txt",["proposal is blocked","go forward for a decision","Only some residents"]);
+ await reset("#clear");await page.reload();
+ assert.equal(await el("#rule-1").inputValue(),"");
+ await page.setViewportSize(initial);
+}
 async function capture(page,label){
  await page.screenshot({path:path.join(artifacts,label+".png"),fullPage:true,animations:"disabled"});
 }
@@ -1194,6 +1318,8 @@ async function settlement(page,width){
   await checkEgyptWorkbooks(page);
   stage="Matter measurements and ancient origins";
   await checkMatterAndOrigins(page);
+  stage="Science field activities and civic simulations";
+  await checkFieldActivities(page);
   stage="homepage";
   await goto(page,"/",".home-tiles .home-tile");
   assert.equal(await page.locator(".home-tile").count(),5,"Homepage should have five course cards");
@@ -1719,6 +1845,8 @@ async function settlement(page,width){
   await checkEgyptWorkbooks(phone);
   stage="Matter measurements and ancient origins on phones";
   await checkMatterAndOrigins(phone);
+  stage="Science field activities and civic simulations on phones";
+  await checkFieldActivities(phone);
   await goto(phone,"/",".home-tiles .home-tile");
   await checkNoHorizontalOverflow(phone,"Homepage mobile");
   await capture(phone,"home-mobile");

@@ -44,7 +44,7 @@ function diagram(v,result){
  '<path class="normal" d="M'+cx+' 15 V'+(H-15)+'"/>'+
  '<text x="15" y="35">'+e(MEDIA[v.from].name)+' · n = '+result.n1.toFixed(2)+'</text>'+
  '<text x="15" y="'+(H-18)+'">'+e(MEDIA[v.to].name)+' · n = '+result.n2.toFixed(2)+'</text>'+
- ray(incoming,[cx,cy],"incident",true)+ray([cx,cy],reflecting,"reflected",false)+
+ ray(incoming,[cx,cy],"incident",true)+(result.n1===result.n2?"":ray([cx,cy],reflecting,"reflected",result.totalInternalReflection))+
  (passing?ray([cx,cy],passing,"refracted",true):'')+
  '<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="var(--ink)"/>'+
  '<text x="'+(cx-26)+'" y="'+(cy-21)+'" text-anchor="end">'+v.angle+'°</text>'+
@@ -55,7 +55,7 @@ function diagram(v,result){
 function build(el){
  let v={from:"air",to:"water",angle:45},records=[];
  const opts=(key)=>Object.entries(MEDIA).map(([id,item])=>'<option value="'+id+'" '+(v[key]===id?'selected':'')+'>'+item.name+'</option>').join("");
- el.innerHTML='<section class="rr"><style>'+css+'</style><h2>Refraction Ray Lab</h2><p class="note">Shine a model ray across a boundary between transparent materials. Change the angle or materials to see when the light bends toward or away from the normal.</p>'+
+ el.innerHTML='<section class="rr"><style>'+css+'</style><h2>Refraction Ray Lab</h2><div id="rr-case" class="field-case" tabindex="-1"></div><h3>Free ray model</h3><p class="note">Shine a model ray across a boundary between transparent materials. Change the angle or materials to see when the light bends toward or away from the normal.</p>'+
  '<div class="layout"><div class="diagram" id="rr-diagram"></div><div><div class="controls">'+
  '<div><label for="rr-from">From</label><select id="rr-from">'+opts("from")+'</select></div>'+
  '<div><label for="rr-to">Into</label><select id="rr-to">'+opts("to")+'</select></div>'+
@@ -65,7 +65,7 @@ function build(el){
  '<div class="tablewrap"><table><thead><tr><th>Trial</th><th>From → To</th><th>Incident</th><th>Refracted</th><th>Result</th></tr></thead><tbody id="rr-trials"><tr><td colspan="5">No trials recorded.</td></tr></tbody></table></div>'+
  '<div class="write"><label for="rr-explanation"><b>Explain your evidence:</b> What happens when light enters a material with a higher refractive index?<textarea id="rr-explanation" placeholder="My diagram shows... because..."></textarea></label></div>'+
  '<div class="actions"><button type="button" id="rr-download">Download investigation</button><button type="button" id="rr-clear">Clear trials</button></div>'+
- '<p class="note" id="rr-message" aria-live="polite"></p><p class="note">Angles are measured from the normal (the dashed line), not the surface. The ray follows a simplified geometric model using refractive indices for visible light; reflected intensity is not to scale. Never point lasers toward eyes.</p></section>';
+ '<p class="note" id="rr-message" aria-live="polite"></p><p class="note">Angles are measured from the normal (the dashed line), not the surface. The ray follows a simplified geometric model using refractive indices for visible light; reflected intensity is not to scale. Never point lasers toward eyes.</p><div class="field-end"><button type="button" id="rr-erase">Clear all work</button><p>Drafts stay in this tab when storage is available. Download your work before closing it. Nothing is submitted online.</p></div></section>';
  const $=q=>el.querySelector(q);
  function result(){return trace(v.from,v.to,v.angle);}
  function paint(){
@@ -74,7 +74,7 @@ function build(el){
   $("#rr-reading").textContent=r.totalInternalReflection?"Total internal reflection":r.refracted.toFixed(1)+"° refracted";
   $("#rr-explain").textContent=r.totalInternalReflection?
     "At this angle, a ray in a higher-index material cannot enter the lower-index material by refraction. It reflects back.":
-    r.incident===0?"Along the normal: speed changes, but the light does not bend sideways.":
+    r.incident===0&&r.n1!==r.n2?"Along the normal: speed changes, but the light does not bend sideways.":
     r.n1===r.n2?"Same refractive index: the ray continues straight.":
     r.n2>r.n1?"The ray bends toward the normal in the higher-index material.":"The ray bends away from the normal in the lower-index material.";
   $("#rr-critical").textContent=r.critical===null?"This direction has no total-internal-reflection critical angle.":"Critical angle: "+r.critical.toFixed(1)+"° (greater angles give total internal reflection).";
@@ -85,13 +85,23 @@ function build(el){
  $("#rr-from").onchange=ev=>{v.from=ev.target.value;paint();};
  $("#rr-to").onchange=ev=>{v.to=ev.target.value;paint();};
  $("#rr-angle").oninput=ev=>{v.angle=Number(ev.target.value);paint();};
- $("#rr-record").onclick=()=>{records.push({v:{...v},r:result()});if(records.length>8)records.shift();trials();};
+ $("#rr-record").onclick=()=>{records.push({v:{...v},r:result()});trials();};
  $("#rr-reset").onclick=()=>{v={from:"air",to:"water",angle:45};$("#rr-from").value=v.from;$("#rr-to").value=v.to;$("#rr-angle").value=v.angle;paint();};
  $("#rr-clear").onclick=()=>{records=[];trials();$("#rr-message").textContent="Trial table cleared.";};
  $("#rr-download").onclick=()=>{
-  const txt=["Refraction Ray Lab — Science 8","Trials:",...records.map((t,i)=>(i+1)+". "+t.v.from+" to "+t.v.to+" at "+t.v.angle+"°: "+(t.r.refracted===null?"total internal reflection":t.r.refracted.toFixed(1)+"° refracted")),"Explanation:",$("#rr-explanation").value.trim()].join("\n\n");
+  const txt=["Refraction Ray Lab — Science 8",...(companion?.report()||[]),"Trials:",...records.map((t,i)=>(i+1)+". "+t.v.from+" to "+t.v.to+" at "+t.v.angle+"°: "+(t.r.refracted===null?"total internal reflection":t.r.refracted.toFixed(1)+"° refracted")),"Explanation:",$("#rr-explanation").value.trim()].join("\n\n");
   const url=URL.createObjectURL(new Blob([txt],{type:"text/plain;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="refraction-investigation.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);$("#rr-message").textContent="Investigation downloaded.";
  };
+ const valid=z=>z&&Object.hasOwn(MEDIA,z.from)&&Object.hasOwn(MEDIA,z.to)&&Number.isInteger(z.angle)&&z.angle>=0&&z.angle<=85&&z.angle%5===0;
+ const companion=H.fieldNotes?.(el,"rr",{
+  read:()=>({v,records:records.map(t=>t.v)}),
+  restore(s){
+   if(valid(s.v))v=s.v;
+   records=(Array.isArray(s.records)?s.records:[]).filter(valid).map(z=>({v:z,r:trace(z.from,z.to,z.angle)}));
+  },
+  reset(){records=[];$("#rr-reset").onclick();trials();$("#rr-message").textContent="Work cleared."}
+ },H.rayChallenges);
+ $("#rr-from").value=v.from;$("#rr-to").value=v.to;$("#rr-angle").value=v.angle;
  paint();trials();
  el.rayLab={trace:result,set(next){v={...v,...next};paint();},get records(){return records.slice();}};
 }
