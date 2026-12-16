@@ -11,6 +11,8 @@ p{margin:.55em 0}
 button,summary,select,input[type=checkbox],input[type=radio]{cursor:pointer}
 button:disabled{opacity:.6;cursor:default}
 html[data-room] button:focus-visible,html[data-room] summary:focus-visible{outline:3px solid var(--label);outline-offset:3px}
+html[data-room] .actions button.primary{background:var(--room);color:var(--room-ink);border-color:var(--room)}
+html[data-room] .panel button:not(:disabled):hover{outline:2px solid var(--label);outline-offset:1px}
 .tabs,.rulers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 html[data-room] :is(.tabs,.rulers) button{font:600 .98rem/1.25 var(--f-label);padding:.6rem .3rem;letter-spacing:0;text-transform:none}
 html[data-room] .tabs button[aria-pressed=true]{background:var(--room);border-color:var(--room);color:var(--room-ink)}

@@ -10,6 +10,7 @@
 .profile{display:grid;grid-template-columns:minmax(0,36%) 1fr;gap:22px;align-items:center;margin:22px 0}
 .profile img{display:block;max-height:230px;width:100%;object-fit:contain;background:var(--room)}
 figcaption{font-size:.8rem;margin-top:5px}
+figcaption a{white-space:nowrap}
 .profile h3{margin-bottom:2px}
 .grade-row,.spin-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0;padding:8px 0;border-bottom:1px solid var(--rule)}
 .grade-row span,.spin-row span{font:600 1rem/1.35 var(--f-label)}
@@ -25,14 +26,14 @@ figcaption{font-size:.8rem;margin-top:5px}
 .spin-row{border:none;padding:0}
 .spin-row .choice label{padding:8px 16px}
 #spin-questions button{margin-top:8px}
-.matrix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
-.matrix article{min-width:0;overflow-wrap:anywhere;border-top:2px solid var(--room);padding-top:10px}
+.matrix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.5vw,26px);margin:20px 0}
+.matrix article{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere;border-top:2px solid var(--room);padding-top:10px}
 .matrix h3{min-height:2.4em}
 .matrix dl{margin:0;font:500 .95rem/1.5 var(--f-label)}
 .matrix dl div{display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding:5px 0}
 .matrix dd{font-weight:bold;margin:0}
 .matrix p{margin:.65rem 0;font-size:1rem}
-html[data-room] .matrix button{padding:.5rem .6rem;width:100%}
+html[data-room] .matrix button{padding:.5rem .6rem;width:100%;margin-top:auto}
 .sentence{display:grid;grid-template-columns:1fr minmax(125px,22%);align-items:center;gap:8px}
 .sentence:has([value=Fact]:checked) textarea{text-decoration:underline;text-underline-offset:3px}
 .sentence:has([value=Opinion]:checked) textarea{outline:2px dashed var(--label);outline-offset:1px}

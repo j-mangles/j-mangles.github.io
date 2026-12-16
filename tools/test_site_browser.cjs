@@ -350,7 +350,7 @@ async function checkEgyptWorkbooks(page){
  assert.equal(await el("[data-priority]:checked").count(),2);
  assert.match(await el("[data-order]").innerText(),/Request 2 of 5/);
  assert.match(await el("[data-order]").innerText(),/That fits/);
- await click("[data-go=punt]");
+ await click("#mission-panel [data-go=punt]");
  for(const [n,id] of ["a","b","c"].entries())await select("#clue-"+id,n+1);
  await select("#punt-confidence",1);
  await click("[data-check-punt]");
