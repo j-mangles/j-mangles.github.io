@@ -144,6 +144,7 @@ function text(node,s){if(node.textContent!==s)node.textContent=s}
 function hud(){
  const target=next(),pin=$("pin"),act=$("action");
  near=sites.findIndex(s=>dist(s)<=2.26);
+ $("question").hidden=p.found.length>0||near!==-1||auto||dist({x:0,z:15})>3;
  text($("objective"),p.solved?"Case solved · "+p.tokens.length+"/3 crystals":p.found.length===3?"Return to the field tent":"Excavate clues · "+p.found.length+"/3");
  text($("guide").firstChild,auto?"Stop walk ":target<0?"Field notes ":"Guided walk ");
  pin.hidden=target<0||target===near;
@@ -198,8 +199,9 @@ function pause(){
 }
 function journal(){
  open("Field journal",`<p>Was the gold really King Priam’s? Find all three clues and test their dates at the tent.</p>
- <canvas id="map" width="840" height="312" aria-label="Site map. A red arrow shows your position and direction."></canvas>
- `+sites.map((s,i)=>`<div class="line"><div><b>${i+1} · ${s.name}</b><small>${p.found.includes(i)?s.object+" · "+s.date:i===3?p.solved?"Solved":p.found.length<3?"Needs three clues":"Ready":"Unexplored"}</small></div>
+ <canvas id="map" width="750" height="350" aria-label="Site map. A red arrow shows your position and direction."></canvas>
+ `+sites.map((s,i)=>`<div class="line"><div><b>${i+1} · ${s.name}</b><small>${p.found.includes(i)?s.object+" · "+s.date:i===3?p.solved?"Solved":p.found.length<3?"Needs three clues":"Ready":"Unexplored"}</small>
+ ${p.found.includes(i)?'<details><summary>Review clue</summary>'+s.fact+'</details>':""}</div>
  <button data-go="${i}">${dist(s)<=2.26?"Inspect":"Walk here"}</button></div>`).join("")+
  `<p class="small">Blue crystals · ${p.tokens.length} of 3 · ${p.tokens.length===3?"Jacket unlocked":"Look behind the ruins for a new jacket."}</p>
  <div class="row">${p.solved?'<button id="show">Case report</button>':""}<button id="resume" class="plain">Keep exploring</button></div>`);
@@ -207,15 +209,15 @@ function journal(){
  $("resume").onclick=()=>dialog.close();
  if(p.solved)$("show").onclick=finish;
  const c=$("map").getContext("2d");
- c.fillStyle="#e6cc92";c.fillRect(0,0,840,312);c.translate(420,156);
+ c.fillStyle="#e6cc92";c.fillRect(0,0,750,350);c.translate(375,175);
  c.fillStyle="#b18c57";
- for(const [x,z,r,b] of land.walls)c.fillRect(x*20,z*7.6,(r-x)*20,(b-z)*7.6);
- c.font="bold 23px sans-serif";c.textAlign="center";c.fillStyle="#152f35";c.fillText("N ↑",374,-113);
+ for(const [x,z,r,b] of land.walls)c.fillRect(x*18,z*8,(r-x)*18,(b-z)*8);
+ c.font="bold 29px sans-serif";c.textAlign="center";c.fillStyle="#152f35";c.fillText("N ↑",329,-121);
  sites.forEach((s,i)=>{
   c.fillStyle=p.found.includes(i)?"#157571":"#142f36";
-  c.beginPath();c.arc(s.x*20,s.z*7.6,21,0,7);c.fill();c.fillStyle="white";c.fillText(i+1,s.x*20,s.z*7.6+8);
+  c.beginPath();c.arc(s.x*18,s.z*8,24,0,7);c.fill();c.fillStyle="white";c.fillText(i+1,s.x*18,s.z*8+10);
  });
- c.translate(p.x*20,p.z*7.6);c.rotate(p.yaw);c.beginPath();c.moveTo(0,-23);c.lineTo(15,15);c.lineTo(0,9);c.lineTo(-15,15);c.closePath();
+ c.translate(p.x*18,p.z*8);c.rotate(Math.atan2(18*Math.sin(p.yaw),8*Math.cos(p.yaw)));c.beginPath();c.moveTo(0,-23);c.lineTo(15,15);c.lineTo(0,9);c.lineTo(-15,15);c.closePath();
  c.fillStyle="#c63f22";c.strokeStyle="white";c.lineWidth=3;c.fill();c.stroke();
 }
 // Each field sketch is revealed by removing a layer of dust.

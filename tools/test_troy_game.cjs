@@ -10,7 +10,9 @@ assert.equal(blocked(4,3),true);
 assert.equal(blocked(20,0),true);
 assert.equal(camera(spawn,true,.1).show,false);
 assert.equal(camera(spawn,false,.16).show,true);
-for(const start of [spawn,...sites])for(const site of [...sites,...seals.map(([x,z])=>({x,z}))]){
+// Walking close to the two eastern trees must leave a usable route back.
+const edgeStarts=[{x:18.02,z:15.81},{x:18.06,z:-9.92},{x:-6.25,z:12}];
+for(const start of [spawn,...sites,...edgeStarts])for(const site of [...sites,...seals.map(([x,z])=>({x,z}))]){
  const path=route(start,site);
  assert.ok(path.length,"Route needed to "+site.name);
  const [a,b]=path.at(-1);
