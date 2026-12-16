@@ -37,6 +37,7 @@ body[data-subject=sci] #eq-map text{font-size:19px}
 #wed-board [data-slot]{cursor:pointer}
 #wed-board [data-slot]:is(:focus-visible,:hover) path{stroke:var(--ink);stroke-width:4}
 body[data-subject=sci] #wed-board text{font-size:20px;pointer-events:none}
+body[data-subject=sci] #wed-board [data-slot] text{pointer-events:bounding-box;paint-order:stroke;stroke:var(--accent-soft);stroke-width:3px;stroke-linejoin:round}
 body[data-subject=sci] #wed-board text.small{font-size:16px;font-weight:500}
 #wed-board .selected{stroke:var(--ink);stroke-width:3}
 #wed-board .fit{fill:var(--accent-soft)}

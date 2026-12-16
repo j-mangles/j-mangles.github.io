@@ -13,6 +13,8 @@ const pieces=[
  ["Africa",314,354,207,225,"M216 278L259 243L301 247L335 273L374 282L392 327L409 352L427 350L412 370L383 399L358 436L324 449L281 463L249 480L229 477L232 432L252 396L252 373L238 345L210 335L197 307Z"]
 ];
 const names=pieces.map(p=>p[0]);
+// Leave room for the evidence symbols on South America, India and Australia.
+const labelPositions={2:[154,387],3:[488,356],5:[469,487]};
 const order=[5,2,0,4,3,1];
 const hints=[
  "Follow the rock belt east from North America.",
@@ -77,14 +79,16 @@ H.pangaea=function(host,saved){
   $("clues").innerHTML=clues.map(([,fact],i)=>overlays[i]?`<li>${fact}</li>`:"").join("");
   $("selection").textContent=selected<0?filled+" of 6 pieces placed. Choose a landmass.":names[selected]+" selected. Choose a slot.";
   let html=`<svg viewBox="46 0 510 583" role="group" aria-label="Pangaea puzzle with six placement slots around Africa"><rect x="46" width="510" height="583" fill="var(--accent-soft)"/>`;
-  html+=shape(6,6)+`<text x="311" y="346" text-anchor="middle">Africa</text><text x="311" y="369" class="small" text-anchor="middle">Fixed</text>`;
+  html+=shape(6,6)+`<text x="311" y="337" text-anchor="middle">Africa</text><text x="311" y="360" class="small" text-anchor="middle">Fixed</text>`;
   places.forEach((p,i)=>{
-   const [,x,y,,,d]=pieces[i];
+   const [,cx,cy,,,d]=pieces[i];
    const text=p<0?"":names[p];
    const label=text.split(" "),wide=text.length>8;
+   const [x,y]=p>=0&&labelPositions[i]||[cx,cy];
    html+=`<g role="button" tabindex="0" data-slot="${i}" aria-label="Slot ${i+1}, ${text||"empty"}">
     <path class="${p<0?"vacant":"fit"} ${selected>=0&&selected===p?"selected":""}" d="${d}" stroke="var(--muted)" stroke-width="2"/>
     ${p>=0?shape(p,i):""}
+    ${i===3&&p>=0?'<line x1="469" y1="388" x2="432" y2="408" stroke="var(--ink)" stroke-width="2"/>':""}
     <text x="${x}" y="${y+(p<0?6:wide?-12:-5)}" text-anchor="middle">${i+1}${checked&&p===i?" ✓":""}</text>
     ${p<0?"":label.map((word,j)=>`<text class="small" text-anchor="middle" x="${x}" y="${y+(wide?7:15)+j*18}">${word}</text>`).join("")}</g>`;
   });
