@@ -1,0 +1,63 @@
+/* New investigations in the existing Science lab sheets. */
+.field-case{min-width:0;border-bottom:2px solid var(--ink);padding-bottom:20px;margin:14px 0 28px;scroll-margin-top:14px}
+.field-case:focus{outline:0}
+body[data-subject=sci] .field-case h3{font:700 clamp(1.4rem,3vw,1.8rem)/1.2 var(--f-title);text-transform:none;letter-spacing:-.015em;border:0;margin:0 0 10px}
+.field-case p{margin:.5em 0 .8em}
+.field-case .field-line,.field-end{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.field-case .field-line>*{min-width:0}
+body[data-subject=sci] .field-case :is(button,select),body[data-subject=sci] .field-end button{font:600 .92rem/1.25 var(--f-label);min-height:44px;color:var(--ink);background:var(--paper);padding:9px 12px;border:1px solid var(--muted);cursor:pointer}
+body[data-subject=sci] .field-case button[aria-pressed=true]{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+body[data-subject=sci] .field-case .go{color:var(--star);background:var(--navy);border-color:var(--navy)}
+body[data-subject=sci] .field-case button:hover{outline:2px solid var(--accent);outline-offset:1px}
+body[data-subject=sci] .field-case :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.field-case .field-caption,.field-case .guide,.field-end{color:var(--muted);font:500 .92rem/1.42 var(--f-label)}
+.field-end p{margin:0;flex:1 1 230px}
+.field-case .guide{color:var(--ink);border-block:1px solid var(--rule);padding:10px 0;margin:12px 0}
+.field-case .guide:empty{display:none}
+.field-case .plot{position:relative;min-width:0;max-width:620px;margin:14px auto}
+.field-case .plot svg{display:block;width:100%;height:auto}
+body[data-subject=sci] .field-case .plot text{font:600 17px var(--f-label);fill:var(--ink)}
+.field-case label{display:block;font:600 1rem/1.38 var(--f-label);margin:10px 0 5px}
+.field-case textarea{display:block;width:100%;min-height:80px;padding:10px;border:1px solid var(--muted);font:1.04rem/1.4 var(--f-body);resize:vertical}
+.field-case .score{font:600 .93rem/1.35 var(--f-label);color:var(--accent)}
+.field-case .field-row{display:grid;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0}
+body[data-subject=sci] .field-case .field-row button{padding:9px 5px}
+.field-case .field-row span{display:block;font-weight:400}
+.field-case .field-row button[aria-pressed=true] span{color:inherit}
+.field-case [hidden]{display:none!important}
+.field-case .field-line label{margin:0}
+#eq-map{cursor:crosshair;touch-action:manipulation}
+#eq-map .grid{stroke:var(--muted);stroke-width:.8;opacity:.38}
+#eq-map .rings{fill:none;stroke-width:3.5}
+#eq-map .pin{stroke:var(--navy);stroke-width:2.5;fill:var(--paper)}
+#eq-map .chosen{fill:var(--paper);stroke:var(--navy);stroke-width:4}
+#eq-map .correct{fill:var(--accent)}
+body[data-subject=sci] #eq-map text{font-size:19px}
+#wed-pieces button{touch-action:manipulation;cursor:grab}
+#wed-board [data-slot]{cursor:pointer}
+#wed-board [data-slot]:is(:focus-visible,:hover) path{stroke:var(--ink);stroke-width:4}
+body[data-subject=sci] #wed-board text{font-size:20px;pointer-events:none}
+body[data-subject=sci] #wed-board text.small{font-size:16px;font-weight:500}
+#wed-board .selected{stroke:var(--ink);stroke-width:3}
+#wed-board .fit{fill:var(--accent-soft)}
+#wed-board .vacant{fill:var(--paper);stroke-dasharray:6 4}
+#wed-board .placed{fill:color-mix(in srgb,var(--u) 38%,var(--paper))}
+#wed-board .feature{pointer-events:none}
+#wed-clues{margin:9px 0;padding-left:21px}
+#wed-clues li{margin-bottom:5px}
+.field-case .trial-chip{flex:1 1 110px}
+body[data-subject=sci] .field-case .trial-chip{font-size:.87rem;padding:8px}
+body[data-subject=sci] .field-case #rr-puzzle text{font-size:19px}
+.field-case .field-line select{width:auto}
+.field-case ol{padding-left:22px}
+@media(max-width:540px){
+ body[data-subject=sci] .field-case .field-row button{font-size:.86rem}
+ .field-case .field-line{gap:6px}
+ .field-case .field-row{gap:5px}
+ body[data-subject=sci] .field-case .plot text{font-size:21px}
+ body[data-subject=sci] #eq-map text{font-size:21px}
+ body[data-subject=sci] #rr-puzzle text{font-size:21px}
+ body[data-subject=sci] #wed-board text{font-size:21px}
+ body[data-subject=sci] #wed-board text.small{font-size:18px}
+}
+@media(min-width:1150px){.lesson:has(.field-case){max-width:942px}.lesson:has(.field-case) .big{max-width:78ch}.field-case .plot{max-width:670px}}

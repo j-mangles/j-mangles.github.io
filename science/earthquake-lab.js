@@ -39,21 +39,21 @@ function quakeSvg(depth,horizontal){
  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Cross-section: underground focus directly below the epicentre and seismic wave path to a station on the surface">'+
  '<rect x="0" y="'+surface+'" width="'+W+'" height="'+(H-surface)+'" fill="color-mix(in srgb,var(--accent) 13%,var(--paper))"/>'+
  '<path d="M0 '+surface+' H'+W+'" stroke="var(--ink)" stroke-width="3"/>'+
- '<path d="M80 310 L'+(fx+85)+' 125" stroke="var(--muted)" stroke-width="4" stroke-dasharray="10 7"/>'+
+ '<path d="M'+(fx-90)+' '+(fy+90)+' L'+(fx+depth*3.8)+' '+surface+'" stroke="var(--muted)" stroke-width="4" stroke-dasharray="10 7"/>'+
  '<path d="M'+fx+' '+surface+' V'+fy+'" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5"/>'+
  '<path d="M'+fx+' '+fy+' L'+sx+' '+surface+'" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>'+
  '<circle cx="'+fx+'" cy="'+fy+'" r="12" fill="var(--accent)" stroke="var(--paper)" stroke-width="4"/>'+
  '<circle cx="'+fx+'" cy="'+surface+'" r="7" fill="var(--ink)"/>'+
  '<path d="M'+(sx-14)+' '+(surface-2)+' L'+sx+' '+(surface-21)+' L'+(sx+14)+' '+(surface-2)+' Z" fill="var(--accent)"/>'+
- '<text x="'+fx+'" y="39" text-anchor="middle">Epicentre</text><text x="'+fx+'" y="'+(fy+30)+'" text-anchor="middle">Focus</text>'+
- '<text x="'+sx+'" y="39" text-anchor="middle">Station</text>'+
- '<text x="'+((fx+sx)/2)+'" y="'+((fy+surface)/2+24)+'" text-anchor="middle">Wave path</text>'+
- '<text x="40" y="116">Crust</text><text x="570" y="321">Schematic, not to scale</text>'+
+ '<text x="'+(horizontal<30?fx-55:fx)+'" y="39" text-anchor="middle">Epicentre</text><text x="'+fx+'" y="'+(fy+30)+'" text-anchor="middle">Focus</text>'+
+ '<text x="'+(horizontal<30?sx+50:sx)+'" y="39" text-anchor="middle">Station</text>'+
+ '<text x="'+Math.max(360,(fx+sx)/2)+'" y="'+((fy+surface)/2+30)+'" text-anchor="middle">Wave path</text>'+
+ '<text x="40" y="116">Crust</text><text x="546" y="321">Schematic, not to scale</text>'+
  '</svg>';
 }
 function build(el){
  let depth=20,distance=60,records=[],tsunami=0;
- el.innerHTML='<section class="eq"><style>'+css+'</style><h2>Earthquake Origins Lab</h2>'+
+ el.innerHTML='<section class="eq"><style>'+css+'</style><h2>Earthquake Origins Lab</h2><div id="eq-case" class="field-case" tabindex="-1"></div><h3>Compare underground wave paths</h3>'+
  '<p class="note">Find the earthquake focus, epicentre and seismic-wave path. Change focus depth and a station’s distance from the epicentre to compare the model travel distance.</p>'+
  '<div class="layout"><div class="diagram" id="eq-diagram"></div><div class="controls"><div><label for="eq-depth">Focus depth: <output id="eq-depth-value">20</output> km</label><input id="eq-depth" type="range" min="5" max="50" step="5" value="20"></div>'+
  '<div><label for="eq-distance">Station from epicentre: <output id="eq-distance-value">60</output> km</label><input id="eq-distance" type="range" min="0" max="100" step="10" value="60"></div>'+
@@ -66,7 +66,7 @@ function build(el){
  '<div class="prompt"><label for="eq-answer">Explain the difference between the focus and epicentre, and what your trials showed.</label><textarea id="eq-answer" placeholder="The focus is...; the epicentre is...; moving the station..."></textarea></div>'+
  '<div class="actions"><button type="button" id="eq-download">Download investigation</button><button type="button" id="eq-clear">Clear trials</button></div>'+
  '<p class="note" id="eq-message" role="status"></p>'+
- '<p class="note">Travel times assume one constant model wave speed of 5 km/s; real seismic waves have different speeds, paths and wave types. The tsunami sequence is conceptual and does not predict coastal hazards.</p></section>';
+ '<p class="note">Travel times assume one constant model wave speed of 5 km/s; real seismic waves have different speeds, paths and wave types. The tsunami sequence is conceptual and does not predict coastal hazards.</p><div class="field-end"><button type="button" id="eq-erase">Clear all work</button><p>Drafts stay in this tab when storage is available. Download your work before closing it. Nothing is submitted online.</p></div></section>';
  const $=q=>el.querySelector(q);
  function paint(){
   const r=waveTravel(depth,distance);
@@ -85,13 +85,24 @@ function build(el){
  el.addEventListener("click",ev=>{const b=ev.target.closest("[data-tsunami]");if(b){tsunami=Number(b.dataset.tsunami);step();}});
  $("#eq-depth").oninput=ev=>{depth=Number(ev.target.value);paint();};
  $("#eq-distance").oninput=ev=>{distance=Number(ev.target.value);paint();};
- $("#eq-record").onclick=()=>{records.push({depth,distance,result:waveTravel(depth,distance)});if(records.length>8)records.shift();table();};
+ $("#eq-record").onclick=()=>{records.push({depth,distance,result:waveTravel(depth,distance)});table();};
  $("#eq-reset").onclick=()=>{depth=20;distance=60;$("#eq-depth").value=20;$("#eq-distance").value=60;paint();};
  $("#eq-clear").onclick=()=>{records=[];table();$("#eq-message").textContent="Trial records cleared.";};
  $("#eq-download").onclick=()=>{
-  const report=["Earthquake Origins Lab — Science 8","Illustrative model trials:",...records.map((r,i)=>(i+1)+". Focus "+r.depth+" km deep; station "+r.distance+" km away; wave path "+r.result.pathKm.toFixed(1)+" km; time "+r.result.seconds.toFixed(1)+" s"),"Explanation:",$("#eq-answer").value.trim(),"Travel time uses a constant illustrative wave speed, not an observed seismogram."].join("\n\n");
+  const report=["Earthquake Origins Lab — Science 8",...(companion?.report()||[]),"Illustrative model trials:",...records.map((r,i)=>(i+1)+". Focus "+r.depth+" km deep; station "+r.distance+" km away; wave path "+r.result.pathKm.toFixed(1)+" km; time "+r.result.seconds.toFixed(1)+" s"),"Explanation:",$("#eq-answer").value.trim(),"Travel time uses a constant illustrative wave speed, not an observed seismogram."].join("\n\n");
   const url=URL.createObjectURL(new Blob([report],{type:"text/plain;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="earthquake-origins-investigation.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1100);$("#eq-message").textContent="Investigation downloaded.";
  };
+ const valid=(d,x)=>Number.isInteger(d)&&d>=5&&d<=50&&d%5===0&&Number.isInteger(x)&&x>=0&&x<=100&&x%10===0;
+ const companion=H.fieldNotes?.(el,"eq",{
+  read:()=>({depth,distance,tsunami,records:records.map(r=>[r.depth,r.distance])}),
+  restore(s){
+   if(valid(s.depth,s.distance)){depth=s.depth;distance=s.distance}
+   if(Number.isInteger(s.tsunami)&&STEPS[s.tsunami])tsunami=s.tsunami;
+   records=(Array.isArray(s.records)?s.records:[]).filter(row=>Array.isArray(row)&&valid(...row)).map(([d,x])=>({depth:d,distance:x,result:waveTravel(d,x)}));
+  },
+  reset(){records=[];tsunami=0;$("#eq-reset").onclick();table();step();$("#eq-message").textContent="Work cleared."}
+ },H.epicentre);
+ $("#eq-depth").value=depth;$("#eq-distance").value=distance;
  paint();table();step();
  el.earthquakeLab={get depth(){return depth},get distance(){return distance},get records(){return records.slice()},set(d,x){depth=d;distance=x;paint();}};
 }

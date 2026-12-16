@@ -1,0 +1,46 @@
+/* Activity controls for the Greek and Roman civic investigations. */
+.civic-tabs,.seat-grid,.ballot-options,.office-list,.case-list{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-room] :is(.civic-tabs,.seat-grid,.ballot-options,.office-list,.case-list) button{font:600 1rem/1.28 var(--f-label);letter-spacing:0;text-transform:none;padding:11px 8px;background:var(--sheet);color:var(--ink);border:1px solid var(--coast)}
+html[data-room] :is(.civic-tabs,.seat-grid,.ballot-options,.office-list,.case-list) button[aria-pressed=true]{background:var(--room);color:var(--room-ink);border-color:var(--room)}
+html[data-room] main>.civic-tabs+section{margin-top:12px}
+.seat-grid{grid-template-columns:repeat(auto-fit,minmax(50px,1fr));gap:6px;margin:16px 0}
+.ballot-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+.counter{font:600 1rem/1.4 var(--f-label);color:var(--label)}
+.ballot-options button,.seat-grid button{font-variant-numeric:tabular-nums}
+.seat-grid button.filled:not([aria-pressed=true]){background:var(--soft)}
+html[data-room] .seat-grid button.excluded:not([aria-pressed=true]){border-style:dashed;color:var(--label)}
+.case-list{grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0}
+.office-list{grid-template-columns:repeat(5,minmax(0,1fr));margin:12px 0}
+html[data-room] .case-list button{font-size:.94rem}
+#issue,#resident{margin:14px 0}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1 1 180px;min-width:0}
+.row label{margin:0}
+.row input[type=number]{max-width:100px}
+body .panel .row .count{flex:0 1 125px}
+.bar-row{display:grid;grid-template-columns:minmax(100px,1.1fr) minmax(58px,1fr) 28px;gap:9px;align-items:center;margin:12px 0;font:500 .96rem/1.38 var(--f-label)}
+.bar-row b{text-align:right}
+.track{height:15px;background:var(--paper)}
+.track i{display:block;background:var(--label);height:100%}
+#expanded .track i,#all-seats .track i{background:var(--room)}
+p,li{overflow-wrap:anywhere}
+.note,.muted{font:400 .92rem/1.5 var(--f-label);color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.voice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40%);align-items:center;gap:12px;border-top:1px solid var(--rule);padding:12px 0}
+.voice p{margin:4px 0}
+.voice label{min-width:0;margin:0}
+.voice .tag{display:block}
+html[data-room] button:disabled{opacity:.6;cursor:default}
+section{scroll-margin-top:10px}
+#roll{max-height:320px;overflow:auto}
+#roll li{margin:6px 0}
+@media(max-width:680px){
+ .grid,.voice,.ballot-options{grid-template-columns:minmax(0,1fr)}
+ .office-list,.case-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .seat-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ html[data-room] .seat-grid button{padding:5px 1px;font-size:.86rem}
+ html[data-room] .civic-tabs button{font-size:.93rem}
+ .row{gap:6px}
+ .voice select{font-size:.94rem}
+}
+@media(min-width:1350px){main{max-width:1120px}.ballot-options button{min-height:60px}}
