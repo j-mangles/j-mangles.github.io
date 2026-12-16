@@ -13,7 +13,7 @@ const {sin,cos,PI,abs,hypot}=Math;
 const shade=(c,s)=>Math.min(255,(c>>16)*s)<<16|Math.min(255,(c>>8&255)*s)<<8|Math.min(255,(c&255)*s);
 let seed=2468;
 const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
-let mesh=[],walls=[];
+let mesh=[],walls=[],town=null;
 function tri(a,b,c,t){mesh.push(...a,...b,...c,t)}
 function quad(a,b,c,d,t){tri(a,b,c,t);tri(a,c,d,t)}
 function flat(x,z,y,w,d,c){quad([x-w/2,y,z-d/2],[x+w/2,y,z-d/2],[x+w/2,y,z+d/2],[x-w/2,y,z+d/2],c)}
@@ -143,8 +143,13 @@ function tent(){
  for(let i=0;i<3;i++)block(-2.61,.62*i,-17,1,.6,.94,wood);
  banner(0,3.46,-14.29,blue);
 }
-function build(){
+function build(level=null){
  mesh=[];walls=[];seed=2468;
+ town=level;
+ if(town){
+  town.build({tri,quad,flat,block,ring,beam,disc,solid,wall,banner,tree,jar,rand,shade});
+  return {mesh:new Float32Array(mesh),walls};
+ }
  // Clifftop and distant Aegean coast.
  flat(0,0,-2,240,240,0x369ca9);
  flat(0,0,0,44,45,0xe4b471);
@@ -225,7 +230,8 @@ function build(){
  return {mesh:new Float32Array(mesh),walls};
 }
 function blocked(x,z,r=.34,y=.1){
- return abs(x)>18.7-r||abs(z)>19-r||walls.some(([a,b,c,d,h])=>h>y&&x>a-r&&x<c+r&&z>b-r&&z<d+r);
+ const outside=town?town.outside(x,z,r):abs(x)>18.7-r||abs(z)>19-r;
+ return outside||walls.some(([a,b,c,d,h])=>h>y&&x>a-r&&x<c+r&&z>b-r&&z<d+r);
 }
 function camera(p,first,pitch){
  const {x,z,yaw}=p;
@@ -275,6 +281,7 @@ function animate(p,cam,phase,walk,time,found,tokens){
   }
   disc(p.x-.17,p.z+.09,.6,.401,0x966144,.095);
  }
+ if(town){town.animate(time,found,p);return mesh}
  seals.forEach(([x,z],i)=>{
   if(tokens.includes(i))return;
   disc(x,z,.37,.28,shadow,.063);

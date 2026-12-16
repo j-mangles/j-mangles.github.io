@@ -643,6 +643,88 @@ async function checkFieldActivities(page){
  assert.equal(await el("#rule-1").inputValue(),"");
  await page.setViewportSize(initial);
 }
+async function checkAegean(page,phone=false){
+ const initial=page.viewportSize(),width=initial.width;
+ if(!phone)await page.setViewportSize({width:1280,height:900});
+ const at=s=>page.locator(s).first(),click=s=>at(s).click();
+ const photo=async name=>{
+  await checkNoHorizontalOverflow(page,"Greece walk "+name);
+  if(await at("#panel").isVisible())assert.ok(await at("#panel").evaluate(e=>e.scrollWidth<=e.clientWidth+2));
+  await capture(page,"aegean-"+name+"-"+width);
+ };
+ const arrive=async()=>{
+  await at("#action:not([hidden])").waitFor({timeout:20000});
+  await click("#action");
+  await at("#picks").waitFor();
+ };
+ async function answer(a){
+  if(typeof a==="number")await at("#quantity").fill(String(a));
+  else for(const n of a)await click('[data-option="'+n+'"]');
+  await click("#check");
+ }
+ if(phone){
+  await goto(page,"/social-studies/greece-walk.html#l5","#pin[style]");
+ }else{
+  await goto(page,"/social-studies/","#lab-menu summary");
+  await click("#lab-menu summary");await click('#lab-menu a[href="greece-walk.html"]');
+  await at("#pin[style]").waitFor();
+ }
+ await page.evaluate(()=>document.fonts.ready);
+ assert.equal(await at("#camera").getAttribute("aria-label"),"Switch to third person");
+ await photo("town");
+ await click("#journal");assert.equal(await page.locator("[data-travel]").count(),12);
+ await photo("map");await click("#resume");
+ if(phone){
+  assert.match(await at("#objective").innerText(),/Assembly/);
+  await at("#guide").tap();await arrive();
+  await photo("vote");await answer([1,3]);
+  await click("#manual");await page.reload();
+  await at("#satchel").waitFor();assert.match(await at("#satchel").innerText(),/Ballot well/);
+  await click("#guide");await arrive();await answer([0]);
+  await at("#onward").waitFor();await photo("recap");
+  await click("#list");await click('[data-read="4"]');
+  assert.match(await at("#body").innerText(),/ostracism/i);return;
+ }
+ const answers=[
+  [[1,3],[2]],[[0],[1]],[[2,1,3,0],[1,2]],[6,[2]],[[1,3],[0]],[[0,2],[1]],[[1],340],[[2,0,1],[0,2]],[[1],[2]],[[0],[1]],[[1],[1,2]],[[1,3,0,2],[2]]
+ ];
+ await click("#guide");
+ for(const [i,[first,second]] of answers.entries()){
+  await arrive();
+  if(i===0){
+   await answer([0,2]);assert.match(await at("#response").innerText(),/olives/);
+   await photo("hint");await click('[data-option="0"]');await click('[data-option="2"]');
+  }
+  if(i===1){
+   assert.ok(await at("#body img").evaluate(async e=>{await e.decode();return e.naturalWidth>0}));
+   await photo("photo");
+  }
+  await answer(first);
+  if([0,4,7].includes(i)){
+   await click("#walk");await arrive();
+   if(!i)await photo("quay");
+  }
+  await answer(second);await at("#onward").waitFor();
+  assert.match(await at(".stamp").innerText(),new RegExp((i+1)+" of 12"));
+  if(i===7)await photo("temple");
+  await click("#onward");
+ }
+ await arrive();await photo("mosaic");await answer([3,1,0,2]);
+ await at("#note0").fill("The two profiles have different opportunities.");
+ await at("#note1").fill("The detail about Troy II matters.");
+ const [download]=await Promise.all([page.waitForEvent("download"),click("#export")]);
+ const file=fs.readFileSync(await download.path(),"utf8");
+ for(const part of ["12 of 12","Timeline complete","Troy II matters","Not guilty","Citizen for a Day"])assert.ok(file.includes(part),part);
+ await photo("report");
+ await click('[data-practice="0"]');await answer([1,3]);await answer([2]);
+ await at("#onward").waitFor();await click("#onward");
+ assert.equal(await page.locator("[data-practice]").count(),0);
+ assert.match(await at("#note1").inputValue(),/Troy II/);
+ await click("#close");await click("#pause");page.once("dialog",d=>d.accept());await click("#restart");
+ await page.waitForFunction(()=>document.querySelector("#objective")?.textContent.includes("0/12"));
+ await page.setViewportSize(initial);
+}
+
 async function checkTroyGame(page,phone=false){
  const old=page.viewportSize(),width=old.width;
  if(!phone)await page.setViewportSize({width:1280,height:900});
@@ -1373,6 +1455,8 @@ async function settlement(page,width){
   page=await browser.newPage({viewport:{width:1280,height:800},deviceScaleFactor:1,reducedMotion:"reduce"});
   const jsErrors=[];
   page.on("pageerror",err=>jsErrors.push({url:page.url(),message:err.message}));
+  stage="Aegean walk";
+  await checkAegean(page);
   stage="Troy game";
   await checkTroyGame(page);
   stage="Social Studies lab hand-ins";
@@ -1920,6 +2004,8 @@ async function settlement(page,width){
   await goto(phone,"/",".home-tiles .home-tile");
   await checkNoHorizontalOverflow(phone,"Homepage mobile");
   await capture(phone,"home-mobile");
+  stage="Aegean walk on phones";
+  await checkAegean(phone,true);
   stage="Troy game on phones";
   await checkTroyGame(phone,true);
   stage="Social Studies lab hand-ins on phones";
