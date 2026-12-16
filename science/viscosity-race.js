@@ -35,10 +35,10 @@ const style=[
 ".vl .drop{position:absolute;top:4px;left:4px;width:19px;height:19px;border-radius:65% 65% 65% 10%;transform:rotate(-45deg);background:var(--accent);}",
 ".vl .course{position:absolute;inset:0 20px 0 1px}.vl .lane small{display:block;font-weight:400}.vl .lane:nth-of-type(2) .drop{background:var(--muted)}.vl .time{font-variant-numeric:tabular-nums;font-weight:750;text-align:right}",
 ".vl .buttons{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}.vl .status{min-height:42px;font-weight:650}",
-".vl #vl-run,.vl #vl-download{background:var(--navy);color:var(--paper)}.vl button{min-height:44px;font-family:var(--f-label);line-height:1.25}.vl .targets button[aria-pressed=true]{background:var(--accent);color:var(--paper)}.vl .control{min-width:0}.vl .tablewrap{overflow-x:auto;max-width:100%}.vl table{border-collapse:collapse;width:100%;font-size:.86rem}",
-".vl th,.vl td{padding:8px;text-align:left;border-bottom:1px solid var(--rule)}.vl th{white-space:nowrap}",
+".vl #vl-run,.vl #vl-download{background:var(--navy);color:var(--paper)}.vl button{min-height:44px;font-family:var(--f-label);line-height:1.25}.vl .targets button[aria-pressed=true]{background:var(--accent);color:var(--paper)}.vl .control{min-width:0}.vl .tablewrap{max-width:100%}.vl table{border-collapse:collapse;width:100%;font-size:.86rem}",
+".vl th,.vl td{padding:8px;text-align:left;border-bottom:1px solid var(--rule)}.vl th{font:600 .86rem var(--f-label)}.vl td b{display:block;font:600 .95rem var(--f-label);font-variant-numeric:tabular-nums}.vl td span{font-size:.9rem}.vl caption{text-align:left;margin:8px 0;color:var(--muted)}",
 ".vl .write{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.vl textarea{min-height:80px;resize:vertical}",
-"@media(max-width:650px){.vl .controls,.vl .write{grid-template-columns:1fr}.vl .lane{grid-template-columns:16px minmax(0,1fr) 79px}}",
+"@media(max-width:650px){.vl th,.vl td{padding:9px 3px}.vl td span{display:block;overflow-wrap:anywhere}.vl .controls,.vl .write{grid-template-columns:1fr}.vl .lane{grid-template-columns:16px minmax(0,1fr) 79px}}",
 "@media(prefers-reduced-motion:reduce){.vl .drop{transition:none}}"
 ].join("\n");
 function build(el){
@@ -70,8 +70,8 @@ function build(el){
  '<label for="vl-clock">Race clock · <output id="vl-clock-out"></output></label><input id="vl-clock" type="range" min="0" step="0.1" value="0">'+
  '<div class="status" id="vl-status" role="status"></div><p class="note" id="vl-fair"></p></div>'+
  '<div class="buttons"><button type="button" id="vl-run">Run comparison</button><button type="button" id="vl-pause" disabled>Pause</button><button type="button" id="vl-record">Record trial</button><button type="button" id="vl-reset">Reset controls</button></div>'+
- '<div class="tablewrap"><table><thead><tr><th>Trial</th><th>Fluid A · °C</th><th>Index A</th><th>Fluid B · °C</th><th>Index B</th><th>Faster</th></tr></thead>'+
- '<tbody id="vl-trials"><tr><td colspan="6">No trials yet.</td></tr></tbody></table></div>'+
+ '<div class="tablewrap"><table><caption>Recorded trials · Lower time index means faster flow</caption><thead><tr><th>Trial</th><th>Fluid A</th><th>Fluid B</th><th>Faster</th></tr></thead>'+
+ '<tbody id="vl-trials"><tr><td colspan="4">No trials yet.</td></tr></tbody></table></div>'+
  '<div class="write"><label>What did the trials show?<textarea id="vl-evidence" placeholder="When we changed..., fluid ... moved more quickly..."></textarea></label>'+
  '<label>How would you make this a fair real-world test?<textarea id="vl-method" placeholder="Keep the same amount, ramp and starting line..."></textarea></label></div>'+
  '<div class="buttons"><button type="button" id="vl-download">Download investigation</button><button type="button" id="vl-clear">Clear model work</button></div><p class="note" id="vl-message" aria-live="polite"></p>'+
@@ -156,7 +156,8 @@ function build(el){
   $("#vl-ta-out").textContent=setting.ta;$("#vl-tb-out").textContent=setting.tb;
  }
  function trials(){
-  $("#vl-trials").innerHTML=records.length?records.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+e(FLUIDS[r.a].name)+' · '+r.ta+'</td><td>'+r.result.a.toFixed(1)+'</td><td>'+e(FLUIDS[r.b].name)+' · '+r.tb+'</td><td>'+r.result.b.toFixed(1)+'</td><td>'+r.result.faster+'</td></tr>').join(""):'<tr><td colspan="6">No trials yet.</td></tr>';
+  const cell=(r,k)=>'<td><span>'+e(FLUIDS[r[k]].name)+' · '+r["t"+k]+'°C</span><b>Index '+r.result[k].toFixed(1)+'</b></td>';
+  $("#vl-trials").innerHTML=records.length?records.map((r,i)=>'<tr><td>'+(i+1)+'</td>'+cell(r,"a")+cell(r,"b")+'<td>'+r.result.faster+'</td></tr>').join(""):'<tr><td colspan="4">No trials yet.</td></tr>';
  }
  el.addEventListener("change",ev=>{const k=ev.target.dataset.fluid;if(k&&FLUIDS[ev.target.value]){setting[k]=ev.target.value;readout();}});
  el.addEventListener("input",ev=>{const k=ev.target.dataset.temperature;if(k){setting["t"+k]=Number(ev.target.value);readout();}});

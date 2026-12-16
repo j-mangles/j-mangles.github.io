@@ -18,9 +18,9 @@ function graph(values){
  if(!max)return "";
  const base=Math.pow(10,Math.floor(Math.log10(max)));
  const step=[.2,.25,.4,.5,1,2].map(x=>x*base).find(x=>x*5>=max);
- let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 332" role="img" aria-label="Measured flow rate in centimetres per second. ${liquids.map((name,i)=>name+" "+(values[i]?number(values[i].rate):"pending")).join(", ")}" font-family="Arial, sans-serif" font-size="15" fill="#121A2B">
+ let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 332" role="img" aria-label="Measured flow rate in centimetres per second. ${liquids.map((name,i)=>name+" "+(values[i]?number(values[i].rate):"pending")).join(", ")}" font-family="Arial, sans-serif" font-size="19" fill="#121A2B">
  <rect width="550" height="332" fill="#FBFBF8"/>
- <text x="18" y="24" font-size="18" font-weight="bold">Flow rate on a 20 cm ramp</text>
+ <text x="18" y="24" font-size="21" font-weight="bold">Flow rate on a 20 cm ramp</text>
  <text x="18" y="47">Flow rate (cm/s)</text>`;
  for(let i=0;i<=5;i++){
   const y=280-40*i;
@@ -29,7 +29,7 @@ function graph(values){
  liquids.forEach((name,i)=>{
   const x=120+93*i,data=values[i],h=data?200*data.rate/(step*5):0;
   svg+=`<rect x="${x-26}" y="${280-h}" width="52" height="${h}" fill="#1F5F92"/><text text-anchor="middle" x="${x}" y="${271-h}" font-weight="bold">${data?number(data.rate):"—"}</text>`;
-  name.split(" ").forEach((word,j)=>svg+=`<text text-anchor="middle" x="${x}" y="${301+18*j}">${word}</text>`);
+  name.split(" ").forEach((word,j)=>svg+=`<text text-anchor="middle" x="${x}" y="${301+21*j}">${word}</text>`);
  });
  return svg+"</svg>";
 }

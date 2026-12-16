@@ -9,14 +9,14 @@ function relativeDensity(temperature,phase){
  return Math.round((1-0.000007*(temperature-4)*(temperature-4))*100000)/100000;
 }
 const css=[
-".wl{color:var(--ink);line-height:1.5;padding:12px 0 24px;min-width:0}.wl *{box-sizing:border-box}",
+".wl{color:var(--ink);line-height:1.5;padding:12px 0;margin-bottom:28px;min-width:0}.wl *{box-sizing:border-box}",
 ".wl h2{font:700 clamp(24px,3vw,31px) var(--f-title,Georgia,serif);margin:0 0 6px}.wl h3{font-size:1.05rem;margin:0 0 8px}",
 ".wl p{margin:6px 0 12px}.wl .note{color:var(--muted);font-size:.86rem}",
 ".wl .layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}",
 ".wl .layout{margin:18px 0}.wl .actions,.wl table,.wl textarea,.wl #wl-diagram{margin-bottom:16px}.wl .actions{margin-top:14px}.wl #wl-record,.wl #wl-download{background:var(--navy);color:var(--paper)}.wl button{font-family:var(--f-label);min-height:44px}.wl #wl-samples{margin-bottom:12px}.wl h3{text-transform:none;letter-spacing:0}",
 ".wl svg{display:block;width:100%;height:auto}.wl svg text{fill:var(--ink);font:600 18px var(--f-body,system-ui)}",
 ".wl .controls{display:grid;gap:12px}.wl input[type=range]{width:100%;margin:10px 0;accent-color:var(--accent)}",
-".wl label{display:block;font-size:.9rem;font-weight:650}.wl button{font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:var(--btn-radius,8px);padding:9px 12px;min-height:44px;cursor:pointer}",
+".wl label{display:block;font-size:.9rem;font-weight:650}.wl button{font:500 .96rem/1.25 var(--f-label);background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:var(--btn-radius,8px);padding:9px 12px;min-height:44px;cursor:pointer}",
 ".wl button[aria-pressed=true]{background:var(--accent);color:var(--paper);border-color:var(--accent)}",
 ".wl button:focus-visible,.wl textarea:focus-visible,.wl input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}",
 ".wl .choices,.wl .actions{display:flex;flex-wrap:wrap;gap:8px}.wl .read{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums}",

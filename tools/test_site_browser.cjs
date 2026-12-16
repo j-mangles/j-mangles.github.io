@@ -417,6 +417,7 @@ async function checkMatterAndOrigins(page){
  assert.match(await el("#vl-progress").innerText(),/4 of 4/);
  await fill("#vl-evidence","The warm syrup moved more quickly.");
  await fill("#vl-method","Use equal amounts on an identical ramp.");
+ assert.ok(await el("#ramp-lab .tablewrap").evaluate(x=>x.scrollWidth<=x.clientWidth+1),"Read both fluids without scrolling");
  await picture("ramp","#ltool");
  await click("#vl-to-notes");
  assert.ok(await el("#fr-graph").isDisabled());
@@ -455,6 +456,7 @@ async function checkMatterAndOrigins(page){
  await page.reload();
  await el("#wl-record").waitFor();
  assert.match(await el("#wl-progress").innerText(),/5 of 5/);
+ assert.ok(await el(".lake-depths").evaluate(x=>x.scrollWidth<=x.clientWidth+1),"See the whole winter lake without scrolling");
  await picture("lake","#ltool");
  await file("#wl-download","lake-density-investigation.txt",["liquid 4°C, density index 1.0000","ice 0°C, density index 0.9200","four degrees","More ice"]);
  await clear("#wl-clear");
