@@ -56,6 +56,7 @@ function walkTo(i){
  if(dist(sites[i])<=2.26){interact(i);return}
  path=route(p,sites[i]);goal=i;auto=!!path.length;dirty=true;
  $("action").hidden=true;
+ if(town)$("meet").hidden=true;
  if(!auto){stopWalk();toast("Step away from the wall and try again.")}
 }
 function open(title,html){
@@ -106,6 +107,7 @@ window.addEventListener("keydown",e=>{
  if(e.repeat)return;
  if(k==="e"&&auto)return;
  if(k==="c")toggle();
+ if(k==="t"&&review&&!auto&&near>=0)review.talk(near);
  if(k==="e")interact(near);
  if(k==="j"||k==="m")journal();
  if(k==="escape"||k==="p")pause();
@@ -169,10 +171,25 @@ function hud(){
  act.hidden=near===-1||auto;
  if(!act.hidden)text(act,(innerWidth>800?"E · ":"")+(review?review.verb(near):near===3?"Field tent":p.found.includes(near)?"Review clue":"Excavate"));
 }
-let lastPaint=0;
+let lastPaint=0,portrait=null;
 function tick(now){
  requestAnimationFrame(tick);
- if(dialog.open||document.hidden)return;
+ if(document.hidden)return;
+ if(review&&dialog.open&&dialog.classList.contains("conversation")){
+  const actor=review.speaker();
+  if(portrait===actor&&!dirty&&(reduced||now-lastPaint<65))return;
+  lastPaint=now;portrait=actor;dirty=false;
+  const cam=town.portrait(actor,canvas.width/canvas.height);
+  render.paint(cam,land.mesh,animate(p,cam,phase,0,reduced?0:now/1000,p.found,p.tokens));
+  ctx.putImageData(frame,0,0);
+  return;
+ }
+ if(portrait!==null){
+  portrait=null;last=0;dirty=true;
+  const cam=camera(p,p.first,pitch);
+  render.paint(cam,land.mesh,animate(p,cam,phase,0,time,p.found,p.tokens));ctx.putImageData(frame,0,0);
+ }
+ if(dialog.open)return;
  const active=auto||keys.size||thumb!==null||look!==null;
  if(!active&&!dirty&&(reduced||now-lastPaint<85)){last=now;return}
  const dt=last?Math.min(.065,(now-last)/1000):.016;

@@ -212,24 +212,47 @@ const people=[
  [-10.49,10.86,blue],[-16.58,8.1,cream],[-14.9,-5.1,clay],[-11,-12.79,cream],
  [-5.92,-6.02,blue],[-4.08,-6,clay],[7.75,-1.65,teal],[-7.14,1.62,clay],
  [.35,-7.46,teal],[12,-14,cream],[14.5,-6.7,blue],[14.44,3.9,cream],
- [14.44,6.1,clay],[10,12.92,cream],[-1.05,-11.42,blue]
+ [14.44,6.1,clay],[10,12.92,cream],[-1.05,-11.42,blue],[-12.04,2.74,teal],
+ [-5.97,-11.58,cream],[2.97,-11.53,clay]
 ];
+// Place the camera in front of the speaker without moving the player.
+function portrait(i,aspect){
+ const [x,z]=people[i],angle=[-.42,.6,-.49,.33,.18,-.19,-.48,.32,-.48,-.6,-.3,-.66,-.52,-.3,.22,2.96,.26,-.32][i];
+ const scale=Math.max(.77,aspect*.42),d=scale*2.03;
+ return {x:x+d*sin(angle),z:z+d*cos(angle),yaw:-angle,y:1.51,pitch:Math.atan(.25/scale),show:false,speaker:i};
+}
 function animate(t,found,p){
  const {disc,ring,tri,block,beam}=kit;
  people.forEach(([x,z,dye],i)=>{
   const skin=[0xc4804b,0x95502d,0xe5a865][i%3],hair=i%4===1?0x75533d:0x442920;
-  const y=Math.sin(t*2+i)*.014;
+  const speaking=p.speaker===i,y=Math.sin(t*2+i)*.014;
   const angle=Math.atan2(p.x-x,p.z-z),sx=cos(angle),sz=-sin(angle);
   const point=(a,b,c)=>[x+a*sx-c*sz,b,z+a*sz+c*sx];
   ring(x,.08,z,.33,.89,.231,dye,7);
   ring(x,.94,z,.25,.43+y,.329,dye,7);
   ring(x,.91,z,.26,.084,.268,wood,7);
   ring(x,1.3+y,z,.192,.405,.189,skin,8);
-  ring(x,1.595+y,z,.219,.194,.123,hair,8);
+  ring(x,1.595+y,z,.219,.164,.148,hair,8);
+  ring(x,1.757+y,z,.148,.048+(i%3)*.025,.061,hair,8);
+  if(speaking||Math.hypot(p.x-x,p.z-z)<5){
+   const band=i%3===0?cream:i%3===1?clay:gold;
+   ring(x,1.626+y,z,.224,.037,.215,band,10);
+   ring(...point(.14,1.205+y,.252),.047,.086,.052,gold,7);
+   if([2,6,10,12,15,17].includes(i))ring(...point(0,1.64+y,-.18),.142,.185,.086,hair,7);
+   if([0,3,7,9,11,14].includes(i))ring(x,1.235+y,z,.088,.185,.211,hair,9);
+   beam(point(-.062,1.438+y,.196),point(.062,1.438+y,.196),speaking?.011+.008*Math.abs(sin(t*6)):.01,0x762e24);
+   ring(...point(0,1.47+y,.193),.036,.073,.018,kit.shade(skin,.94),5);
+   for(const s of [-1,1]){
+    beam(point(.055*s,1.57+y,.197),point(.123*s,1.57+y,.159),.012,hair);
+    ring(...point(.184*s,1.465+y,0),.044,.085,.041,skin,6);
+    for(let j=0;j<3;j++)ring(...point(.133*s,1.494+y+j*.069,-.116),.09,.103,.066,hair,5);
+   }
+  }
   for(let s of [-1,1]){
-   block(...point(.087*s,1.501+y,.179),.036,.048,.035,0x352221);
+   block(...point(.087*s,1.501+y,.179),.036,speaking&&t%4>3.84?.012:.048,.035,0x352221);
    const elbow=point(.35*s,1.021+y,.07),hand=point(.289*s,1.011+y+.085*sin(t+i+s),.287);
    beam(point(.237*s,1.285+y,.01),elbow,.113,dye);
+   if(speaking&&s===1)hand[1]+=.169+.056*sin(t*2);
    beam(elbow,hand,.077,skin);
    ring(...hand,.072,.105,.074,skin,5);
   }
@@ -244,7 +267,7 @@ function animate(t,found,p){
  }
  sites.forEach(({x,z},i)=>{
   const j=i<13?i:[0,4,7][i-13];
-  if(i===12||i>12&&!p.carry.includes(j))return;
+  if(p.speaker!=null||i===12||i>12&&!p.carry.includes(j))return;
   const y=2.14+sin(i+t*2)*.06;
   const colour=found.includes(j)?teal:gold;
   ring(x,y-.2,z,.005,.21,.139,colour,5);
@@ -260,5 +283,5 @@ function animate(t,found,p){
   for(const s of [-1,1])tri([x,y,z],[x+.154,y,z+.21],[x+.21,y+.33+.24*sin(t*3+i),z+s*.74],0x65584a);
  }
 }
-g.AegeanTown={build,animate,sites,deliveries,outside:(x,z,r)=>x< -18.41+r||x>19.44-r||Math.abs(z)>21.25-r};
+g.AegeanTown={build,animate,portrait,sites,deliveries,outside:(x,z,r)=>x< -18.41+r||x>19.44-r||Math.abs(z)>21.25-r};
 })(globalThis);

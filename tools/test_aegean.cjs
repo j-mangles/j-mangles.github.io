@@ -2,10 +2,22 @@
 "use strict";
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
 global.window=global;
-for(const file of ["troy-world","aegean-world","greece-lessons","aegean-lessons","aegean-review","troy-render"])require("../social-studies/"+file+".js");
+for(const file of ["troy-world","aegean-world","greece-lessons","aegean-lessons","aegean-people","aegean-review","troy-render"])require("../social-studies/"+file+".js");
 const town=AegeanTown,level=Troy.build(town),p=town.fresh();
 assert.equal(AegeanLessons.length,12);assert.equal(GreeceLessons.length,13);assert.ok(p.first);
 assert.ok(town.valid(p)&&!town.valid({...p,carry:[2]}));
+assert.equal(AegeanSpeakers.length,town.sites.length);
+assert.equal(new Set(AegeanSpeakers.flat()).size,AegeanPeople.length);
+assert.equal(AegeanPeople.length,18);
+for(const [i,group] of AegeanSpeakers.entries()){
+ if(i!==12)assert.ok(group.length);
+ for(const id of group){
+  const cam=town.portrait(id,.46);
+  assert.ok(Number.isFinite(cam.x)&&Number.isFinite(cam.z));
+  assert.ok(Math.hypot(cam.x-town.sites[i].x,cam.z-town.sites[i].z)<5);
+  assert.equal(AegeanPeople[id].length,7);
+ }
+}
 for(const lesson of AegeanLessons){
  assert.equal(lesson.steps.length,2);
  assert.ok(lesson.recap.length>80);

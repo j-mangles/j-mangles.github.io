@@ -652,9 +652,19 @@ async function checkAegean(page,phone=false){
   if(await at("#panel").isVisible())assert.ok(await at("#panel").evaluate(e=>e.scrollWidth<=e.clientWidth+2));
   await capture(page,"aegean-"+name+"-"+width);
  };
- const arrive=async()=>{
+ const arrive=async(talk=false)=>{
   await at("#action:not([hidden])").waitFor({timeout:20000});
-  await click("#action");
+  if(talk){
+   await click("#meet");await click("#ask1");
+   assert.match(await at("#evidence").innerText(),/Class evidence/);
+   if(phone){
+    assert.match(await at("#title").innerText(),/Theron/);
+    await click("#other");assert.match(await at("#title").innerText(),/Melitta/);
+    await click("#ask2");
+   }
+   await click("#pinFact");assert.match(await at("#pinFact").innerText(),/Saved/);
+   await photo("talk");await click("#begin");
+  }else await click("#action");
   await at("#picks").waitFor();
  };
  async function answer(a){
@@ -676,21 +686,23 @@ async function checkAegean(page,phone=false){
  await photo("map");await click("#resume");
  if(phone){
   assert.match(await at("#objective").innerText(),/Assembly/);
-  await at("#guide").tap();await arrive();
+  await at("#guide").tap();await arrive(true);
   await photo("vote");await answer([1,3]);
   await click("#manual");await page.reload();
   await at("#satchel").waitFor();assert.match(await at("#satchel").innerText(),/Ballot well/);
   await click("#guide");await arrive();await answer([0]);
   await at("#onward").waitFor();await photo("recap");
   await click("#list");await click('[data-read="4"]');
-  assert.match(await at("#body").innerText(),/ostracism/i);return;
+  assert.match(await at("#body").innerText(),/ostracism/i);
+  await click("#list");await click("#notebook");await click("#facts summary");
+  assert.match(await at("#facts").innerText(),/Melitta and Hippias/);return;
  }
  const answers=[
   [[1,3],[2]],[[0],[1]],[[2,1,3,0],[1,2]],[6,[2]],[[1,3],[0]],[[0,2],[1]],[[1],340],[[2,0,1],[0,2]],[[1],[2]],[[0],[1]],[[1],[1,2]],[[1,3,0,2],[2]]
  ];
  await click("#guide");
  for(const [i,[first,second]] of answers.entries()){
-  await arrive();
+  await arrive(i===0);
   if(i===0){
    await answer([0,2]);assert.match(await at("#response").innerText(),/olives/);
    await photo("hint");await click('[data-option="0"]');await click('[data-option="2"]');
@@ -714,7 +726,8 @@ async function checkAegean(page,phone=false){
  await at("#note1").fill("The detail about Troy II matters.");
  const [download]=await Promise.all([page.waitForEvent("download"),click("#export")]);
  const file=fs.readFileSync(await download.path(),"utf8");
- for(const part of ["12 of 12","Timeline complete","Troy II matters","Not guilty","Citizen for a Day"])assert.ok(file.includes(part),part);
+ for(const part of ["12 of 12","Timeline complete","Troy II matters","Not guilty","Citizen for a Day","Saved class evidence","Sea trade connected"])assert.ok(file.includes(part),part);
+ assert.ok(!file.includes("I need to trade for grain"));
  await photo("report");
  await click('[data-practice="0"]');await answer([1,3]);await answer([2]);
  await at("#onward").waitFor();await click("#onward");

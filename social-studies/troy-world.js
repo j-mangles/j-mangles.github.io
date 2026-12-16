@@ -281,7 +281,7 @@ function animate(p,cam,phase,walk,time,found,tokens){
   }
   disc(p.x-.17,p.z+.09,.6,.401,0x966144,.095);
  }
- if(town){town.animate(time,found,p);return mesh}
+ if(town){town.animate(time,found,cam.speaker==null?p:{...cam,carry:p.carry});return mesh}
  seals.forEach(([x,z],i)=>{
   if(tokens.includes(i))return;
   disc(x,z,.37,.28,shadow,.063);

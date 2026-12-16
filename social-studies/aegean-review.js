@@ -3,6 +3,7 @@
 (function(town,lessons,unit){
 "use strict";
 const {sites,deliveries}=town;
+const people=window.AegeanPeople,speakers=window.AegeanSpeakers;
 const start={x:1,z:15.3,yaw:0};
 const deliveryIds=Object.keys(deliveries).map(Number);
 const parent=i=>i>12?deliveryIds.find(j=>deliveries[j]===i):i;
@@ -16,10 +17,11 @@ const notes=[
  ["Athens and Sparta","Choose one identity. What changes between the two poleis? What stays the same?"],
  ["A historical verdict","Could the gold be Priam’s, or did Alexander deserve the title “Great”? Use two clues and consider an objection."]
 ];
-town.fresh=()=>({...start,first:true,found:[],tokens:[],carry:[],missed:[],practised:[],vote:-1,solved:false,notes:["",""]});
+town.fresh=()=>({...start,first:true,found:[],tokens:[],carry:[],missed:[],practised:[],pins:[],vote:-1,solved:false,notes:["",""]});
 town.valid=p=>[p.found,p.tokens,p.carry,p.missed,p.practised].every(a=>Array.isArray(a)&&a.every(inRange)&&new Set(a).size===a.length)&&
  p.carry.every(i=>deliveryIds.includes(i)&&!p.found.includes(i))&&
- Array.isArray(p.notes)&&p.notes.length===2&&p.notes.every(s=>typeof s==="string")&&[-1,0,1].includes(p.vote);
+ Array.isArray(p.notes)&&p.notes.length===2&&p.notes.every(s=>typeof s==="string")&&[-1,0,1].includes(p.vote)&&
+ (!p.pins||Array.isArray(p.pins)&&p.pins.every(n=>Number.isInteger(n)&&people[n]));
 town.correct=(step,values)=>{
  if(step.poll)return values.length===1;
  if(step.number!=null)return values.length===1&&values[0]===step.number;
@@ -27,6 +29,9 @@ town.correct=(step,values)=>{
  return step.pick.length===values.length&&step.pick.every(v=>values.includes(v));
 };
 town.play=function({$,p,dialog,open,save,walkTo,dist,toast,land}){
+ p.pins=p.pins||[];
+ let actor=null,nearby=-1;
+ $("meet").onclick=()=>talk(nearby);
  const fromLink=/^#l([1-9]|1[0-3])$/.exec(location.hash);
  let selected=fromLink?+fromLink[1]-1:null;
  const complete=i=>p.found.includes(i);
@@ -46,6 +51,9 @@ town.play=function({$,p,dialog,open,save,walkTo,dist,toast,land}){
  function set(el,s){if(el.textContent!==s)el.textContent=s}
  function hud(target,near,auto){
   const i=parent(target);
+  nearby=near;
+  $("meet").hidden=auto||near<0||!speakers[near].length;
+  set($("meet"),innerWidth>800?"T · Talk":"Talk");
   set($("objective"),(target<0?"Walk complete":(i+1)+" · "+sites[target].name)+"  ·  "+p.found.length+"/12");
   $("question").hidden=near!==-1||auto||dist(start)>3||p.found.length>0;
   if(!$("question").hidden)set($("question"),selected==null?"Visit the market or choose a lesson on the map.":"Follow the diamond to "+sites[target].name+".");
@@ -63,6 +71,32 @@ town.play=function({$,p,dialog,open,save,walkTo,dist,toast,land}){
  const button=(id,label,cls="")=>'<button id="'+id+'" class="'+cls+'">'+label+'</button>';
  const row=s=>'<div class="row">'+s+'</div>';
  const close=()=>dialog.close();
+ function talk(index,person=0){
+  const ids=speakers[index];
+  if(!ids?.length)return;
+  actor=ids[person];
+  const info=people[actor],lesson=parent(index);
+  panel(info[0],'<p class="source">Imagined dialogue · '+title(lesson)+'</p>'+
+   '<p id="reply" aria-live="polite">'+info[1]+'</p>'+
+   '<div class="questions"><button id="ask1" class="choice">'+info[2]+'</button><button id="ask2" class="choice">'+info[4]+'</button></div>'+
+   '<div id="evidence" hidden><p><b>Class evidence</b> · '+info[6]+'</p>'+button("pinFact","Save fact","plain")+'</div>'+
+   row((ids.length>1?button("other","Ask "+people[ids[1-person]][0].split(" · ")[0],"plain"):"")+button("begin",verb(index))),"conversation");
+  const redraw=()=>set($("pinFact"),p.pins.includes(actor)?"Saved · Remove":"Save fact");
+  for(const k of [1,2])$("ask"+k).onclick=()=>{
+   $("reply").textContent=info[k*2+1];$("evidence").hidden=false;redraw();
+   for(const id of [1,2])$("ask"+id).setAttribute("aria-pressed",k===id);
+  };
+  $("pinFact").onclick=()=>{
+   if(p.pins.includes(actor))p.pins=p.pins.filter(n=>n!==actor);else p.pins.push(actor);
+   save();redraw();
+  };
+  if(ids.length>1)$("other").onclick=()=>talk(index,1-person);
+  $("begin").onclick=()=>visit(index);
+ }
+ function fact(n){
+  const id=parent(speakers.findIndex(group=>group.includes(n)));
+  return "Lesson "+(id+1)+" · "+title(id)+" — "+people[n][6];
+ }
  function link(i){
   const lesson=lessons[i];
   return '<p class="links"><a href="index.html#greece-l'+(i+1)+'">Class notes</a> · <a href="'+lesson.link+'">'+(lesson.linkLabel||"Lesson activity")+' →</a></p>';
@@ -175,6 +209,7 @@ town.play=function({$,p,dialog,open,save,walkTo,dist,toast,land}){
   panel("My Greece review",'<div class="stamp">'+p.found.length+' of 12 tiles · '+(p.solved?"Timeline solved":"Field notes")+'</div>'+
    (p.solved?'<p class="small">Games at Olympia · 776 BCE → treasury moved · 454 BCE → trial · 399 BCE → Egypt · 332 BCE</p>':"")+
    (missed.length?'<p>Revisit a clue you found tricky.</p>'+missed.map(i=>'<button class="choice" data-practice="'+i+'">'+(i+1)+' · '+title(i)+' →</button>').join(""):"")+
+   (p.pins.length?'<details id="facts"><summary>My saved class facts ('+p.pins.length+')</summary>'+p.pins.map(n=>'<p>'+fact(n)+'</p>').join("")+'</details>':"")+
    '<details><summary>Read the recaps collected so far</summary>'+records.map(i=>'<p><b>'+title(i)+'</b><br>'+lessons[i].recap+'</p>').join("")+'</details>'+
    notes.map(([label,desc],i)=>'<label for="note'+i+'">'+label+'<small>'+desc+'</small></label><textarea rows="3" id="note'+i+'" maxlength="3500"></textarea>').join("")+
    row(button("export","Download report")+button("mapList","Lesson map","plain"))+
@@ -190,6 +225,7 @@ town.play=function({$,p,dialog,open,save,walkTo,dist,toast,land}){
    p.solved?"Timeline complete: Olympia (776 BCE), treasury (454 BCE), trial (399 BCE), Egypt (332 BCE)":"Timeline still open",
    "",...notes.flatMap(([name],i)=>[name,p.notes[i].trim()||"(Not written yet)",""]),
    ...(p.vote>=0?["My vote at the trial: "+lessons[8].steps[0].options[p.vote],""]:[]),
+   ...(p.pins.length?["Saved class evidence",...p.pins.map(fact),""]:[]),
    "Completed lessons and class recaps",...records.flatMap(i=>[(i+1)+" · "+title(i)+(p.practised.includes(i)?" · practised again":p.missed.includes(i)?" · reviewed with a hint":""),lessons[i].recap,""])
   ]);
  }
@@ -197,7 +233,7 @@ town.play=function({$,p,dialog,open,save,walkTo,dist,toast,land}){
   const dest=next();
   panel("Lesson map",'<div class="stamp">'+p.found.length+' of 12 lessons · '+(p.solved?"Review complete":"Choose any stop")+'</div>'+
    '<div class="columns"><div><canvas id="townMap" width="440" height="470" aria-label="Town map. Lesson numbers correspond to the list. Red marks your location."></canvas>'+
-   '<p class="small">This imagined town brings places and centuries together. Each stop uses examples from our class work.</p>'+
+   '<p class="small">This imagined town brings places and centuries together. Choose Talk near a stop to ask a question and save a class fact for your report.</p>'+
    row(button("notebook","My report")+button("resume","Back","plain"))+'</div><div class="stops">'+
    Array.from({length:13},(_,i)=>{
     const j=locationFor(i),done=i===12?p.solved:complete(i);
@@ -222,7 +258,7 @@ town.play=function({$,p,dialog,open,save,walkTo,dist,toast,land}){
   c.fillStyle="#c6321d";c.strokeStyle="white";c.lineWidth=3;c.fill();c.stroke();
  }
  function pause(){
-  panel("The Aegean Walk",'<p>Each lesson adds a tile to the mosaic. Visit the plaza with all twelve to rebuild the timeline. Your map lets you choose a single lesson and review past stops.</p>'+
+  panel("The Aegean Walk",'<p>Each lesson adds a tile to the mosaic. Visit the plaza with all twelve to rebuild the timeline. Your map lets you choose a single lesson and review past stops. Press T or choose Talk to interview a character and save class evidence.</p>'+
    '<p class="small">Move with WASD, run with Shift, drag to look, or use the arrows to walk and turn. R and F look up and down. E interacts, C switches views and J opens the map. On touchscreens, use the pad and drag the scene. Guided walk follows the next diamond.</p>'+
    '<p class="small">This is an imagined town using your class examples. Locations and characters represent different times and places. Handout profiles are fictional.</p>'+
    row(button("resume","Resume")+button("notebook","My report","plain"))+
@@ -234,6 +270,6 @@ town.play=function({$,p,dialog,open,save,walkTo,dist,toast,land}){
    Object.assign(p,town.fresh());save();history.replaceState(null,"",location.pathname);location.reload();
   };
  }
- return {next,active,hud,visit,verb,journal,pause,focus:i=>selected=parent(i)};
+ return {next,active,hud,visit,verb,journal,pause,talk,speaker:()=>actor,focus:i=>selected=parent(i)};
 };
 })(window.AegeanTown,window.AegeanLessons,window.GreeceLessons);
