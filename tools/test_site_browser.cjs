@@ -386,6 +386,137 @@ async function checkEgyptWorkbooks(page){
  assert.match(await el("[data-order]").innerText(),/find a supplier/);
  await page.setViewportSize(viewport);
 }
+async function checkMatterAndOrigins(page){
+ const viewport=page.viewportSize(),width=viewport.width;
+ if(width===1280)await page.setViewportSize({width,height:900});
+ const el=s=>page.locator(s);
+ const click=s=>el(s).click();
+ const fill=(s,v)=>el(s).fill(v);
+ async function picture(name,s){
+  await page.evaluate(()=>document.fonts.ready);
+  await checkNoHorizontalOverflow(page,name);
+  assert.ok(await el(s).evaluate(x=>x.scrollWidth<=x.clientWidth+4),name+" should fit");
+  await el(s).screenshot({path:path.join(artifacts,"field-"+name+"-"+width+".png"),animations:"disabled"});
+ }
+ async function file(s,name,phrases){
+  const [download]=await Promise.all([page.waitForEvent("download"),click(s)]);
+  assert.equal(download.suggestedFilename(),name);
+  const contents=fs.readFileSync(await download.path(),"utf8");
+  for(const p of phrases)assert.ok(contents.includes(p),name+" must include "+p);
+ }
+ async function clear(s){
+  page.once("dialog",d=>d.accept());await click(s);
+ }
+ await goto(page,"/science/#matter/viscosity/ramp-lab","#vl-record");
+ for(let i=0;i<4;i++){
+  await click(`#ramp-lab [data-pair="${i}"]`);
+  await click("#vl-record");
+ }
+ await click("#vl-record");
+ assert.equal(await el("#vl-trials tr").count(),4);
+ assert.match(await el("#vl-progress").innerText(),/4 of 4/);
+ await fill("#vl-evidence","The warm syrup moved more quickly.");
+ await fill("#vl-method","Use equal amounts on an identical ramp.");
+ await picture("ramp","#ltool");
+ await click("#vl-to-notes");
+ assert.ok(await el("#fr-graph").isDisabled());
+ await fill("#fr-0-1","0");
+ assert.match(await el("#fr-result-0").innerText(),/positive/);
+ for(const [i,pair] of [[2,3],[5,5],[5,7],[9,11],[17,23]].entries()){
+  await fill("#fr-"+i+"-1",String(pair[0]));
+  await fill("#fr-"+i+"-2",String(pair[1]));
+ }
+ await fill("#fr-claim","Water travelled at 8 cm/s in our test.");
+ await page.reload();
+ await el("#fr-claim").waitFor();
+ assert.equal(await el("#vl-trials tr").count(),4);
+ assert.match(await el("#fr-result-0").innerText(),/2.5 s · 8 cm\/s/);
+ assert.match(await el("#fr-result-4").innerText(),/Viscosity #1/);
+ await picture("notebook","#flow-notebook");
+ await file("#fr-graph","flow-rate-graph.svg",["Flow rate (cm/s)","Honey","Water 8"]);
+ await file("#fr-report","flow-rate-measurements.txt",["Average 2.5 s","Water travelled","Honey"]);
+ await file("#vl-download","viscosity-investigation.txt",["warm syrup","equal amounts","Vegetable oil"]);
+ await clear("#fr-clear");
+ assert.equal(await el("#vl-trials tr").count(),4);
+ await clear("#vl-clear");
+ await goto(page,"/science/#matter/water/lake-lab","#wl-record");
+ await click('#lake-lab [data-season="3"]');
+ assert.match(await el("#wl-season").innerText(),/imaginary winter/);
+ await click('#lake-lab [data-season="2"]');
+ for(let i=0;i<5;i++){
+  await click(`#lake-lab [data-sample="${i}"]`);
+  await click("#wl-record");
+ }
+ await click("#wl-record");
+ assert.equal(await el("#wl-trials tr").count(),5);
+ assert.equal(await el("#wl-temp-value").innerText(),"0°C");
+ await fill("#wl-answer","The densest sample was at four degrees.");
+ await fill("#wl-what","More ice could form at the surface.");
+ await page.reload();
+ await el("#wl-record").waitFor();
+ assert.match(await el("#wl-progress").innerText(),/5 of 5/);
+ await picture("lake","#ltool");
+ await file("#wl-download","lake-density-investigation.txt",["liquid 4°C, density index 1.0000","ice 0°C, density index 0.9200","four degrees","More ice"]);
+ await clear("#wl-clear");
+ await goto(page,"/social-studies/","#lab-menu summary");
+ await click("#lab-menu summary");
+ await click('#lab-menu a[href="greece-troy-casefile.html"]');
+ await el("#layers button").last().waitFor();
+ await fill("#first","A photograph shows what Sophia wore.");
+ await click("#witness summary");
+ await fill("#trust","Sophia was in Athens.");
+ await el("#layers button").nth(3).click();
+ assert.match(await el("#stratum").innerText(),/gold hoard/i);
+ await el("#war").selectOption("VI");
+ await el("#gold").selectOption("II");
+ await click("#dates");
+ assert.match(await el("#date-feedback").innerText(),/before 1200/);
+ await el("#war").selectOption("VIIa");
+ await click("#dates");
+ assert.match(await el("#date-feedback").innerText(),/1,100/);
+ await fill("#dating","The gold predates the proposed conflict.");
+ for(const [i,v] of ["supported","not","contradicted"].entries())await el("#c"+(i+1)).selectOption(v);
+ await click("#check");
+ await fill("#response","A settlement can be real without a wooden horse.");
+ await page.reload();
+ await el("#layers button").last().waitFor();
+ assert.match(await el("#stratum").innerText(),/gold hoard/i);
+ await click("#dates");
+ await click("#check");
+ await picture("troy","main");
+ await file("#download","troy-evidence-verdict.txt",["in Athens","Troy VIIa","predates","without a wooden horse"]);
+ await click("#clear");
+ await click('footer a[href="rome-evidence-desk.html"]');
+ await el("#claims button").last().waitFor();
+ await click("#reveal summary");
+ await fill("#revision","The story was still popular during the Renaissance.");
+ await click("#download");
+ assert.match(await el("#handin").innerText(),/two claims/);
+ await el("#claims button").nth(1).click();
+ await el("#verdict-1").selectOption("Supported");
+ await fill("#why-1","Post holes point to a settlement.");
+ await el("#claims button").nth(7).click();
+ await el("#verdict-7").selectOption("Possible");
+ await fill("#why-7","The wall does not name anyone.");
+ await click("#test");
+ assert.match(await el("#comment").innerText(),/cannot name/);
+ await fill("#year","726");
+ await fill("#response","The huts and wall support the date range but do not name Romulus.");
+ await page.reload();
+ await el("#test").waitFor();
+ assert.equal(await el("#recap li").count(),2);
+ assert.equal(await el("#why-7").inputValue(),"The wall does not name anyone.");
+ await click("#date-check");
+ assert.match(await el("#date-result").innerText(),/726 years/);
+ await click("#test");
+ await picture("rome","main");
+ await file("#download","rome-evidence-verdict.txt",["Post holes point","does not name anyone","Renaissance","name Romulus"]);
+ await clear("#clear");
+ await page.reload();
+ assert.equal(await el("#response").inputValue(),"");
+ assert.equal(await el("#recap li").count(),0);
+ await page.setViewportSize(viewport);
+}
 async function capture(page,label){
  await page.screenshot({path:path.join(artifacts,label+".png"),fullPage:true,animations:"disabled"});
 }
@@ -1059,6 +1190,8 @@ async function settlement(page,width){
   await checkHouse12(page);
   stage="Egypt trade and pharaoh hand-ins";
   await checkEgyptWorkbooks(page);
+  stage="Matter measurements and ancient origins";
+  await checkMatterAndOrigins(page);
   stage="homepage";
   await goto(page,"/",".home-tiles .home-tile");
   assert.equal(await page.locator(".home-tile").count(),5,"Homepage should have five course cards");
@@ -1582,6 +1715,8 @@ async function settlement(page,width){
   phone.on("pageerror",err=>jsErrors.push({url:phone.url(),message:err.message}));
   stage="Egypt trade and pharaoh hand-ins on phones";
   await checkEgyptWorkbooks(phone);
+  stage="Matter measurements and ancient origins on phones";
+  await checkMatterAndOrigins(phone);
   await goto(phone,"/",".home-tiles .home-tile");
   await checkNoHorizontalOverflow(phone,"Homepage mobile");
   await capture(phone,"home-mobile");

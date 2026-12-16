@@ -112,13 +112,15 @@ function viscosity(el){
   b+="<rect x='380' y='26' width='320' height='220' rx='12' fill='var(--paper)' stroke='var(--rule)'/>";
   b+=T(180,53,"WATER · LOWER VISCOSITY",{a:"middle",w:700,size:15})+T(180,76,"farther in the same short time",{a:"middle",size:12,fill:S});
   b+=T(540,53,"SYRUP · HIGHER VISCOSITY",{a:"middle",w:700,size:15})+T(540,76,"less distance in the same short time",{a:"middle",size:12,fill:S});
-  b+="<line x1='60' y1='194' x2='300' y2='116' stroke='"+S+"' stroke-width='5' stroke-linecap='round'/>";
-  b+="<line x1='420' y1='194' x2='660' y2='116' stroke='"+S+"' stroke-width='5' stroke-linecap='round'/>";
-  b+=arrow(75,188,291,119)+arrow(435,188,482,173);
-  b+="<path d='M270 132 C280 119 294 119 302 132 C302 143 293 151 286 151 C278 151 270 143 270 132Z' fill='"+W+"' stroke='"+A+"'/>";
-  b+="<path d='M458 174 C466 162 480 162 488 174 C488 185 480 192 473 192 C465 192 458 185 458 174Z' fill='color-mix(in srgb, var(--accent) 35%, var(--paper))' stroke='"+A+"'/>";
+  // Same incline and release point. Both liquids move downhill from left to right.
+  for(const [x,d,fill] of [[60,211,W],[420,54,"color-mix(in srgb,var(--accent) 42%,var(--paper))"]]){
+    const y=118+d*.325;
+    b+='<line x1="'+x+'" y1="118" x2="'+(x+240)+'" y2="196" stroke="'+S+'" stroke-width="5" stroke-linecap="round"/>';
+    b+=arrow(x,99,x+d-18,y-25);
+    b+='<path transform="translate('+(x+d)+' '+(y-13)+') rotate(18)" d="M-15 1Q-4 -18 11 -6Q23 10 1 10Q-20 10 -15 1Z" fill="'+fill+'" stroke="'+A+'" stroke-width="2"/>';
+  }
   b+=T(180,222,"Flow direction",{a:"middle",size:12,fill:S})+T(540,222,"Flow direction",{a:"middle",size:12,fill:S});
-  el.innerHTML=wrap("See it",svg(720,270,"Qualitative comparison: water flows farther than syrup on identical ramps in the same time",b),"Viscosity is resistance to flow. Same ramp angle, surface, sample amount, temperature and time; only the fluid changes. This is a conceptual comparison, not measured data.");
+  el.innerHTML=wrap("See it",svg(720,270,"Qualitative comparison: water flows farther than syrup on identical ramps in the same time",b),"Viscosity is resistance to flow. Same ramp angle, surface, sample amount, temperature and time. Only the liquid changes. This is a model.");
 }
 
 function temperatureDensity(el){

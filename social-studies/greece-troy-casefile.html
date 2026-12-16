@@ -1,59 +1,175 @@
 <!doctype html>
-<html lang="en" data-room="greece" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Troy Evidence Case File · Ancient Greece</title><style>
-:root{--ink:#24333d;--muted:#53636b;--paper:#fbf8f0;--card:#fff;--line:#d8d4c9;--accent:#176c66;--soft:#e7f1ef}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}main{max-width:930px;margin:auto;padding:clamp(1rem,4vw,2.5rem)}header,.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(1rem,3vw,1.6rem);margin:1rem 0}h1,h2{line-height:1.2}h1{font-size:clamp(1.8rem,5vw,2.7rem)}.tag{color:var(--accent);font-weight:700;letter-spacing:.05em;text-transform:uppercase}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:.8rem}.card{border:1px solid var(--line);border-radius:12px;padding:1rem;background:#fff}.card h3{margin:.1rem 0 .4rem}.hint{color:var(--muted)}label{display:block;margin:.45rem 0}select,textarea,button{font:inherit}select,textarea{width:100%;border:1px solid #78878c;border-radius:8px;padding:.65rem;background:white;color:var(--ink)}textarea{min-height:130px}button{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:.65rem 1rem;cursor:pointer}button.ghost{background:var(--card);color:var(--accent);border:1px solid var(--accent)}button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d98b32;outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1rem}.feedback{min-height:1.5em;font-weight:700}a{color:#075c57}
-@media(max-width:520px){.cards{grid-template-columns:1fr}}
-
-html[data-room] main textarea::placeholder{color:var(--muted);opacity:1}
-html[data-room] .actions button:hover{background:var(--room);color:var(--room-ink)}
-html[data-room] .actions button.primary:hover{background:color-mix(in srgb,var(--room) 82%,var(--label))}
-</style><link rel="stylesheet" href="../assets/fonts.css?v=20261114a">
+<html lang="en" data-room="greece" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Troy Evidence Case File · Ancient Greece · Lesson 2</title>
+<style>
+#layers{display:grid;gap:3px;margin-top:12px}
+html[data-room] #layers button{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px;padding:12px 10px;text-align:left;min-height:50px;letter-spacing:0}
+html[data-room] #layers button:not([aria-pressed=true]){background:color-mix(in srgb,var(--label) var(--soil),var(--sheet));border-color:var(--rule)}
+#layers span{font-weight:400}
+#layers button[aria-pressed=true]::before{content:"›"}
+#layers button[aria-pressed=true] span{margin-left:auto}
+#stratum{padding-top:12px}
+#stratum .hint{font-weight:600}
+#trench{width:100%;display:block}
+#dig-grid{align-items:start;column-gap:26px}
+#dig-grid .hint{margin-top:5px}
+#claims select{margin-bottom:8px}
+#claims .feedback{margin-top:5px}
+#claims label{border-top:1px solid var(--rule);padding-top:13px}
+#claims label:first-of-type{border:0;padding-top:0}
+</style>
+<link rel="stylesheet" href="../assets/fonts.css?v=20261114a">
 <link rel="stylesheet" href="rooms.css?v=20261114a">
 <link rel="stylesheet" href="lab.css?v=20261114a">
-
-</head><body><main>
-<header><h1>Troy Evidence Case File</h1><p class="hint">Grade 8 Social Studies · Ancient Greece · Lesson 2</p><p>Separate what archaeology supports from what later stories describe. A real place can exist without proving every detail of a legend.</p><p class="hint">Your draft stays in this browser tab. Download your report to hand it in.</p></header>
-<section class="panel"><h2>Evidence cards</h2><div class="cards">
-<article class="card"><h3>Homeric poems</h3><p>The stories developed centuries after the events they describe and drew on oral traditions.</p><p><strong>Can show:</strong> stories people kept and retold.</p></article>
-<article class="card"><h3>Hisarlik layers</h3><p>Excavations revealed many cities built one above another at the place associated with Troy.</p><p><strong>Can show:</strong> a real settlement existed and changed over time.</p></article>
-<article class="card"><h3>Schliemann’s treasure</h3><p>The famous gold treasure was much older than the possible Late Bronze Age conflict.</p><p><strong>Limit:</strong> the label “Priam’s Treasure” did not make it proof of Homer’s story.</p></article>
-<article class="card"><h3>Late Bronze Age layer</h3><p>One Troy layer was destroyed around 1180 BCE. Archaeology can examine the destruction, but it cannot identify every character in a poem.</p></article>
-</div></section>
-<section class="panel"><h2>Classify the claims</h2><p>Choose the strongest label each clue supports. “Not proven” means the evidence here does not settle the claim.</p>
+<link rel="stylesheet" href="origins.css">
+</head>
+<body>
+<main>
+<header><div><h1>Troy Evidence Case File</h1><p class="hint">Grade 8 Social Studies · Ancient Greece · Lesson 2</p></div><a href="index.html#greece-l2">← Back to the atlas</a></header>
+<p class="lede">A digger found a hoard of gold and gave it the name of a king from a poem. Do the dates fit his story?</p>
+<section class="panel photo">
+ <figure><a href="img/sophia-schliemann.webp" target="_blank" rel="noopener"><img src="img/sophia-schliemann.webp" alt="Sophia Schliemann wearing a band of jewellery with chains hanging from it"></a><figcaption>Sophia Schliemann, about 1874. Photographer unknown · Wikimedia Commons · public domain</figcaption></figure>
+ <div><h2>Does the photo prove it?</h2>
+ <p>Heinrich Schliemann found gold at Hisarlik in 1873. He called it “Priam’s Treasure”, after the king in the story of Troy. This photograph shows his wife Sophia wearing the jewellery.</p>
+ <label for="first">What can you tell from the photograph alone? What would you need to check?</label>
+ <textarea id="first" rows="2"></textarea>
+ <details id="witness"><summary>Check Schliemann’s account</summary>
+ <p>Schliemann wrote that Sophia helped him carry the gold away in her shawl. She was in Athens at the time. Frank Calvert had pointed him to the site. To reach the bottom quickly, Schliemann cut through and destroyed parts of the upper layers.</p>
+ <label for="trust">Give a reason his work is useful and two reasons to check his account against other evidence.</label>
+ <textarea id="trust" rows="3"></textarea></details></div>
+</section>
+<section class="panel">
+ <h2>Which city fits the date?</h2>
+ <p>The Greeks placed the war around <strong>1200 BCE</strong>. Explore the hill from top to bottom. A larger BCE number means an earlier date.</p>
+ <div class="step" id="dig-grid">
+ <div><div id="layers" role="group" aria-label="Selected layers of Troy, newest to oldest"></div>
+ <p class="hint" id="visited"></p>
+ <div id="stratum" aria-live="polite"></div></div>
+ <figure><a href="img/troy-trench.webp" target="_blank" rel="noopener"><img id="trench" src="img/troy-trench.webp" alt="A deep trench cuts between exposed layers at Hisarlik"></a>
+ <figcaption>Excavation at Troy · <a href="https://commons.wikimedia.org/wiki/User:Dosseman">Dosseman</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+ <p>People built new settlements over earlier ones. The buttons show selected layers in order. The dates are approximate. Several layers are left out.</p></figure>
+ </div>
+ <input id="seen" type="hidden"><input id="current" type="hidden">
+ <div class="step rule">
+ <label for="war">Which date range includes 1200 BCE?<select id="war"></select></label>
+ <label for="gold">Which layer held the gold?<select id="gold"></select></label></div>
+ <div class="actions"><button type="button" id="dates">Test the dates</button></div>
+ <p class="feedback" role="status" id="date-feedback"></p>
+ <label for="dating">Could the gold belong to a king who lived around 1200 BCE? Use dates from both layers.</label>
+ <textarea id="dating" rows="2"></textarea>
+</section>
+<section class="panel" id="claims"><h2>What does each clue support?</h2>
+ <p>Around 750 BCE, storytellers shaped older oral traditions into the poems associated with Homer. Hittite letters refer to a city called Wilusa. Many scholars connect it to Troy, but the identification is uncertain.</p>
+ <p>Choose a label for each claim. “Not proven” leaves a question open. “Contradicted” means a clue works against the claim.</p>
 <label for="c1">1. Archaeologists found multiple ancient city layers at Hisarlik.
-<select id="c1"><option value="">Choose a label</option><option value="supported">Supported by the evidence</option><option value="not">Not proven by this evidence</option><option value="contradicted">Contradicted by the dating</option></select></label>
+<select id="c1"><option value="">Choose a label</option><option value="supported">Supported by the evidence</option><option value="not">Not proven by this evidence</option><option value="contradicted">Contradicted by the dating</option></select></label><p id="reason-1" class="feedback"></p>
 <label for="c2">2. A wooden horse was used to capture Troy.
-<select id="c2"><option value="">Choose a label</option><option value="supported">Supported by the evidence</option><option value="not">Not proven by this evidence</option><option value="contradicted">Contradicted by the dating</option></select></label>
+<select id="c2"><option value="">Choose a label</option><option value="supported">Supported by the evidence</option><option value="not">Not proven by this evidence</option><option value="contradicted">Contradicted by the dating</option></select></label><p id="reason-2" class="feedback"></p>
 <label for="c3">3. Schliemann’s gold treasure came from the proposed Late Bronze Age conflict.
-<select id="c3"><option value="">Choose a label</option><option value="supported">Supported by the evidence</option><option value="not">Not proven by this evidence</option><option value="contradicted">Contradicted by the dating</option></select></label>
-<div class="actions"><button type="button" id="check">Check my classifications</button></div><p class="feedback" id="feedback" role="status" aria-live="polite"></p></section>
-<section class="panel"><h2>Write a careful verdict</h2><label for="response">What can we say about Troy with confidence? Include two clues, one claim that remains unproven, and a limit of the evidence.</label><textarea id="response" placeholder="The evidence supports… One clue is… A second clue is… It does not prove…"></textarea><div class="actions"><button type="button" class="primary" id="download">Download my verdict</button><button type="button" class="ghost" id="clear">Clear my work</button><a href="index.html#greece-l2">Back to Ancient Greece · Lesson 2</a></div><p class="feedback" id="handin" role="status"></p></section>
-<script src="lab-text-file.js"></script><script src="lab-draft.js"></script>
+<select id="c3"><option value="">Choose a label</option><option value="supported">Supported by the evidence</option><option value="not">Not proven by this evidence</option><option value="contradicted">Contradicted by the dating</option></select></label><p id="reason-3" class="feedback"></p>
+
+ <div class="actions"><button type="button" id="check">Check my classifications</button></div>
+ <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+</section>
+<section class="panel"><h2>Was the Trojan War real?</h2>
+ <label for="response">Give a verdict using two clues. Which part of the story remains unproven?</label>
+ <textarea id="response" rows="4" placeholder="The evidence supports… One clue is… A second clue is…"></textarea>
+ <label for="challenge">Why might another historian disagree?</label>
+ <textarea id="challenge" rows="2"></textarea>
+ <div class="actions"><button type="button" class="primary" id="download">Download my verdict</button><button type="button" class="ghost" id="clear">Clear my work</button></div>
+ <p class="feedback" id="handin" role="status"></p>
+</section>
+<footer><a href="rome-evidence-desk.html">What did Rome borrow from the story of Troy? →</a><p>Your writing stays in this tab when browser storage is available. Download it before closing the tab. Nothing is submitted online.</p></footer>
+</main>
+<script src="lab-text-file.js"></script>
+<script src="lab-draft.js"></script>
 <script>
-const key={c1:"supported",c2:"not",c3:"contradicted"};
-const why={c1:"The layers are physical evidence of repeated settlement at the site.",c2:"The poems are later stories; the evidence does not verify every event or character.",c3:"The treasure’s age does not match the proposed Late Bronze Age conflict."};
-document.getElementById("check").addEventListener("click",()=>{let score=0;for(const id of Object.keys(key)){if(!document.getElementById(id).value){document.getElementById("feedback").textContent="Choose a label for all three claims first.";return;}if(document.getElementById(id).value===key[id])score++;}document.getElementById("feedback").textContent=score+" of 3 classifications match the evidence. "+why.c1+" "+why.c2+" "+why.c3;});
-const fields=Object.keys(key).map(id=>document.getElementById(id));
-const response=document.getElementById("response");
-const handin=document.getElementById("handin");
-const draft=labTabDraft("troy-case-file-v1",[...fields,response]);
-document.getElementById("download").addEventListener("click",()=>{
-  const missing=[...fields,response].find(field=>!field.value.trim());
-  if(missing){
-    handin.textContent=missing===response?"Write your verdict before downloading.":"Classify all three claims before downloading.";
-    missing.focus();
-    return;
-  }
-  const lines=["Troy Evidence Case File","Ancient Greece · Lesson 2",""];
-  for(const field of fields){
-    lines.push(field.labels[0].firstChild.textContent.trim(),field.selectedOptions[0].textContent,"");
-  }
-  lines.push(response.labels[0].textContent,response.value.trim());
-  downloadLabText("troy-evidence-verdict.txt",lines);
-  handin.textContent="Report downloaded. Hand in the text file.";
+(function troy(){
+"use strict";
+const $=id=>document.getElementById(id);
+const layers=[
+ ["VIII–IX","700 BCE–500 CE","Greek and Roman cities","Later visitors came to see the place they knew from Homer’s story.","The visits show that people remembered the story."],
+ ["VIIa","1300–1180 BCE","A city destroyed by fire","People lived in crowded houses and stored goods in jars sunk into the floors. The settlement burned around 1180 BCE.","The destruction is evidence. Its cause needs a separate argument."],
+ ["VI","1750–1300 BCE","Walls and towers","This wealthy city had great sloping walls. An earthquake may have destroyed it.","A ruined wall could have more than one explanation."],
+ ["II","2550–2300 BCE","The gold hoard","Schliemann found the jewellery here. He named it after Priam, a king in the poems.","The layer helps date the jewellery. The name came from the excavator."],
+ ["I","From c. 3000 BCE","The first small settlement","The lowest layer shown here is the oldest. People lived on the hill long before the city in the story.","There were many settlements at Hisarlik. Which is the relevant one?"]
+];
+const buttons=layers.map(([name,date],i)=>{
+ const b=document.createElement("button");b.type="button";
+ b.style.setProperty("--soil",(5+6*i)+"%");
+ b.innerHTML="<b>Troy "+name+"</b><span>"+date+"</span>";
+ b.onclick=()=>inspect(i,true);
+ $("layers").append(b);return b;
 });
-for(const field of [...fields,response]) field.addEventListener("input",()=>{handin.textContent="";});
-for(const field of fields) field.addEventListener("change",()=>{document.getElementById("feedback").textContent="";});
-document.getElementById("clear").addEventListener("click",()=>{draft.clear();document.getElementById("feedback").textContent="";handin.textContent="Work cleared.";});
-</script></main></body></html>
+for(const id of ["war","gold"]){
+ $(id).innerHTML='<option value="">Choose a layer</option>'+layers.map(([name])=>'<option value="'+name+'">Troy '+name+'</option>').join("");
+ $(id).oninput=()=>$("date-feedback").textContent="";
+}
+const key=["supported","not","contradicted"];
+const why=["The stacked settlements provide physical evidence that the city was rebuilt many times.","The horse appears in the story. The excavated remains cannot tell us how anyone entered the city.","The gold came from Troy II, which predates the proposed conflict by more than a thousand years."];
+const fields=key.map((_,i)=>$("c"+(i+1)));
+const notes=["first","trust","war","gold","dating","challenge"].map($);
+const draft=labTabDraft("troy-case-file-v1",[...fields,...notes,$("response"),$("seen"),$("current")]);
+$("witness").open=!!$("trust").value;
+function inspect(i,save){
+ const [,date,title,finding,limit]=layers[i];
+ const seen=new Set(["0",...$("seen").value.split(",").filter(Boolean)]);
+ if(save){
+  seen.add(String(i));$("seen").value=[...seen].join(",");
+  $("current").value=String(i);$("current").dispatchEvent(new Event("input"));
+ }
+ buttons.forEach((b,n)=>{
+  b.setAttribute("aria-pressed",i===n);
+  b.firstChild.textContent=(seen.has(String(n))?"✓ ":"")+"Troy "+layers[n][0];
+ });
+ $("visited").textContent=seen.size+" of 5 layers examined";
+ $("stratum").innerHTML="<h3>"+title+"</h3><p class='hint'>"+date+"</p><p>"+finding+"</p><p><strong>Think about it</strong> · "+limit+"</p>";
+}
+inspect(layers[Number($("current").value)]?Number($("current").value):0,false);
+$("dates").onclick=()=>{
+ const war=$("war").value,gold=$("gold").value;
+ const msg=!war||!gold?"Choose both layers first.":war!=="VIIa"?"Find the range with one date before 1200 BCE and one after.":gold!=="II"?"That range includes 1200 BCE. Now look for the jewellery in an older layer.":"Troy VIIa spans 1200 BCE. Even the latest date for Troy II is about 1,100 years earlier. What does that do to Schliemann’s claim?";
+ $("date-feedback").textContent=msg;
+};
+function clearFeedback(){
+ $("feedback").textContent="";
+ fields.forEach((_,i)=>$("reason-"+(i+1)).textContent="");
+}
+fields.forEach(f=>f.onchange=clearFeedback);
+$("check").onclick=()=>{
+ if(fields.some(f=>!f.value)){$("feedback").textContent="Choose a label for all three claims first.";return;}
+ let score=0;
+ fields.forEach((f,i)=>{
+  const match=f.value===key[i];
+  if(match)score++;
+  $("reason-"+(i+1)).textContent=(match?"That fits. ":"Reconsider. ")+why[i];
+ });
+ $("feedback").textContent=score+" of 3 classifications match the evidence.";
+};
+document.addEventListener("input",()=>$("handin").textContent="");
+$("download").onclick=()=>{
+ const missing=[...fields,$("response")].find(field=>!field.value.trim());
+ if(missing){
+  $("handin").textContent=missing.id==="response"?"Write your verdict before downloading.":"Classify all three claims before downloading.";
+  missing.focus();return;
+ }
+ const lines=["Troy Evidence Case File","Ancient Greece · Lesson 2",""];
+ for(const field of notes.filter(f=>f.value.trim())){
+  lines.push(field.labels[0].firstChild.textContent.trim(),field.tagName==="SELECT"?field.selectedOptions[0].textContent:field.value.trim(),"");
+ }
+ for(const field of fields)lines.push(field.labels[0].firstChild.textContent.trim(),field.selectedOptions[0].textContent,"");
+ lines.push($("response").labels[0].textContent,$("response").value.trim());
+ downloadLabText("troy-evidence-verdict.txt",lines);
+ $("handin").textContent="Report downloaded. Hand in the text file.";
+};
+$("clear").onclick=()=>{
+ draft.clear();clearFeedback();$("witness").open=false;inspect(0,false);
+ $("date-feedback").textContent="";$("handin").textContent="Work cleared.";
+};
+})();
+</script>
+</body>
+</html>
