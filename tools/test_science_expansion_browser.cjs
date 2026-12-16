@@ -273,8 +273,13 @@ const tasks=[
     const unit = page.locator("#unit-"+id);
     const entries = await unit.locator(".entry").count();
     assert.ok(entries>0,"Upcoming unit has activities: "+id);
-    assert.equal(await unit.locator(".entry .soon").count(),entries,"Every upcoming activity is marked: "+id);
-    assert.equal(await unit.locator(".entry a").count(),0,"Upcoming activities stay unavailable: "+id);
+    // Six standalone light investigations are available before the full unit.
+    const released=id==="light"?["mirror-maze.html","surface-heating-lab.html","virtual-spectrometer.html",
+     "human-eye-explorer.html","solar-panel-challenge.html","light-materials-lab.html"]:[];
+    const links=await unit.locator(".entry a").evaluateAll(nodes=>nodes.map(a=>a.getAttribute("href")));
+    assert.deepEqual(links.sort(),released.sort(),"Only the released investigations can open: "+id);
+    assert.equal(await unit.locator(".entry .soon").count(),entries-released.length,"Every unreleased activity is marked: "+id);
+    assert.equal(await unit.locator(".entry:has(a) .soon").count(),0,"No linked activity is labelled coming soon: "+id);
    }
    await page.locator("#lab-search").fill("refraction");
    assert.equal(await page.locator(".entry").count(),1,"Science Lab Library search");

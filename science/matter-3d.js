@@ -114,13 +114,12 @@ function lakeSvg(){
   b+=`<path d="${bed}" fill="none" stroke="var(--muted)" stroke-width="1.5"/>`;
   b+=`<rect x="40" y="74" width="640" height="18" fill="color-mix(in srgb, #9cc9ed 40%, var(--paper))" stroke="var(--muted)"/>`;
   b+=`<path d="M12 74 H40 M680 74 H708" stroke="var(--muted)" stroke-width="1.5"/>`;
-  b+=T(360,40,"Winter air: far below 0°C",{a:"middle",fill:"var(--muted)"});
-  b+=T(360,88,"Ice · 0°C · least dense, so it floats",{a:"middle",w:700,size:13});
-  [["0°C",112],["1°C",150],["2°C",190],["3°C",230],["4°C",274]].forEach(([s,y])=>b+=T(360,y,s,{a:"middle",w:700,size:13}));
-  b+=T(64,112,"coldest water sits just under the ice",{size:12});
-  b+=T(360,312,"4°C water is the densest, so it sinks to the bottom and stays liquid",{a:"middle",w:700,size:13});
+  b+=T(360,30,"Air below freezing",{a:"middle",fill:"var(--muted)",size:23});
+  b+=T(360,64,"Floating ice · 0°C",{a:"middle",w:700,size:23});
+  [["0°C",118],["1°C",156],["2°C",196],["3°C",236],["4°C",279]].forEach(([s,y])=>b+=T(360,y,s,{a:"middle",w:700,size:24}));
+  b+=T(360,321,"Densest liquid water",{a:"middle",w:700,size:23});
   b+=fish(205,205,1)+fish(520,238,-1)+fish(455,186,1);
-  return `<div style="overflow-x:auto;margin-top:14px"><svg viewBox="0 0 720 330" role="img" aria-label="Cross-section of a frozen lake in winter. Ice at zero degrees floats on top, the water gets warmer with depth, and the densest water at four degrees sits at the bottom where fish survive." style="display:block;width:100%;height:auto;min-width:520px">${b}</svg></div><p class="note" style="margin-top:8px">A frozen lake in winter, simplified and not to scale. The ice insulates the water below, so fish and other living things survive until spring.</p>`;
+  return `<div class="lake-depths" style="margin-top:14px"><svg viewBox="0 0 720 330" role="img" aria-label="Cross-section of a frozen lake in winter. Ice at zero degrees floats on top, the water gets warmer with depth, and the densest water at four degrees sits at the bottom where fish survive." style="display:block;width:100%;height:auto">${b}</svg></div><p class="note" style="margin-top:8px">In this simplified lake, the coldest liquid sits just below the ice. The denser water near 4°C stays deeper. Ice slows heat loss, helping fish survive the winter.</p>`;
 }
 swap("matter/water",el=>{const m=shell(el,"Each ball stands for one water particle. Sizes and spacing are simplified.");mount(m,waterModel);el.insertAdjacentHTML("beforeend",lakeSvg());});
 
