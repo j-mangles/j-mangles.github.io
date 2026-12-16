@@ -1,0 +1,85 @@
+.aegean{--sea:#134854;--rust:#a13d20;--gold:#ffdf8c;--card:#fff6e4;--ink:#122f37;--paper:#fff3d9}
+.aegean h1 span{letter-spacing:-.02em}
+.aegean #question{max-width:32ch}
+.aegean #hud{background:linear-gradient(#102d3adb,transparent min(27vh,205px),transparent calc(100% - min(23vh,162px)),#082025ca)}
+.aegean #bearing{font-size:15px}
+.aegean #satchel{position:absolute;left:var(--edge);bottom:105px;background:var(--veil);padding:9px 14px;border-radius:5px;color:var(--gold);font-size:15px;max-width:min(320px,36vw)}
+.aegean dialog{border-radius:8px;padding:clamp(19px,2.15vw,32px);max-height:94dvh;background:var(--card);line-height:1.35}
+.aegean dialog button{font-size:16px}
+.aegean dialog p{margin:12px 0 15px}
+.aegean dialog :is(p,button,label,small){overflow-wrap:anywhere}
+.aegean dialog .source,.aegean dialog .small,figcaption,.aegean dialog .links{font-size:14px;color:var(--muted);margin:6px 0 12px}
+.aegean dialog .links{margin:17px 0 0}
+.aegean dialog h2{margin:0 27px 5px 0;font-size:clamp(25px,2.35vw,34px)}
+.aegean dialog .stamp{font-size:15px;color:var(--rust);font-weight:700;margin:10px 0}
+.aegean dialog .choice{font-weight:550;line-height:1.27;margin:7px 0;padding:10px 13px}
+.aegean dialog .choice[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+.aegean dialog figure{margin:10px 0}
+.aegean dialog img{display:block;height:clamp(124px,22vh,195px);width:100%;object-fit:contain;background:var(--ink)}
+.aegean dialog label{display:block;font-weight:700;margin:15px 0 4px}
+.aegean dialog small{display:block;font-weight:500;font-size:14px;color:var(--muted)}
+.aegean input{padding:9px;min-height:44px;font:inherit;width:100%;border:1px solid var(--rule);background:white;color:var(--ink)}
+.aegean input:focus-visible{outline:3px solid var(--teal)}
+.aegean #response{color:var(--rust);font-size:16px;font-weight:650}
+.aegean #helper{margin-bottom:0}
+.aegean #helper:empty,.aegean #response:empty{display:none}
+.aegean dialog .row{margin-top:11px}
+.aegean dialog.atlas{width:min(875px,95vw)}
+#townMap{width:100%;display:block;max-width:373px;height:auto;margin:auto;border:1px solid var(--rule)}
+.aegean .atlas .line{padding:8px 0;gap:7px}
+.aegean .atlas .line button{font-size:14px;padding:8px 12px}
+.aegean .book details{margin:17px 0}
+.aegean .book summary{font-size:16px}
+@media(min-width:840px){
+ .aegean dialog.lesson{width:clamp(390px,38vw,485px);margin:auto var(--edge) auto auto}
+ .aegean dialog.lesson::backdrop{background:linear-gradient(90deg,#0b26311c,#132528a1)}
+ .columns{display:grid;gap:26px;grid-template-columns: .9fr 1.14fr;align-items:start}
+ .columns>.stops{max-height:min(68vh,660px);overflow-y:auto;padding-right:10px;scrollbar-color:var(--muted) var(--paper)}
+}
+@media(max-width:839px){
+ #townMap{max-height:223px;max-width:214px}
+ .aegean .atlas .stops{margin-top:15px}
+}
+@media(max-width:800px),(any-pointer:coarse){
+ .aegean #satchel{left:auto;right:var(--edge);max-width:53vw;bottom:184px;font-size:13px}
+ .aegean #action{bottom:94px}
+}
+@media(max-width:680px){
+ .aegean #question{max-width:100%;margin-top:4px;font-size:13px}
+ .aegean #objective{white-space:nowrap}
+ .aegean #hud{background:linear-gradient(#102d3adb,transparent 182px,transparent calc(100% - 110px),#082025d6)}
+}
+@media(max-height:510px){.aegean #satchel{display:none}.aegean #action{bottom:64px}}
+@media(hover:hover){.aegean dialog button:enabled:hover{background:var(--sea);color:white}}
+/* Keep conversations in the scene, below the character's face. */
+#nearby{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;width:max-content;max-width:92vw}
+#nearby #action,#nearby #meet{position:static;transform:none;border:1px solid #ffe7b0a6;padding:11px 18px;font-size:17px;min-height:48px}
+#nearby #meet{background:var(--ink)}
+.aegean:has(.conversation[open]) #hud{visibility:hidden}
+.aegean dialog.conversation{margin:auto auto max(12px,3dvh);width:min(720px,94vw);padding:20px 24px;max-height:59dvh}
+.aegean dialog.conversation::backdrop{background:linear-gradient(transparent 31%,#12292a9c)}
+.conversation .questions{display:flex;gap:9px}
+.conversation .questions button{flex:1;align-self:stretch}
+.aegean .conversation #reply{font:500 20px/1.23 var(--serif);margin:9px 0 4px}
+.aegean .conversation h2{font-size:26px}
+.aegean .conversation .source{margin:2px 0 6px}
+.conversation #evidence:not([hidden]){display:flex;align-items:center;gap:10px;border-block-start:1px solid var(--rule);margin-top:6px;padding-top:9px}
+.aegean dialog #evidence p{font-size:15px;margin:0;flex:1}
+.aegean .conversation #pinFact{font-size:14px;padding:6px 9px}
+@media(max-width:800px),(any-pointer:coarse){
+ #nearby{left:auto;right:14px;bottom:85px;transform:none;max-width:56%;gap:6px;flex-direction:column;align-items:stretch}
+ #nearby #action,#nearby #meet{font-size:15px;max-width:100%;min-height:44px;padding:8px 11px}
+ .aegean #satchel{bottom:212px}
+}
+@media(max-width:620px){
+ .aegean dialog.conversation{padding:14px;max-height:61dvh}
+ .aegean .conversation .questions{flex-direction:column;gap:5px}
+ .aegean dialog.conversation button.choice{font-size:15px;margin:0;padding:7px 9px}
+ .aegean .conversation #reply{font-size:18px;margin:10px 0}
+ .aegean dialog.conversation h2{font-size:23px}
+ .aegean .conversation .row{gap:6px}
+ .aegean .conversation .row button{font-size:15px;padding-inline:8px}
+ .aegean .conversation #evidence p,.aegean .conversation #pinFact{font-size:13px}
+ .aegean .conversation #pinFact{max-width:90px}
+}
+@media(max-height:530px){#nearby{bottom:63px;flex-direction:row}.aegean dialog.conversation{padding:12px 16px}}

@@ -1,20 +1,23 @@
 (function(){
 "use strict";
-const $=id=>document.getElementById(id),{sites,seals,build,blocked,camera,animate,route}=Troy;
-const land=build(),canvas=$("scene"),ctx=canvas.getContext("2d",{alpha:false}),dialog=$("panel"),body=$("body");
+const $=id=>document.getElementById(id),{build,blocked,camera,animate,route}=Troy;
+const town=window.AegeanTown,sites=town?town.sites:Troy.sites,seals=town?[]:Troy.seals;
+const land=build(town),canvas=$("scene"),ctx=canvas.getContext("2d",{alpha:false}),dialog=$("panel"),body=$("body");
 const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const key="troy-dig-1",fresh=()=>({x:0,z:15,yaw:0,first:false,found:[],tokens:[],ordered:false,solved:false,notes:""});
+const key=town?"aegean-walk-1":"troy-dig-1",fresh=()=>town?town.fresh():({x:0,z:15,yaw:0,first:false,found:[],tokens:[],ordered:false,solved:false,notes:""});
 let p=fresh();
 try{
  const s=JSON.parse(sessionStorage.getItem(key));
- if(s&&[s.x,s.z,s.yaw].every(Number.isFinite)&&!blocked(s.x,s.z)&&[s.found,s.tokens].every(a=>Array.isArray(a)&&new Set(a).size===a.length&&a.every(i=>[0,1,2].includes(i))))p=s;
+ if(s&&[s.x,s.z,s.yaw].every(Number.isFinite)&&!blocked(s.x,s.z)&&(town?town.valid(s):[s.found,s.tokens].every(a=>Array.isArray(a)&&new Set(a).size===a.length&&a.every(i=>[0,1,2].includes(i)))))p=s;
 }catch{}
 function save(){try{sessionStorage.setItem(key,JSON.stringify(p))}catch{}}
-let pitch=p.first?.084:.16,render,frame,last=0,phase=0,time=0,notice=0,near=-1,path=[],goal=-1,auto=false;
+const viewPitch=()=>p.first?(town?-.064:.084):.16;
+let pitch=viewPitch(),render,frame,last=0,phase=0,time=0,notice=0,near=-1,path=[],goal=-1,auto=false;
 const keys=new Set(),stick=$("stick");
 let look=null,thumb=null,side=0,forward=0,dirty=true;
 const dist=s=>Math.hypot(s.x-p.x,s.z-p.z);
 const clamp=(x,min,max)=>Math.min(max,Math.max(min,x));
+const review=town?.play({$,p,dialog,open,save,walkTo,dist,toast,land});
 function resize(){
  const scale=Math.min(devicePixelRatio||1,1.65,Math.sqrt(860000/(innerWidth*innerHeight)));
  const w=canvas.width=Math.max(1,Math.round(innerWidth*scale)),h=canvas.height=Math.max(1,Math.round(innerHeight*scale));
@@ -31,10 +34,11 @@ function nameView(){
  $("camera").setAttribute("aria-label","Switch to "+label.toLowerCase());
 }
 function toggle(){
- p.first=!p.first;pitch=p.first?.084:.16;nameView();save();dirty=true;toast(p.first?"First person":"Third person");
+ p.first=!p.first;pitch=viewPitch();nameView();save();dirty=true;toast(p.first?"First person":"Third person");
 }
 function next(){
  if(goal>=0)return goal;
+ if(review)return review.next();
  if(p.solved)return -1;
  if(p.found.length===3)return 3;
  return [0,1,2].filter(i=>!p.found.includes(i)).sort((a,b)=>dist(sites[a])-dist(sites[b]))[0];
@@ -46,11 +50,13 @@ function release(){
  keys.clear();look=thumb=null;forward=side=0;stick.firstElementChild.style.transform="";dirty=true;
 }
 function walkTo(i){
+ if(review)review.focus(i);
  if(dialog.open)dialog.close();
  release();stopWalk();
  if(dist(sites[i])<=2.26){interact(i);return}
  path=route(p,sites[i]);goal=i;auto=!!path.length;dirty=true;
  $("action").hidden=true;
+ if(town)$("meet").hidden=true;
  if(!auto){stopWalk();toast("Step away from the wall and try again.")}
 }
 function open(title,html){
@@ -101,6 +107,7 @@ window.addEventListener("keydown",e=>{
  if(e.repeat)return;
  if(k==="e"&&auto)return;
  if(k==="c")toggle();
+ if(k==="t"&&review&&!auto&&near>=0)review.talk(near);
  if(k==="e")interact(near);
  if(k==="j"||k==="m")journal();
  if(k==="escape"||k==="p")pause();
@@ -116,7 +123,7 @@ function update(dt){
    const a=Math.atan2(x,-z)-p.yaw;
    p.yaw+=Math.atan2(Math.sin(a),Math.cos(a))*Math.min(1,dt*10);
   }else{
-   const site=sites[goal];p.yaw=Math.atan2(site.x-p.x,p.z-site.z);pitch=p.first?.45:.26;
+   const site=sites[goal];p.yaw=Math.atan2(site.x-p.x,p.z-site.z);pitch=p.first?(town?goal===12?.66:.13:.45):.26;
    stopWalk();save();
   }
  }else{
@@ -143,9 +150,12 @@ function update(dt){
 function text(node,s){if(node.textContent!==s)node.textContent=s}
 function hud(){
  const target=next(),pin=$("pin"),act=$("action");
- near=sites.findIndex(s=>dist(s)<=2.26);
+ near=sites.findIndex((s,i)=>dist(s)<=2.26&&(!review||review.active(i)));
+ if(review)review.hud(target,near,auto);
+ else{
  $("question").hidden=p.found.length>0||near!==-1||auto||dist({x:0,z:15})>3;
  text($("objective"),p.solved?"Case solved · "+p.tokens.length+"/3 crystals":p.found.length===3?"Return to the field tent":"Excavate clues · "+p.found.length+"/3");
+ }
  text($("guide").firstChild,auto?"Stop walk ":target<0?"Field notes ":"Guided walk ");
  pin.hidden=target<0||target===near;
  if(!pin.hidden){
@@ -159,12 +169,27 @@ function hud(){
   pin.style.top=clamp(d>0?y/canvas.height*innerHeight:innerHeight*.43,Math.min(154,innerHeight*.45),innerHeight*.61)+"px";
  }
  act.hidden=near===-1||auto;
- if(!act.hidden)text(act,(innerWidth>800?"E · ":"")+(near===3?"Field tent":p.found.includes(near)?"Review clue":"Excavate"));
+ if(!act.hidden)text(act,(innerWidth>800?"E · ":"")+(review?review.verb(near):near===3?"Field tent":p.found.includes(near)?"Review clue":"Excavate"));
 }
-let lastPaint=0;
+let lastPaint=0,portrait=null;
 function tick(now){
  requestAnimationFrame(tick);
- if(dialog.open||document.hidden)return;
+ if(document.hidden)return;
+ if(review&&dialog.open&&dialog.classList.contains("conversation")){
+  const actor=review.speaker();
+  if(portrait===actor&&!dirty&&(reduced||now-lastPaint<65))return;
+  lastPaint=now;portrait=actor;dirty=false;
+  const cam=town.portrait(actor,canvas.width/canvas.height);
+  render.paint(cam,land.mesh,animate(p,cam,phase,0,reduced?0:now/1000,p.found,p.tokens));
+  ctx.putImageData(frame,0,0);
+  return;
+ }
+ if(portrait!==null){
+  portrait=null;last=0;dirty=true;
+  const cam=camera(p,p.first,pitch);
+  render.paint(cam,land.mesh,animate(p,cam,phase,0,time,p.found,p.tokens));ctx.putImageData(frame,0,0);
+ }
+ if(dialog.open)return;
  const active=auto||keys.size||thumb!==null||look!==null;
  if(!active&&!dirty&&(reduced||now-lastPaint<85)){last=now;return}
  const dt=last?Math.min(.065,(now-last)/1000):.016;
@@ -175,6 +200,7 @@ function tick(now){
  ctx.putImageData(frame,0,0);hud();dirty=!!moving;
 }
 function interact(i){
+ if(review)return review.visit(i);
  if(i<0){toast("Follow the gold diamond or choose Guided walk.");return}
  if(i===3){
   if(p.solved)return finish();
@@ -185,11 +211,13 @@ function interact(i){
  dig(i);
 }
 function pause(){
+ if(review)return review.pause();
  open("The King’s Gold",`<p>Could the gold found at Troy have belonged to King Priam? Visit three red flags, uncover the clues and take them to the tent.</p>
  <p class="small">Use WASD to move, Shift to run and drag to look. The arrow keys walk and turn. R and F look up and down. Press E to inspect, C to switch camera and J for your journal. On touchscreens use the pad and drag the scene.</p>
  <p class="small">Guided walk follows a route for you. Move to take over. Find three blue crystals to unlock a jacket.</p>
  <div class="row"><button id="resume">Resume</button><button class="plain" id="restart">Start over</button></div>
  <p class="small">A fictional dig based on your Troy case file. The site layout, scale and crystals are part of the game. Progress stays in this tab when storage is available.</p>
+ <p><a href="greece-walk.html#l2">Walk through Ancient Greece →</a></p>
  <a href="index.html#greece-l2">Back to the atlas</a>`);
  $("resume").onclick=()=>dialog.close();
  $("restart").onclick=()=>{
@@ -198,6 +226,7 @@ function pause(){
  };
 }
 function journal(){
+ if(review)return review.journal();
  open("Field journal",`<p>Was the gold really King Priam’s? Find all three clues and test their dates at the tent.</p>
  <canvas id="map" width="750" height="350" aria-label="Site map. A red arrow shows your position and direction."></canvas>
  `+sites.map((s,i)=>`<div class="line"><div><b>${i+1} · ${s.name}</b><small>${p.found.includes(i)?s.object+" · "+s.date:i===3?p.solved?"Solved":p.found.length<3?"Needs three clues":"Ready":"Unexplored"}</small>
@@ -362,6 +391,7 @@ function finish(){
   <textarea id="notes" rows="3" maxlength="3000"></textarea>
   <div class="row"><button id="download">Download report</button><button class="plain" id="more">Explore more</button></div>
   <p class="small">Download before closing this tab. Your work stays on this device.</p>
+  <p><a href="greece-walk.html#l2">Visit the Troy archive in the Greece world →</a></p>
   <a href="greece-troy-casefile.html">Investigate the photograph and witness account →</a>`);
  $("notes").value=p.notes;
  $("notes").oninput=()=>{p.notes=$("notes").value;save()};
