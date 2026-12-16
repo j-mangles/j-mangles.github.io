@@ -643,6 +643,74 @@ async function checkFieldActivities(page){
  assert.equal(await el("#rule-1").inputValue(),"");
  await page.setViewportSize(initial);
 }
+async function checkTroyGame(page,phone=false){
+ const old=page.viewportSize(),width=old.width;
+ if(!phone)await page.setViewportSize({width:1280,height:900});
+ const at=selector=>page.locator(selector).first(),click=selector=>at(selector).click();
+ await goto(page,"/social-studies/","#lab-menu summary");
+ await click("#lab-menu summary");await click('#lab-menu a[href="troy.html"]');
+ await at("#pin[style]").waitFor();
+ await page.evaluate(()=>document.fonts.ready);
+ await checkNoHorizontalOverflow(page,"Troy game");
+ await capture(page,"troy-view-"+width);
+ const frame=()=>at("#scene").evaluate(el=>el.toDataURL().slice(-8000));
+ const before=await frame();
+ if(phone)await at("#camera").tap();
+ else await page.keyboard.press("c");
+ await at('#camera[aria-label="Switch to third person"]').waitFor();
+ await page.waitForFunction(()=>document.querySelector("#scene").width>1);
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+ assert.notEqual(await frame(),before);
+ await capture(page,"troy-first-"+width);
+ await click("#camera");
+ if(phone){
+  await at("#stick").waitFor();
+  const box=await at("#stick").boundingBox();
+  await page.touchscreen.tap(box.x+box.width/2,box.y+10);
+ }else{
+  await page.keyboard.down("w");await page.waitForTimeout(240);await page.keyboard.up("w");
+  const pos=await page.evaluate(()=>JSON.parse(sessionStorage.getItem("troy-dig-1")));
+  assert.ok(pos.z<15);
+ }
+ await click("#journal");await capture(page,"troy-map-"+width);
+ await click('[data-go="0"]');
+ for(let i=0;i<(phone?1:3);i++){
+  await at("#action:not([hidden])").waitFor({timeout:25000});
+  if(phone)await at("#action").tap();else await page.keyboard.press("e");
+  await at("#brush").waitFor();
+  if(!i&&!phone){
+   const rect=await at("#dirt").boundingBox();
+   await page.mouse.move(rect.x+8,rect.y+rect.height/2);await page.mouse.down();
+   await page.mouse.move(rect.x+rect.width-8,rect.y+rect.height/2,{steps:14});await page.mouse.up();
+   assert.ok(await at("#amount").evaluate(el=>el.value>0&&el.value<100));
+   await capture(page,"troy-brush-"+width);
+  }
+  for(let k=0;k<4&&await at("#collect").isDisabled();k++)await click("#brush");
+  await capture(page,"troy-find-"+width+"-"+i);await click("#collect");
+  if(i===0){
+   await click("#continue");await page.reload();
+   await page.waitForFunction(()=>document.querySelector("#objective")?.textContent.includes("1/3"));
+   if(phone){await click("#pause");await click("#resume");return}
+   await click("#guide");
+  }else await click("#next");
+ }
+ await at("#action:not([hidden])").waitFor({timeout:25000});await click("#action");
+ for(const i of [0,2,1])await click('[data-layer="'+i+'"]');
+ await click("#check");assert.match(await at("#result").innerText(),/BCE/);
+ await click('[data-layer="0"]');await click('[data-layer="1"]');
+ await click('[data-layer="0"]');await click('[data-layer="1"]');
+ await click("#check");await click('[data-label="0"]');
+ assert.match(await at("#result").innerText(),/fire/);
+ await click('[data-label="1"]');await at("#notes").fill("The layers and the dates disagree with the claim.");
+ await capture(page,"troy-solved-"+width);
+ const [file]=await Promise.all([page.waitForEvent("download"),click("#download")]);
+ assert.match(fs.readFileSync(await file.path(),"utf8"),/layers and the dates disagree/);
+ await click("#more");await click("#pause");
+ page.once("dialog",d=>d.accept());await click("#restart");
+ await page.waitForFunction(()=>document.querySelector("#objective").textContent.includes("0/3"));
+ await page.setViewportSize(old);
+}
+
 async function capture(page,label){
  await page.screenshot({path:path.join(artifacts,label+".png"),fullPage:true,animations:"disabled"});
 }
@@ -1305,6 +1373,8 @@ async function settlement(page,width){
   page=await browser.newPage({viewport:{width:1280,height:800},deviceScaleFactor:1,reducedMotion:"reduce"});
   const jsErrors=[];
   page.on("pageerror",err=>jsErrors.push({url:page.url(),message:err.message}));
+  stage="Troy game";
+  await checkTroyGame(page);
   stage="Social Studies lab hand-ins";
   await require("./social_studies_lab_handins.cjs")(page,origin);
   await checkAtlasHeader(page);
@@ -1850,6 +1920,8 @@ async function settlement(page,width){
   await goto(phone,"/",".home-tiles .home-tile");
   await checkNoHorizontalOverflow(phone,"Homepage mobile");
   await capture(phone,"home-mobile");
+  stage="Troy game on phones";
+  await checkTroyGame(phone,true);
   stage="Social Studies lab hand-ins on phones";
   await require("./social_studies_lab_handins.cjs")(phone,origin);
   stage="illustrated directory and smartboard reveals on mobile";
