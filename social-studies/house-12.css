@@ -1,0 +1,103 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,figure,dl,dd,ol{margin:0}
+html{scrollbar-color:var(--label) var(--paper)}
+::selection{background:var(--gilt);color:var(--room)}
+.wrap{width:min(1190px,93%);margin:auto}
+header .wrap,.bar,.title,footer{
+  display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px
+}
+header .wrap{padding-top:13px}
+html[data-room] body>header a:focus-visible{outline-color:var(--gilt)}
+.title{padding:22px 0 10px;align-items:baseline}
+html[data-room] .title h1{
+  text-transform:none;font-size:clamp(2.1rem,4.3vw,3.5rem);letter-spacing:-.02em;text-wrap:balance
+}
+.title p,figcaption,.bar a,#location,#message,#result{
+  color:var(--muted);font:500 .92rem/1.4 var(--f-label)
+}
+html[data-room] .intro{max-width:85ch;color:var(--ink);margin:0 0 20px}
+.work,#report{
+  display:grid;grid-template-columns:minmax(0,1.68fr) minmax(342px,1fr);align-items:start;
+  border-top:2px solid var(--ink);gap:clamp(24px,3.2vw,48px);padding:20px 0 24px
+}
+.bar a{color:var(--label);font-weight:600;text-underline-offset:4px}
+#instructions{margin:9px 0 12px;scroll-margin:12px}
+#grid{
+  display:grid;grid-template-columns:repeat(3,1fr);border:3px solid var(--room);
+  background:var(--land);position:relative
+}
+button,select{cursor:pointer}
+html[data-room] #grid button,#sample{
+  position:relative;padding:0;min-width:0;aspect-ratio:1;
+  background:var(--land) url("img/house-12.webp") var(--position) / 300% 200% no-repeat
+}
+html[data-room] #grid button{
+  border:0;display:block;width:100%;touch-action:none;cursor:crosshair;
+  outline:1px dashed var(--sheet);outline-offset:-1px;isolation:isolate
+}
+html[data-room] #grid button.open{cursor:pointer;touch-action:manipulation}
+#grid canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#grid button span{
+  display:grid;place-items:center;position:absolute;top:7px;left:7px;
+  padding:4px 9px;background:var(--room);color:var(--room-ink);
+  font:600 .94rem/1.25 var(--f-label);border:1px solid var(--room-ink)
+}
+#grid button.filed span{background:var(--good);color:white}
+#grid button.filed span::after{content:"";width:8px;height:4px;border:solid white;border-width:0 0 2px 2px;transform:rotate(-45deg);margin-left:6px;margin-bottom:3px}
+#grid button.filed span{display:flex}
+html[data-room] #grid button:is(:hover,:focus-visible,[aria-pressed=true]){
+  outline:4px solid var(--gilt);outline-offset:-4px;z-index:1
+}
+html[data-room] #grid button:focus-visible{outline:5px solid white}
+#grid button[aria-pressed=true] span{background:var(--gilt);color:var(--room);border-color:var(--room)}
+#grid button[aria-pressed=true] span::after{border-color:var(--room)}
+figcaption{margin-top:10px;font-size:.84rem}
+#desk,#book,#report,#object{scroll-margin:16px}
+#start dl{margin:16px 0 20px}
+dt{font:600 1.05rem/1.35 var(--f-label);padding-top:14px;border-top:1px solid var(--rule)}
+dd{margin:4px 0 14px}
+.item{display:grid;grid-template-columns:minmax(86px,31%) 1fr;gap:16px;align-items:center;margin-bottom:16px}
+#sample{border:1px solid var(--coast)}
+#location{margin-top:5px}
+html[data-room] #desk h3,html[data-room] #report h3{font-size:1.48rem;margin:16px 0 7px}
+#options{display:grid;gap:9px;margin-top:16px}
+html[data-room] #options button{line-height:1.4;letter-spacing:0;text-align:left;font-size:1rem}
+html[data-room] .secondary:hover{background:var(--gilt);color:var(--room)}
+#feedback,#message,#result,#predict p,#report p{margin:10px 0}
+#feedback{color:var(--bad)}
+#fact{font-weight:600}
+#logged label,#desk form label,#case label{display:block;font-weight:600;font-size:1rem;line-height:1.35;margin:15px 0 7px}
+html[data-room] :is(select,textarea){
+  padding:10px;min-height:44px;width:100%;display:block;resize:vertical;line-height:1.45;caret-color:var(--label)
+}
+html[data-room] textarea::placeholder{color:var(--muted)}
+form button,#next{margin-top:16px}
+.notebook{padding:20px 0;border-top:2px solid var(--ink)}
+#empty,#early{margin:10px 0}
+#entries{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 36px;padding:0}
+#entries li{padding:14px 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+html[data-room] #entries button{
+  background:transparent;color:var(--label);border:0;padding:4px 0;text-align:left;
+  text-transform:none;letter-spacing:0;font-size:1.06rem;text-decoration:underline;text-underline-offset:4px
+}
+#entries button:hover{text-decoration-thickness:2px}
+#entries li p{margin-top:4px;white-space:pre-wrap}
+#entries li p:empty{display:none}
+#report{grid-template-columns:1fr 1fr}
+footer{padding:18px 0 25px}
+@media(max-width:850px){
+  .wrap{width:min(660px,92%)}
+  .work,#report{grid-template-columns:1fr;gap:20px}
+  .item{grid-template-columns:min(32%,125px) 1fr}
+  .title{gap:6px;padding-top:16px}
+}
+@media(max-width:560px){
+  html[data-room] body>header a{font-size:.72rem;letter-spacing:.02em}
+  .work{padding-top:15px}
+  #entries{grid-template-columns:1fr}
+  .bar{gap:6px}
+  .bar a,figcaption{font-size:.82rem}
+  #grid button span{font-size:.78rem;top:4px;left:4px;padding:2px 5px}
+  html[data-room] .work h2{font-size:1.55rem}
+}

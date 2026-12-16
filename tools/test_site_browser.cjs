@@ -170,6 +170,81 @@ async function checkEgyptPortrait(page){
  assert.equal((await centre())[3],0,"New artists should have a blank grid");
  await page.setViewportSize(viewport);
 }
+async function checkHouse12(page){
+ const viewport=page.viewportSize();
+ const width=viewport.width;
+ if(width===1280)await page.setViewportSize({width,height:900});
+ await goto(page,"/social-studies/","#lab-menu summary");
+ await page.locator("#lab-menu summary").click();
+ await page.locator('#lab-menu a[href="house-12.html"]').click();
+ const cells=page.locator("#grid button"),options=page.locator("#options button");
+ await cells.last().waitFor();
+ await page.waitForLoadState("load");
+ await page.evaluate(()=>document.fonts.ready);
+ assert.equal(await cells.count(),6);
+ assert.equal(await page.locator("#report").isVisible(),false);
+ await checkNoHorizontalOverflow(page,"House 12 grid");
+ await capture(page,"house-12-site-"+width);
+ if(width===390){
+  await cells.first().tap();
+ }else{
+  const box=await cells.first().boundingBox();
+  for(const fraction of [.4,.6]){
+   await page.mouse.move(box.x+.18*box.width,box.y+fraction*box.height);
+   await page.mouse.down();
+   await page.mouse.move(box.x+.82*box.width,box.y+fraction*box.height,{steps:8});
+   await page.mouse.up();
+  }
+ }
+ assert.match(await page.locator("#object").innerText(),/Storage jar/);
+ await options.first().click();
+ assert.match(await page.locator("#feedback").innerText(),/interpretation/);
+ assert.equal(await page.locator("#entries li").count(),0);
+ await options.last().click();
+ await page.locator("#note-A1").fill("Grain could also be wages.");
+ await cells.nth(1).press("Enter");
+ await options.first().click();
+ await cells.nth(2).click();
+ await options.last().click();
+ await page.locator("#next").click();
+ await page.locator("#first").selectOption({index:2});
+ await page.locator("#clue").selectOption("B1");
+ await page.locator("#prediction button").click();
+ await page.reload();
+ assert.match(await page.locator("#early").innerText(),/scribe/);
+ assert.match(await page.locator("#entries").innerText(),/Grain could also be wages/);
+ assert.equal(await page.locator("#grid .filed").count(),3);
+ assert.equal(await page.locator("#report").isVisible(),false);
+ for(const i of [3,4,5]){
+  await cells.nth(i).click();
+  await options.nth(i===5 ? 1 : 0).click();
+ }
+ await page.locator("#next").click();
+ assert.equal(await page.locator("#entries li").count(),6);
+ assert.match(await page.locator("#report").innerText(),/loose soil/);
+ await page.locator("#final").selectOption({index:3});
+ await page.locator("#reason").fill("A1 and A1");
+ await page.locator("#alternative").fill("A scribe could have kept the record. I would look for a signed list.");
+ const submit=page.locator("#case button");
+ await submit.click();
+ assert.match(await page.locator("#result").innerText(),/two different/);
+ await page.locator("#reason").fill("A1 could be grain pay. C2 links the grain to painters. The new evidence changed my mind.");
+ await page.reload();
+ await checkNoHorizontalOverflow(page,"House 12 report");
+ await capture(page,"house-12-report-"+width);
+ const [file]=await Promise.all([page.waitForEvent("download"),submit.click()]);
+ assert.equal(file.suggestedFilename(),"house-12-report.txt");
+ const report=fs.readFileSync(await file.path(),"utf8");
+ for(const phrase of ["First theory","Wooden palette","Grain could also be wages.","Fish bones","Limestone flake","Loose beads","Pottery fragment","A family of skilled workers","changed my mind","signed list"])assert.ok(report.includes(phrase),phrase);
+ page.once("dialog",dialog=>dialog.accept());
+ await page.locator("#reset").click();
+ await page.goto(origin+"/social-studies/#egypt-l7");
+ await page.locator('#sheet a[href="house-12.html"]').click();
+ await cells.last().waitFor();
+ assert.equal(await page.locator("#grid .open").count(),0);
+ assert.equal(await page.locator("#reason").inputValue(),"");
+ await page.setViewportSize(viewport);
+}
 async function capture(page,label){
  await page.screenshot({path:path.join(artifacts,label+".png"),fullPage:true,animations:"disabled"});
 }
@@ -839,6 +914,8 @@ async function settlement(page,width){
   await checkNileSettlement(page);
   stage="Egyptian portrait studio";
   await checkEgyptPortrait(page);
+  stage="Egyptian household excavation";
+  await checkHouse12(page);
   stage="homepage";
   await goto(page,"/",".home-tiles .home-tile");
   assert.equal(await page.locator(".home-tile").count(),5,"Homepage should have five course cards");
@@ -1357,6 +1434,8 @@ async function settlement(page,width){
   await checkNileSettlement(phone);
   stage="Egyptian portrait studio on phones";
   await checkEgyptPortrait(phone);
+  stage="Egyptian household excavation";
+  await checkHouse12(phone);
   phone.on("pageerror",err=>jsErrors.push({url:phone.url(),message:err.message}));
   await goto(phone,"/",".home-tiles .home-tile");
   await checkNoHorizontalOverflow(phone,"Homepage mobile");

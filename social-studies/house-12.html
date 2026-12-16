@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-CA" data-room="egypt" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101B33">
+<title>Who lived in House 12? · Grade 8 Social Studies</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="rooms.css">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="house-12.css">
+<script defer src="lab-draft.js"></script>
+<script defer src="lab-text-file.js"></script>
+<script defer src="house-12.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="./#egypt">← Social Studies Atlas</a>
+    <a href="./#egypt-l7">Rich and Poor in Egypt</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="title">
+    <h1>Who lived in House 12?</h1>
+    <p>Ancient Egypt · Lesson 7 · 30–40 min</p>
+  </div>
+  <p class="intro">Your team has uncovered a small mudbrick house near Thebes. Its walls are still standing, but the people are gone. What did they do for a living?</p>
+  <div class="work">
+    <figure>
+      <div class="bar">
+        <h2>Excavation grid</h2>
+        <a id="count" href="#book">Field book · 0 of 6</a>
+      </div>
+      <p id="instructions">Brush away the sand by dragging, or tap a square to uncover it.</p>
+      <div id="grid" role="group" aria-label="Six excavation squares" aria-describedby="instructions"></div>
+      <figcaption>Fictional site, New Kingdom Egypt. The illustrated finds and field reports were created for this investigation.</figcaption>
+    </figure>
+    <div id="desk">
+      <div id="start">
+        <h2>Three possibilities</h2>
+        <dl>
+          <dt>A farming family</dt>
+          <dd>Farmers grew wheat and barley. They paid part of their harvest in taxes.</dd>
+          <dt>A scribe’s household</dt>
+          <dd>Scribes counted harvests, recorded taxes and wrote letters for other people.</dd>
+          <dt>A family of skilled workers</dt>
+          <dd>Builders and painters could receive grain as pay. Some workers in the tomb builders’ village could write.</dd>
+        </dl>
+        <p>Start anywhere. Record three finds before you make your first prediction.</p>
+      </div>
+      <div id="find" hidden>
+        <div class="item">
+          <div id="sample" role="img"></div>
+          <div>
+            <h2 id="object" tabindex="-1"></h2>
+            <p id="location"></p>
+          </div>
+        </div>
+        <div id="identify">
+          <h3 id="question">Which detail can you observe directly?</h3>
+          <div id="options" role="group" aria-labelledby="question"></div>
+          <p id="feedback" role="status"></p>
+        </div>
+        <div id="logged" hidden>
+          <p id="fact"></p>
+          <h3>What could it mean?</h3>
+          <p id="context"></p>
+          <label id="note-label">My field note (optional)</label>
+          <div id="notes"></div>
+          <button id="next">Explore another square</button>
+        </div>
+      </div>
+      <div id="predict" hidden>
+        <h2>Make your first call</h2>
+        <p>You’ve recorded three finds. Which household fits best so far? Choose one clue that led you there.</p>
+        <form id="prediction">
+          <label for="first">My first theory</label>
+          <select id="first" required></select>
+          <label for="clue">The find that convinced me</label>
+          <select id="clue" required></select>
+          <button type="submit">Record my theory</button>
+        </form>
+      </div>
+      <p id="message" role="status"></p>
+    </div>
+  </div>
+  <div class="notebook" id="book">
+    <div class="bar">
+      <h2>Field book</h2>
+      <a href="#instructions">Back to the grid ↑</a>
+    </div>
+    <p id="empty">Record an observation at each square. Your finds and notes will appear here.</p>
+    <p id="early" hidden></p>
+    <ol id="entries"></ol>
+  </div>
+  <div id="report" hidden>
+    <div>
+      <h2 tabindex="-1" id="update-title">New evidence from the dig</h2>
+      <p>The team has finished checking the soil layers and cleaning the pottery. Reconsider your first theory using both updates and your <a href="#book">field book</a>.</p>
+      <h3>C1 · Check the layer</h3>
+      <p>The beads lay in loose soil above a collapsed wall. The other five finds rested on the house floor. Someone could have dropped the beads after the family left.</p>
+      <h3>C2 · Turn the fragment over</h3>
+      <p>A note on the back records a grain delivery to a crew of tomb painters. The name of the person who wrote it is missing.</p>
+      <p>Who might have kept that record? Think about the person who counted the grain and the workers who received it.</p>
+    </div>
+    <form id="case">
+      <h2>Your final report</h2>
+      <label for="final">Which household fits the evidence best now?</label>
+      <select id="final" required></select>
+      <label for="reason">Use at least two square codes to defend your choice. How did the new evidence change or strengthen your theory?</label>
+      <textarea id="reason" rows="5" required placeholder="In A1, I found…"></textarea>
+      <label for="alternative">What other explanation still fits? Name one find that could help you tell the two apart.</label>
+      <textarea id="alternative" rows="3" required></textarea>
+      <button type="submit">Download my report</button>
+      <p id="result" role="status"></p>
+    </form>
+  </div>
+  <footer>
+    <span>Drafts stay in this tab. Download the text file to hand in your work.</span>
+    <button class="secondary" id="reset">Start a new dig</button>
+  </footer>
+  <input type="hidden" id="record">
+</main>
+</body>
+</html>
