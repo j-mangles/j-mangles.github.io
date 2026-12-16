@@ -541,7 +541,8 @@ async function checkFieldActivities(page){
  }
  await goto(page,"/science/#earth/e11-quakes/eq-case","#eq-test");
  await click("#eq-ring1");
- await select("#eq-x","5");await select("#eq-y","7");
+ await select("#eq-x",{label:"F"});await select("#eq-y",{label:"8"});
+ assert.match(await el("#eq-guide").innerText(),/F8/);
  await click("#eq-test");
  assert.match(await el("#eq-guide").innerText(),/all three station/);
  await click("#eq-ring2");await click("#eq-test");
