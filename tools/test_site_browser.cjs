@@ -245,6 +245,147 @@ async function checkHouse12(page){
  assert.equal(await page.locator("#reason").inputValue(),"");
  await page.setViewportSize(viewport);
 }
+async function checkEgyptWorkbooks(page){
+ const viewport=page.viewportSize(),width=viewport.width;
+ if(width===1280)await page.setViewportSize({width,height:900});
+ const el=s=>page.locator(s);
+ const click=s=>el(s).click();
+ const fill=(s,v)=>el(s).fill(v);
+ const select=(s,n)=>el(s).selectOption({index:n});
+ async function open(file){
+  await goto(page,"/social-studies/","#lab-menu summary");
+  await click("#lab-menu summary");
+  await click('#lab-menu a[href="'+file+'"]');
+  await el("#download").waitFor();
+  await page.waitForLoadState("load");
+  await page.evaluate(()=>document.fonts.ready);
+ }
+ async function shot(name){
+  await checkNoHorizontalOverflow(page,name);
+  await capture(page,"improved-"+name+"-"+width);
+ }
+ async function download(name,phrases){
+  const [file]=await Promise.all([page.waitForEvent("download"),click("#download")]);
+  assert.equal(file.suggestedFilename(),name+".txt");
+  const report=fs.readFileSync(await file.path(),"utf8");
+  for(const phrase of phrases)assert.ok(report.includes(phrase),phrase);
+ }
+ async function reset(){
+  page.once("dialog",dialog=>dialog.accept());
+  await Promise.all([page.waitForEvent("load"),click("#clear")]);
+  assert.equal(await el("input:checked").count(),0);
+  assert.match(await el("#status").innerText(),/0 of 4/);
+ }
+ await open("egypt-pharaoh-report-cards.html");
+ await shot("cards");
+ assert.ok(await el("#review-evidence").isDisabled());
+ const notes=["Her ships brought incense trees.","He built a new capital.","He signed a treaty.","She learned Egyptian."];
+ for(let i=0;i<4;i++){
+  assert.ok(await el("#ruler-info img").evaluate(async img=>{await img.decode();return img.naturalWidth>500}));
+  for(let j=0;j<4;j++)await click("#g"+i+"-"+j+"-"+(j===1?4:j));
+  await click("#review-evidence");
+  assert.ok(await el("#evidence").isVisible());
+  await fill("#best-"+i,notes[i]);
+  if(i===0) {
+   await page.reload();
+   assert.ok(await el("#g0-1-4").isChecked());
+   assert.equal(await el("#best-0").inputValue(),notes[0]);
+   await download("pharaoh-report-cards-draft",[notes[0],"Defence ?","unfinished"]);
+  }
+  await click("#next-ruler");
+ }
+ await click("#spin0-0");
+ await el("#spin-questions button").first().click();
+ assert.match(await el("#spin-questions .feedback").first().innerText(),/reason/);
+ const why=["The king wanted credit.","The long delay casts doubt on revenge.","Known to have leaves room for uncertainty."];
+ for(let i=0;i<3;i++){
+  await click("#spin"+i+"-"+(i===2?0:1));
+  await fill("#why-"+i,why[i]);
+  await el("#spin-questions button").nth(i).click();
+  assert.match(await el("#spin-questions .feedback").nth(i).innerText(),/matches/);
+ }
+ await fill("#both","Both sides give different details.");
+ await click("[data-go=case]:visible");
+ assert.equal(await el("#comparison dd").count(),16);
+ assert.match(await el("#comparison").innerText(),/incense trees/);
+ await fill("#highest","Her trade changed my mind.");
+ await fill("#gap","I would look for army records.");
+ await select("#case-options",2);
+ await fill("#case-text","His new capital was abandoned and the temples reopened.");
+ await shot("comparison");
+ await click("[data-go=voice]");
+ await select("#voice",1);
+ for(const [i,line] of ["I sent ships to Punt.","I had a temple built.","I deserve to be remembered.","Look at my monuments."].entries()){
+  await fill("#line-"+(i+1),line);
+  if(i<3)await select("#kind-"+(i+1),i<2?1:2);
+ }
+ await fill("#distinction","A wish is different from an event.");
+ await page.reload();
+ await shot("voice");
+ await download("pharaoh-report-cards",[...notes,...why,"army records","new capital","[Fact] I sent","[Opinion] I deserve","A wish"]);
+ await reset();
+ assert.equal(await el("#best-0").inputValue(),"");
+ await open("egypt-trade-desk.html");
+ await shot("trade");
+ await click("[data-trade-task]");
+ await el('[data-map-partner="0"]').press("Enter");
+ await click("[data-trade-task]");
+ await click("[data-partner-choice='4']");
+ const plans=[["cedar",1,1],["bronze",2,2],["incense",4,3],["lapis",3,6]];
+ for(const [name,p,r] of plans){
+  await select("#"+name+"-partner",p);
+  await select("#"+name+"-route",r);
+  await fill("#"+name+"-return","Grain");
+ }
+ for(const id of ["cedar","incense","lapis"])await click("#priority-"+id);
+ assert.equal(await el("[data-priority]:checked").count(),2);
+ assert.match(await el("#dispatch").innerText(),/Uncheck one/);
+ await fill("#mission-reason","The temple needs both.");
+ await click("[data-check-mission]");
+ assert.match(await el("[data-mission-feedback]").innerText(),/other traders/);
+ await fill("#trade-reason","The stone passed through Mesopotamia.");
+ await click("[data-check-mission]");
+ assert.match(await el("[data-mission-feedback]").innerText(),/ready/);
+ await page.reload();
+ assert.equal(await el("[data-priority]:checked").count(),2);
+ assert.match(await el("[data-order]").innerText(),/Request 2 of 5/);
+ assert.match(await el("[data-order]").innerText(),/That fits/);
+ await click("#mission-panel [data-go=punt]");
+ for(const [n,id] of ["a","b","c"].entries())await select("#clue-"+id,n+1);
+ await select("#punt-confidence",1);
+ await click("[data-check-punt]");
+ assert.match(await el("[data-punt-feedback]").innerText(),/pinpoint/);
+ await select("#punt-confidence",2);
+ await fill("#punt-reason","The baboons give us a region.");
+ await click("[data-check-punt]");
+ assert.equal(await el("#punt-panel .feedback.good").count(),4);
+ await click("[data-go=wreck]:visible");
+ await select("#place-copper",1);
+ await click("[data-check-cargo]");
+ assert.match(await el("#hint-copper").innerText(),/island/);
+ for(const [id,n,use] of [["copper",3,"Bronze"],["ebony",4,"Furniture"],["pottery",1,"Carrying oil"],["scarab",2,"Jewellery"]]){
+  await select("#place-"+id,n);
+  await fill("#use-"+id,use);
+ }
+ await click("[data-check-cargo]");
+ assert.match(await el("[data-cargo-feedback]").innerText(),/4 of 4/);
+ assert.match(await el("#hint-scarab").innerText(),/owned the ship/);
+ await shot("wreck");
+ await fill("#cargo","The cargo links distant places.");
+ await fill("#compare","A king could ask for gold without receiving it.");
+ await page.reload();
+ assert.equal(await el("#use-pottery").inputValue(),"Carrying oil");
+ await click("[data-go=ideas]");
+ await select("#innovation",2);
+ await fill("#reasons","My alarm and the school timetable.");
+ await fill("#rival","The calendar tells me which day.");
+ await fill("#borrowed","They kept using horses.");
+ await download("royal-trade-desk",["Cedar · Send now","Lapis · Waiting","passed through Mesopotamia","baboons","Carrying oil","Royal link — Egypt","without receiving","school timetable","calendar","horses"]);
+ await reset();
+ assert.equal(await el("#compare").inputValue(),"");
+ assert.match(await el("[data-order]").innerText(),/find a supplier/);
+ await page.setViewportSize(viewport);
+}
 async function capture(page,label){
  await page.screenshot({path:path.join(artifacts,label+".png"),fullPage:true,animations:"disabled"});
 }
@@ -916,6 +1057,8 @@ async function settlement(page,width){
   await checkEgyptPortrait(page);
   stage="Egyptian household excavation";
   await checkHouse12(page);
+  stage="Egypt trade and pharaoh hand-ins";
+  await checkEgyptWorkbooks(page);
   stage="homepage";
   await goto(page,"/",".home-tiles .home-tile");
   assert.equal(await page.locator(".home-tile").count(),5,"Homepage should have five course cards");
@@ -1437,6 +1580,8 @@ async function settlement(page,width){
   stage="Egyptian household excavation";
   await checkHouse12(phone);
   phone.on("pageerror",err=>jsErrors.push({url:phone.url(),message:err.message}));
+  stage="Egypt trade and pharaoh hand-ins on phones";
+  await checkEgyptWorkbooks(phone);
   await goto(phone,"/",".home-tiles .home-tile");
   await checkNoHorizontalOverflow(phone,"Homepage mobile");
   await capture(phone,"home-mobile");

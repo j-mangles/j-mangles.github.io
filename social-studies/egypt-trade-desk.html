@@ -1,69 +1,266 @@
-<!doctype html><html lang="en" data-room="egypt" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Egypt Trade Desk · Lesson 8</title><style>
-:root{color-scheme:light dark;--paper:#f7f4ed;--card:#fffdf8;--ink:#20231f;--muted:#62695f;--line:#d9d6cc;--accent:#a14f32;--soft:#f2e6dc;--good:#286342;--bad:#a13b32;--focus:#145fa6}
-@media(prefers-color-scheme:dark){:root{--paper:#1c1d1a;--card:#252621;--ink:#f2efe6;--muted:#bab9ae;--line:#41423b;--accent:#efaa82;--soft:#3a2d25;--good:#8bc59b;--bad:#f1a198;--focus:#90c9ff}}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:900px;margin:auto;padding:24px 18px 56px}
-a{color:var(--accent);font-weight:700}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
-.kicker,.phase{font-size:.78rem;font-weight:850;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.15}h1{font-size:clamp(2rem,6vw,3.2rem);margin:6px 0}h2{font-size:1.5rem;margin:0 0 8px}
-.intro{max-width:68ch;color:var(--muted);margin:18px 0 22px}section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,28px);margin:18px 0;box-shadow:0 8px 24px #20180f0b}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px}
-label{display:block;font-weight:700;margin:10px 0 5px}input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px}textarea{min-height:90px;resize:vertical}
-button{font:inherit;font-weight:750;color:#fff;background:var(--accent);border:0;border-radius:9px;padding:10px 15px;cursor:pointer;margin-top:12px}.secondary{color:var(--ink);background:var(--soft);border:1px solid var(--line)}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.feedback{min-height:1.6em;font-weight:750}.good{color:var(--good)}.bad{color:var(--bad)}.muted,footer{color:var(--muted)}
-.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.tile{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:12px}.list{display:grid;gap:8px}details{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--paper)}summary{font-weight:750;cursor:pointer}
-footer{border-top:1px solid var(--line);padding-top:14px;font-size:.9rem}@media(max-width:560px){main{padding:18px 12px 40px}}
-</style><link rel="stylesheet" href="../assets/fonts.css?v=20261114a">
+<!doctype html>
+<html lang="en" data-room="egypt" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Royal Trade Desk · Egypt Lesson 8</title>
+<style>
+html[data-room] .eg-exhibit{padding:0;background:none;border:none;margin:0 0 1.5rem}
+html[data-room] .eg-work .eg-caption{max-width:58ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px}
+.grid article{border-top:1px solid var(--rule);padding:16px 0;min-width:0}
+.grid article h3{font-size:1.33rem}
+.item{display:flex;align-items:center;min-height:44px;cursor:pointer}
+#dispatch{padding:10px 0;border-block:2px solid var(--room);margin:12px 0;font:600 1rem/1.5 var(--f-label)}
+.clue{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,34%);gap:8px 18px;align-items:center}
+.clue label{margin-top:0}
+.clue .feedback{grid-column:1/-1}
+.letter{display:grid;grid-template-columns:minmax(120px,22%) 1fr;gap:20px;align-items:center}
+.letter img{display:block;width:100%;max-height:215px;object-fit:contain}
+.letter figcaption{font-size:.78rem}
+#ledger .feedback{margin-bottom:0}
+#ledger label{margin:10px 0 4px}
+html[data-room] :is(button,a):focus-visible{outline:3px solid var(--label);outline-offset:3px}
+@media(max-width:680px){.grid,.clue{grid-template-columns:minmax(0,1fr)}.letter{grid-template-columns:1fr}.letter figcaption{text-align:center}}
+@media(max-width:560px){html[data-room] .panel{padding:14px}html[data-room] .eg-work button{font-size:.86rem}}
+</style>
+<link rel="stylesheet" href="../assets/fonts.css?v=20261114a">
 <link rel="stylesheet" href="rooms.css?v=20261114a">
 <link rel="stylesheet" href="lab.css?v=20261114a">
 <link rel="stylesheet" href="egypt-evidence.css">
-</head><body><main>
-<div class="top"><div><p class="kicker">Unit 2 · Ancient Egypt · Lesson 8</p><h1>The Royal Trade Desk</h1></div><a href="index.html#egypt-l8">← Egypt atlas</a></div>
-<p class="intro">Egypt grew grain, linen, papyrus, gold, and stone—but needed materials from elsewhere. Plan two expeditions, then investigate the evidence for the Land of Punt.</p>
-<div class="eg-exhibit" data-eg-exhibit="trade"></div>
-<section aria-labelledby="mission-title"><p class="phase">01 · PLAN THE MISSION</p><h2 id="mission-title">Four orders, only two expeditions</h2>
-<p>Match each order to a likely partner and route, then choose two priorities. Trade routes were networks; explain your choice rather than treating one path as the only possible route.</p>
-<div class="grid">
-<div class="card"><h3>Cedar wood for temple doors</h3><label for="cedar-partner">Likely source or partner</label><select id="cedar-partner" data-partner><option value="">Choose</option><option>Byblos and the Levant</option><option>Cyprus and the Aegean</option><option>Mesopotamia and Hatti</option><option>Punt</option><option>Nubia</option></select><label for="cedar-route">Route idea</label><select id="cedar-route" data-route><option value="">Choose</option><option>North-east by sea</option><option>Across the sea</option><option>South by Red Sea</option><option>South up the Nile</option><option>North-east overland</option><option>A linked route through several partners</option></select><label for="cedar-return">What might Egypt offer?</label><input id="cedar-return" placeholder="Grain, linen, papyrus, gold, or another good"><label class="item"><input type="checkbox" id="priority-cedar" data-priority> Prioritize this expedition</label></div><div class="card"><h3>Tin and copper for bronze weapons</h3><label for="bronze-partner">Likely source or partner</label><select id="bronze-partner" data-partner><option value="">Choose</option><option>Byblos and the Levant</option><option>Cyprus and the Aegean</option><option>Mesopotamia and Hatti</option><option>Punt</option><option>Nubia</option></select><label for="bronze-route">Route idea</label><select id="bronze-route" data-route><option value="">Choose</option><option>North-east by sea</option><option>Across the sea</option><option>South by Red Sea</option><option>South up the Nile</option><option>North-east overland</option><option>A linked route through several partners</option></select><label for="bronze-return">What might Egypt offer?</label><input id="bronze-return" placeholder="Grain, linen, papyrus, gold, or another good"><label class="item"><input type="checkbox" id="priority-bronze" data-priority> Prioritize this expedition</label></div><div class="card"><h3>Incense for the temples</h3><label for="incense-partner">Likely source or partner</label><select id="incense-partner" data-partner><option value="">Choose</option><option>Byblos and the Levant</option><option>Cyprus and the Aegean</option><option>Mesopotamia and Hatti</option><option>Punt</option><option>Nubia</option></select><label for="incense-route">Route idea</label><select id="incense-route" data-route><option value="">Choose</option><option>North-east by sea</option><option>Across the sea</option><option>South by Red Sea</option><option>South up the Nile</option><option>North-east overland</option><option>A linked route through several partners</option></select><label for="incense-return">What might Egypt offer?</label><input id="incense-return" placeholder="Grain, linen, papyrus, gold, or another good"><label class="item"><input type="checkbox" id="priority-incense" data-priority> Prioritize this expedition</label></div><div class="card"><h3>Lapis lazuli for royal jewellery</h3><label for="lapis-partner">Likely source or partner</label><select id="lapis-partner" data-partner><option value="">Choose</option><option>Byblos and the Levant</option><option>Cyprus and the Aegean</option><option>Mesopotamia and Hatti</option><option>Punt</option><option>Nubia</option></select><label for="lapis-route">Route idea</label><select id="lapis-route" data-route><option value="">Choose</option><option>North-east by sea</option><option>Across the sea</option><option>South by Red Sea</option><option>South up the Nile</option><option>North-east overland</option><option>A linked route through several partners</option></select><label for="lapis-return">What might Egypt offer?</label><input id="lapis-return" placeholder="Grain, linen, papyrus, gold, or another good"><label class="item"><input type="checkbox" id="priority-lapis" data-priority> Prioritize this expedition</label></div>
-</div><p class="muted">Value was measured in deben, a set weight of copper. A price could be counted in deben even when the actual exchange used grain, oil, or cloth.</p>
-<label for="trade-reason">Trade notes · Explain any route through an intermediary.</label><textarea id="trade-reason" rows="2"></textarea>
-<button type="button" data-check-mission>Review my two priorities</button><p class="feedback" data-mission-feedback aria-live="polite"></p><label for="mission-reason">Why are these two the most important? What happens to the other orders?</label><textarea id="mission-reason"></textarea></section>
-<section aria-labelledby="punt-title"><p class="phase">02 · INVESTIGATE PUNT</p><h2 id="punt-title">Three clues, three kinds of evidence</h2>
-<div class="grid"><div class="card"><strong>Clue A · Written and carved records</strong><p>Egyptian texts and temple carvings say ships sailed south on the Red Sea from an Egyptian harbour.</p><label for="clue-a">Evidence type</label><select id="clue-a" data-clue><option value="">Choose</option><option value="written">Written or carved source</option><option value="objects">Physical objects or goods</option><option value="science">Scientific evidence</option></select></div>
-<div class="card"><strong>Clue B · Goods from Punt</strong><p>Expeditions brought back myrrh, incense, ebony, ivory, gold, and live baboons.</p><label for="clue-b">Evidence type</label><select id="clue-b" data-clue><option value="">Choose</option><option value="written">Written or carved source</option><option value="objects">Physical objects or goods</option><option value="science">Scientific evidence</option></select></div>
-<div class="card"><strong>Clue C · Baboon remains</strong><p>Chemical traces in mummified baboons point to the region of modern Eritrea, Ethiopia, and northwest Somalia.</p><label for="clue-c">Evidence type</label><select id="clue-c" data-clue><option value="">Choose</option><option value="written">Written or carved source</option><option value="objects">Physical objects or goods</option><option value="science">Scientific evidence</option></select></div></div>
-<label for="punt-confidence">How strong is the location claim?</label><select id="punt-confidence"><option value="">Choose</option><option>Proven exactly</option><option>Strongly supported, but not certain</option><option>Only a legend</option></select><label for="punt-reason">Which clue is strongest, and why?</label><textarea id="punt-reason"></textarea>
-<button type="button" data-check-punt>Check the evidence types</button><p class="feedback" data-punt-feedback aria-live="polite"></p></section>
-<section aria-labelledby="cargo-title"><p class="phase">03 · READ THE CARGO</p><h2 id="cargo-title">Uluburun: a shipwreck from about 1300 BCE</h2><p>Around ten tonnes of copper, tin, ebony, ivory, pottery, resin, and a scarab with Nefertiti’s name came from different places. Compare shipwreck cargo with the Amarna letters between kings.</p><label for="cargo">What does the cargo suggest about ancient connections?</label><textarea id="cargo" placeholder="Name at least two materials or places, and explain what the wreck reveals."></textarea>
-<div class="grid"><div class="card"><h3>Innovations still in use</h3><p>365-day calendar · 24-hour day · medicine · papyrus paper</p><label for="innovation">Which one matters most in your life?</label><select id="innovation"><option value="">Choose</option><option>365-day calendar</option><option>24-hour day</option><option>Medicine</option><option>Papyrus paper and the idea of paper</option></select></div><div class="card"><h3>What Egypt borrowed</h3><p>During the Second Intermediate Period, the Hyksos brought horses, chariots, and stronger bows. Egyptians kept these technologies after driving them out.</p><label for="borrowed">How can an invasion produce change as well as damage?</label><textarea id="borrowed"></textarea></div></div><button class="secondary" type="button" data-clear>Clear this page for the next student</button></section>
-<footer>Based on student-facing Unit 2 Lesson 8 Guided Notes, Royal Trade Mission assignment, The Trade Desk assignment, and class slides. Routes and mission priorities are reasoned choices; use the partner evidence to defend them. Responses stay in this page, are not submitted or saved online, and can be cleared before another student uses this device.</footer>
-</main><script src="egypt-evidence.js"></script><script>(function(){var q=function(s){return document.querySelector(s)},expected=['written','objects','science'];function out(s,t,ok){var e=q(s);e.textContent=t;e.className='feedback '+(ok?'good':'bad')}
+<link rel="stylesheet" href="egypt-workbook.css">
+</head>
+<body>
+<main>
+<div class="top"><div><h1>The Royal Trade Desk</h1><p class="kicker">Unit 2 · Ancient Egypt · Lesson 8</p></div><a href="index.html#egypt-l8">← Egypt atlas</a></div>
+<p class="lede">You’re the royal scribe. Egypt can offer grain, linen, papyrus, gold and stone. The pharaoh wants four goods from abroad, but you can send only two expeditions.</p>
+<nav class="tabs" aria-label="Activity sections">
+<button data-tab="mission">1 · Trade routes</button>
+<button data-tab="punt">2 · Find Punt</button>
+<button data-tab="wreck">3 · Shipwreck</button>
+<button data-tab="ideas">4 · Ideas</button>
+</nav>
+<section class="panel" id="mission-panel">
+<input type="hidden" id="map-state">
+<div class="eg-exhibit" id="trade-map"></div>
+<h2 id="mission-title">Four orders, only two expeditions</h2>
+<p>Plan all four routes from Egypt. Then pick the two orders you’ll fill this year.</p>
+<div class="grid" id="orders">
+<article><h3>Cedar wood for temple doors</h3>
+<label for="cedar-partner">Likely source or partner</label><select id="cedar-partner" data-partner><option value="">Choose</option><option>Byblos and the Levant</option><option>Cyprus and the Aegean</option><option>Mesopotamia and Hatti</option><option>Punt</option><option>Nubia</option></select>
+<label for="cedar-route">Route idea</label><select id="cedar-route" data-route><option value="">Choose</option><option>North-east by sea</option><option>Across the sea</option><option>South by Red Sea</option><option>South up the Nile</option><option>North-east overland</option><option>Through other traders</option></select>
+<label for="cedar-return">What might Egypt offer?</label><input id="cedar-return" placeholder="One good in return">
+<label class="item"><input type="checkbox" id="priority-cedar" data-priority> Prioritize this expedition</label>
+</article>
+<article><h3>Copper and tin for bronze</h3>
+<label for="bronze-partner">Likely source or partner</label><select id="bronze-partner" data-partner><option value="">Choose</option><option>Byblos and the Levant</option><option>Cyprus and the Aegean</option><option>Mesopotamia and Hatti</option><option>Punt</option><option>Nubia</option></select>
+<label for="bronze-route">Route idea</label><select id="bronze-route" data-route><option value="">Choose</option><option>North-east by sea</option><option>Across the sea</option><option>South by Red Sea</option><option>South up the Nile</option><option>North-east overland</option><option>Through other traders</option></select>
+<label for="bronze-return">What might Egypt offer?</label><input id="bronze-return" placeholder="One good in return">
+<label class="item"><input type="checkbox" id="priority-bronze" data-priority> Prioritize this expedition</label>
+</article>
+<article><h3>Incense for the temples</h3>
+<label for="incense-partner">Likely source or partner</label><select id="incense-partner" data-partner><option value="">Choose</option><option>Byblos and the Levant</option><option>Cyprus and the Aegean</option><option>Mesopotamia and Hatti</option><option>Punt</option><option>Nubia</option></select>
+<label for="incense-route">Route idea</label><select id="incense-route" data-route><option value="">Choose</option><option>North-east by sea</option><option>Across the sea</option><option>South by Red Sea</option><option>South up the Nile</option><option>North-east overland</option><option>Through other traders</option></select>
+<label for="incense-return">What might Egypt offer?</label><input id="incense-return" placeholder="One good in return">
+<label class="item"><input type="checkbox" id="priority-incense" data-priority> Prioritize this expedition</label>
+</article>
+<article><h3>Lapis lazuli for royal jewellery</h3>
+<label for="lapis-partner">Likely source or partner</label><select id="lapis-partner" data-partner><option value="">Choose</option><option>Byblos and the Levant</option><option>Cyprus and the Aegean</option><option>Mesopotamia and Hatti</option><option>Punt</option><option>Nubia</option></select>
+<label for="lapis-route">Route idea</label><select id="lapis-route" data-route><option value="">Choose</option><option>North-east by sea</option><option>Across the sea</option><option>South by Red Sea</option><option>South up the Nile</option><option>North-east overland</option><option>Through other traders</option></select>
+<label for="lapis-return">What might Egypt offer?</label><input id="lapis-return" placeholder="One good in return">
+<label class="item"><input type="checkbox" id="priority-lapis" data-priority> Prioritize this expedition</label>
+</article>
+</div>
+<div id="dispatch" role="status"></div>
+<p class="note">A deben measured value by a weight of copper. A merchant could pay in grain, oil or cloth worth the same number of deben.</p>
+<label for="trade-reason">If you chose “Through other traders”, explain who passed the goods along.</label><textarea id="trade-reason" rows="2"></textarea>
+<label for="mission-reason">Why do your two orders come first? Explain what happens to the other two.</label><textarea id="mission-reason" rows="3"></textarea>
+<div class="actions"><button class="secondary" data-check-mission>Review my plan</button><button class="primary" data-go="punt">Find Punt</button></div>
+<p class="feedback" data-mission-feedback role="status"></p>
+</section>
+<section class="panel" id="punt-panel" hidden>
+<h2>Where was the Land of Punt?</h2>
+<p>Read each clue. Decide how we know it, then judge how precisely we can place Punt on a map.</p>
+<div id="clues"></div>
+<label for="punt-confidence">How strong is the claim that Punt lay near the southern Red Sea?</label>
+<select id="punt-confidence"><option value="">Choose</option><option>Proven exactly</option><option>Strong support for a region</option><option>Only a legend</option></select>
+<label for="punt-reason">Which clue is strongest? What does it leave uncertain?</label><textarea id="punt-reason" rows="3"></textarea>
+<div class="actions"><button class="secondary" data-check-punt>Check my clues</button><button class="primary" data-go="wreck">Explore the wreck</button></div>
+<p class="feedback" data-punt-feedback role="status"></p>
+</section>
+<section class="panel" id="wreck-panel" hidden>
+<h2>What was aboard the Uluburun ship?</h2>
+<p>A merchant ship sank off the coast of present-day Turkey around 1300 BCE. A sponge diver found it in 1982. Its cargo included blue glass, jars of resin and the four finds below.</p>
+<p class="instructions">Use your notes to connect each find to a place. Suggest a use for each item. You can revise your answers after checking the links.</p>
+<div class="grid" id="ledger"></div>
+<button data-check-cargo class="secondary">Check cargo links</button>
+<p data-cargo-feedback class="feedback" role="status"></p>
+<label for="cargo">What do two of these finds tell you about connections between places around 1300 BCE?</label>
+<textarea id="cargo" rows="3"></textarea>
+<div class="letter row">
+<figure><a href="img/amarna-letter.webp" target="_blank" rel="noopener"><img src="img/amarna-letter.webp" alt="Enlarge the clay tablet with small wedge-shaped marks in rows"></a><figcaption>Amarna letter · <a href="https://commons.wikimedia.org/wiki/File%3AAmarna_Akkadian_letter.png" target="_blank" rel="noopener">Wikimedia Commons</a> · public domain</figcaption></figure>
+<div><h3>What did the kings ask for?</h3>
+<p>Around 1350 BCE, rulers exchanged messages on clay tablets written in cuneiform. In the Amarna letters, kings described exchanges as gifts. Foreign kings often asked Egypt for more gold.</p>
+<p class="note">A request in a letter and an object found on a ship answer different questions. These letters are about 50 years older than the wreck.</p></div></div>
+<label for="compare">What can the letters tell us that the cargo can’t? What can the cargo tell us that a letter can’t?</label>
+<textarea id="compare" rows="3"></textarea>
+<div class="actions"><button class="secondary" data-go="punt">Find Punt</button><button class="primary" data-go="ideas">Follow the ideas</button></div>
+</section>
+<section class="panel" id="ideas-panel" hidden>
+<h2>Which idea matters most in your life?</h2>
+<p>Goods travelled between societies. Ideas did too.</p>
+<label for="innovation">Choose one Egyptian innovation</label>
+<select id="innovation"><option value="">Choose</option><option>365-day calendar</option><option>24-hour day</option><option>Medicine</option><option>Papyrus and paper</option></select>
+<p class="note" id="idea" role="status"></p>
+<label for="reasons">Give two examples of how your choice affects your day.</label><textarea id="reasons" rows="3"></textarea>
+<label for="rival">Which other idea might someone choose? Explain why yours matters more to you.</label><textarea id="rival" rows="3"></textarea>
+<h3 class="row">What Egypt borrowed</h3>
+<p>The Hyksos ruled northern Egypt during the Second Intermediate Period. They brought horses and chariots. Egyptians kept using them after the Hyksos lost power.</p>
+<label for="borrowed">How can an invasion bring lasting changes as well as damage?</label><textarea id="borrowed" rows="2"></textarea>
+<div class="actions"><button class="secondary" data-go="wreck">Shipwreck</button><a href="#status">Review and download ↓</a></div>
+</section>
+<footer>
+<input type="hidden" id="checked"><input type="hidden" id="stage">
+<div id="status"></div><ul id="todo"></ul>
+<div class="handoff"><button type="button" id="download">Download draft</button><button type="button" id="clear" class="secondary">Clear my work</button></div>
+<p id="saved" role="status"></p>
+<p>This tab can restore your answers after a refresh when browser storage is available. Your answers are not submitted or saved online. Download a copy before closing the tab. On a shared device, clear your work when you finish.</p>
+</footer>
+</main>
+<script src="lab-draft.js"></script>
+<script src="lab-text-file.js"></script>
+<script src="egypt-workbook.js"></script>
+<script src="egypt-evidence.js"></script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const q=s=>document.querySelector(s);
+const value=id=>$(id).value.trim();
+function out(selector,message,ok){
+ const target=q(selector);
+ target.textContent=message;
+ target.className="feedback "+(ok?"good":"bad");
+}
 const tradeOrders = {
   cedar: {name:"Cedar", partner:"Byblos and the Levant", routes:["North-east by sea","Across the sea","North-east overland"], clue:"Trace cedar along the Levantine coast near Byblos."},
-  bronze: {name:"Bronze metals", partner:"Cyprus and the Aegean", routes:["Across the sea","North-east by sea"], clue:"Look for copper from Cyprus and consider how tin could reach the same exchange."},
+  bronze: {name:"Copper and tin", partner:"Cyprus and the Aegean", routes:["Across the sea","North-east by sea"], clue:"Look for copper from Cyprus and consider how tin could reach the same exchange."},
   incense: {name:"Incense", partner:"Punt", routes:["South by Red Sea"], clue:"Follow the Red Sea expedition that brought back live incense trees."},
   lapis: {name:"Lapis", partner:"Mesopotamia and Hatti", routes:["North-east overland"], clue:"Blue stone passed through Mesopotamian trading centres on its journey west."}
 };
-q('[data-check-mission]').onclick=function(){
-  const issues=[], linked=[];
-  for(const [id,order] of Object.entries(tradeOrders)){
-    const partner=q('#'+id+'-partner').value, route=q('#'+id+'-route').value;
-    if(!partner||!route||!q('#'+id+'-return').value.trim()){
-      issues.push(order.name+' needs a partner, a route and a return good.');
-    }else if(route==='A linked route through several partners'){
-      if(partner!==order.partner) linked.push(order.name+' via '+partner+' from '+order.partner);
-    }else if(partner!==order.partner||!order.routes.includes(route)){
-      issues.push(order.name+' needs another look. '+order.clue);
-    }
-  }
-  const priorities=document.querySelectorAll('[data-priority]:checked').length;
-  if(priorities!==2) issues.push('Choose two priority expeditions. You have selected '+priorities+'.');
-  if(linked.length && !q('#trade-reason').value.trim()){
-    issues.push('Explain the proposed connections in your trade notes ('+linked.join(', ')+').');
-  }
-  const ready=issues.length===0;
-  const message=ready ? 'Your two expeditions are ready to discuss. '+(linked.length?'Use your evidence to defend the proposed connections.':'Which need would have to wait?') : issues.join(' ');
-  out('[data-mission-feedback]',message,ready);
+const orderIds=Object.keys(tradeOrders);
+const chosen=id=>$("priority-"+id).checked;
+const destinations=ids=>ids.map(id=>tradeOrders[id].name).join(", ")||"none";
+const linked=id=>value(id+"-route")==="Through other traders";
+const clues=[
+ ["a","A · The voyage","Temple inscriptions describe ships sailing south along the Red Sea from an Egyptian harbour.","written","Which record describes the direction of travel?","The inscription gives a direction, but no exact harbour in Punt."],
+ ["b","B · The cargo","Myrrh, incense, ebony, ivory, gold and live baboons came back with the expeditions.","objects","Think about the things people brought home.","Goods narrow the search. Traders could also have obtained them from somewhere else."],
+ ["c","C · The baboons","Chemical traces in mummified baboons point to a region around modern Eritrea, Ethiopia and northwestern Somalia.","science","What did researchers measure in the animals?","Chemical traces help us place the animals in a region. They don’t give us the borders of Punt."]
+];
+const finds=[
+ ["copper","About 10 tonnes of copper, plus tin","Cyprus","Use the island that supplied copper on the map.","The copper came from Cyprus. The tin travelled with it, but this clue gives no source for the tin."],
+ ["ebony","Ebony logs and ivory","Africa","Which continent includes the Nile trade routes?","The logs and ivory came from Africa. These goods alone can’t identify the exact port."],
+ ["pottery","Pottery","Greece","Look across the Aegean Sea, west of present-day Turkey.","The class cargo list traces these pots to Greece. That does not identify the crew."],
+ ["scarab","Gold scarab bearing Nefertiti’s name","Egypt","Which royal family appears on the scarab?","Her name connects this object to Egypt. It cannot prove who owned the ship or where it was going."]
+];
+const ideas=["","The year had twelve 30-day months and five extra days.","Egyptians divided daylight and night into twelve parts each.","Egyptian doctors set broken bones and treated wounds.","Egyptians exported papyrus across the Mediterranean. The English word “paper” comes from papyrus."];
+$("clues").innerHTML=clues.map(([id,title,clue])=>'<article class="clue row"><div><h3>'+title+'</h3><p>'+clue+'</p></div><div><label for="clue-'+id+'">Evidence type</label><select id="clue-'+id+'" data-clue><option value="">Choose</option><option value="written">Writing or carving</option><option value="objects">Physical goods</option><option value="science">Scientific analysis</option></select></div><p id="hint-'+id+'" class="feedback"></p></article>').join("");
+$("ledger").innerHTML=finds.map(([id,title])=>'<article><h3>'+title+'</h3><label for="place-'+id+'">'+(id==="copper"?"Source of the copper":id==="scarab"?"Link to a royal family":"Likely origin")+'</label><select id="place-'+id+'"><option value="">Choose a place</option><option>Greece</option><option>Egypt</option><option>Cyprus</option><option>Africa</option></select><label for="use-'+id+'">One possible use</label><input id="use-'+id+'"><p id="hint-'+id+'" class="feedback"></p></article>').join("");
+function missionIssues(){
+ const issues=[];
+ for(const [id,order] of Object.entries(tradeOrders)){
+   const partner=value(id+"-partner"),route=value(id+"-route");
+   if(!partner||!route||!value(id+"-return")){
+     issues.push(order.name+" needs a partner, a route and an offer.");
+   }else if(!linked(id)&&(partner!==order.partner||!order.routes.includes(route))){
+     issues.push(order.name+" needs another look. "+order.clue);
+   }
+ }
+ if(orderIds.some(linked)&&!value("trade-reason"))issues.push("Explain your route through other traders.");
+ if(orderIds.filter(chosen).length!==2)issues.push("Prioritize two orders.");
+ if(!value("mission-reason"))issues.push("Explain what goes first and what must wait.");
+ return issues;
+}
+function dispatch(warning=""){
+ $("dispatch").textContent=warning+"Send now — "+destinations(orderIds.filter(chosen))+" · Waiting — "+destinations(orderIds.filter(id=>!chosen(id)));
+}
+function missing(){
+ const gaps=[[],[],[],[]];
+ for(const [id,order] of Object.entries(tradeOrders)){
+   if(["partner","route","return"].some(item=>!value(id+"-"+item)))gaps[0].push(order.name);
+ }
+ if(orderIds.some(linked)&&!value("trade-reason"))gaps[0].push("trade notes");
+ if(orderIds.filter(chosen).length!==2)gaps[0].push("choose two");
+ if(!value("mission-reason"))gaps[0].push("priorities explanation");
+ if(clues.some(([id])=>!value("clue-"+id)))gaps[1].push("evidence types");
+ if(!value("punt-confidence")||!value("punt-reason"))gaps[1].push("location and reasoning");
+ if(finds.some(([id])=>!value("place-"+id)||!value("use-"+id)))gaps[2].push("cargo links and uses");
+ if(!value("cargo"))gaps[2].push("connections");
+ if(!value("compare"))gaps[2].push("letters and cargo");
+ if(!value("innovation")||!value("reasons"))gaps[3].push("innovation and reasons");
+ if(!value("rival"))gaps[3].push("another idea");
+ if(!value("borrowed"))gaps[3].push("Hyksos");
+ return gaps;
+}
+function report(){
+ const lines=["1 · TRADE ROUTES"];
+ for(const [id,order] of Object.entries(tradeOrders)){
+   lines.push(order.name+" · "+(chosen(id)?"Send now":"Waiting"),"Partner — "+value(id+"-partner"),"Route — "+value(id+"-route"),"Offer — "+value(id+"-return"),"");
+ }
+ if(value("trade-reason"))lines.push("Trade notes — "+value("trade-reason"));
+ lines.push("My priorities — "+value("mission-reason"),"","2 · FIND PUNT");
+ clues.forEach(([id,title])=>lines.push(title+" — "+(value("clue-"+id)?$("clue-"+id).selectedOptions[0].textContent:"—")));
+ lines.push("Location — "+value("punt-confidence"),"Strongest clue — "+value("punt-reason"),"","3 · SHIPWRECK");
+ finds.forEach(([id,title])=>lines.push(title+" · "+(id==="copper"?"Copper source":id==="scarab"?"Royal link":"Origin")+" — "+value("place-"+id),"Possible use — "+value("use-"+id),""));
+ lines.push("Connections — "+value("cargo"),"Amarna letters and cargo — "+value("compare"),"","4 · IDEAS",value("innovation"),"Two examples — "+value("reasons"),"Another idea — "+value("rival"),"What Egypt borrowed — "+value("borrowed"));
+ return lines;
+}
+const book=window.egyptWorkbook({key:"royal-trade-desk",title:"The Royal Trade Desk · Egypt Lesson 8",missing,report});
+const map=$("trade-map");
+let state={};
+try{state=JSON.parse(value("map-state")||"{}")}catch{}
+window.EgyptInteractives.trade.mount(map,state);
+for(const event of ["click","keydown"])map.addEventListener(event,()=>book.save($("map-state"),JSON.stringify(state)));
+for(const stage of ["mission","punt","wreck"]){
+ $(stage+"-panel").addEventListener("input",event=>{
+   $(stage+"-panel").querySelectorAll(".feedback").forEach(el=>el.textContent="");
+   if(!event.target.matches("[data-priority]"))return;
+   if(orderIds.filter(chosen).length>2){
+     event.target.checked=false;
+     out("[data-mission-feedback]","Only two expeditions can go. Uncheck one before choosing another.",false);
+     dispatch("Two orders already selected. Uncheck one to switch. ");
+   }else dispatch();
+ });
+}
+q("[data-check-mission]").onclick=()=>{
+ const issues=missionIssues();
+ out("[data-mission-feedback]",issues.length?issues.join(" "):"Your two expeditions are ready to discuss. Defend the routes and offers using evidence from the map.",!issues.length);
 };
-q('[data-check-punt]').onclick=function(){var vals=[].slice.call(document.querySelectorAll('[data-clue]')).map(function(x){return x.value}),ok=vals.every(function(x){return x})&&vals.join('|')===expected.join('|');out('[data-punt-feedback]',ok?'A is written/carved evidence, B is physical goods, C is scientific evidence. Together they strongly suggest a region, but historians cannot pinpoint an exact city or border.':'Sort the clues by how historians know them: inscriptions, material goods, and chemical traces.',ok)};
-document.querySelectorAll('[data-priority]').forEach(function(box){box.addEventListener('change',function(){var chosen=[].slice.call(document.querySelectorAll('[data-priority]:checked'));if(chosen.length>2){box.checked=false;out('[data-mission-feedback]','Only two expeditions are available this year. Uncheck one before choosing another.',false)}})});
-q('[data-clear]').onclick=function(){document.querySelectorAll('input,textarea').forEach(function(x){if(x.type==='checkbox')x.checked=false;else x.value=''});document.querySelectorAll('select').forEach(function(x){x.selectedIndex=0});document.querySelectorAll('.feedback').forEach(function(x){x.textContent='';x.className='feedback'});q('#cedar-partner').focus()};
-})();</script></body></html>
+q("[data-check-punt]").onclick=()=>{
+ let matches=0;
+ clues.forEach(([id,,,expected,hint,detail])=>{
+   const ok=value("clue-"+id)===expected;
+   if(ok)matches++;
+   out("#hint-"+id,ok?"Matches. "+detail:hint,ok);
+ });
+ const degree=$("punt-confidence").selectedIndex;
+ const message=["Judge how precisely you can place Punt.","Can any clue pinpoint a single harbour or border?","Several clues support the region, but an exact location remains uncertain.","What physical evidence might rule out a legend?"][degree];
+ out("[data-punt-feedback]",matches+" of 3 types match. "+message,matches===3&&degree===2);
+};
+q("[data-check-cargo]").onclick=()=>{
+ let matches=0;
+ finds.forEach(([id,,expected,hint,detail])=>{
+   const ok=value("place-"+id)===expected;
+   if(ok)matches++;
+   out("#hint-"+id,ok?detail:hint,ok);
+ });
+ out("[data-cargo-feedback]",matches+" of 4 places match. "+(matches===4?"Explain how you could use each item.":"Follow the clues beside the finds and try again."),matches===4);
+};
+$("innovation").oninput=()=>$("idea").textContent=ideas[$("innovation").selectedIndex];
+$("innovation").oninput();
+dispatch();
+book.update();
+})();
+</script>
+</body>
+</html>

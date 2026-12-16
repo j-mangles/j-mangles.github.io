@@ -3,107 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f4ed">
 <title>Pharaoh Report Cards · Egypt Lesson 10</title>
 <style>
-:root{color-scheme:light dark;--paper:#f7f4ed;--card:#fffdf8;--ink:#20231f;--muted:#62695f;--line:#d9d6cc;--accent:#844d31;--accent-soft:#f2e6dc;--good:#286342;--focus:#145fa6}
-@media(prefers-color-scheme:dark){:root{--paper:#1c1d1a;--card:#252621;--ink:#f2efe6;--muted:#bab9ae;--line:#41423b;--accent:#efaa82;--accent-soft:#3a2d25;--good:#8bc59b;--focus:#90c9ff}}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:900px;margin:auto;padding:22px 16px 54px}a{color:var(--accent);font-weight:700}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:15px;border-bottom:1px solid var(--line)}
-.kicker{margin:0;color:var(--muted);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.18}h1{font-size:clamp(2rem,6vw,3.2rem);margin:5px 0}h2{font-size:1.7rem;margin:0 0 8px}h3{font-size:1.25rem;margin:0 0 8px}
-p{margin:8px 0}.lede{max-width:70ch;color:var(--muted);margin:16px 0 20px}
-.tabs,.rulers{display:flex;gap:8px;overflow-x:auto;padding:3px 2px 12px}
-button{font:inherit;color:inherit;cursor:pointer}
-.tab,.ruler{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:9px 13px;background:var(--card);font-weight:700}
-.tab[aria-pressed=true],.ruler[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:clamp(17px,4vw,28px);box-shadow:0 8px 30px #0000000a}
-.note{color:var(--muted);font-size:.92rem}.summary{border-left:4px solid var(--accent);padding:9px 13px;background:var(--accent-soft);border-radius:6px;margin:12px 0}
-.grid{display:grid;gap:10px}
-.grade-row{display:grid;grid-template-columns:minmax(120px,1fr) auto;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-.grade-row label{font-weight:750}
-.grade-options{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.grade{min-width:46px;min-height:44px;border:1px solid var(--line);border-radius:7px;background:var(--paper);font-weight:800}
-.grade[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
-.btn,.option{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:10px 13px;min-height:46px;font-weight:750}
-.btn.primary{border-color:var(--ink);background:var(--ink);color:var(--card)}
-.btn:hover,.option:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
-.btn.primary:hover{opacity:.88;background:var(--ink)}
-.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
-.evidence{margin-top:14px;padding:13px 15px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
-.evidence strong{display:block;margin-bottom:4px}
-.question{font-weight:750;margin:12px 0 8px}
-.options{display:grid;gap:8px}
-.option{text-align:left}
-.option[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.option:disabled{cursor:default}
-.claimarea{width:100%;min-height:100px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:11px 13px;font:inherit}
-[hidden]{display:none!important}
-@media(max-width:600px){.grade-row{grid-template-columns:1fr}.grade-options{justify-content:flex-start}.grade{min-width:48px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.rulers{margin:16px 0}
+.rulers span{display:block;font-size:.82rem;font-weight:400;margin-top:3px}
+.profile{display:grid;grid-template-columns:minmax(0,36%) 1fr;gap:22px;align-items:center;margin:22px 0}
+.profile img{display:block;max-height:230px;width:100%;object-fit:contain;background:var(--room)}
+figcaption{font-size:.8rem;margin-top:5px}
+figcaption a{white-space:nowrap}
+.profile h3{margin-bottom:2px}
+.grade-row,.spin-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0;padding:8px 0;border-bottom:1px solid var(--rule)}
+.grade-row span,.spin-row span{font:600 1rem/1.35 var(--f-label)}
+.choice{display:flex;gap:6px;flex-wrap:wrap}
+.choice label{display:grid;place-items:center;position:relative;margin:0;min-width:46px;min-height:44px;padding:6px;background:var(--sheet);border:1px solid var(--coast);cursor:pointer}
+.choice input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0}
+.choice label:has(:focus-visible){outline:3px solid var(--label);outline-offset:2px}
+.choice label:has(:checked){color:var(--room-ink);background:var(--room);border-color:var(--room)}
+.choice label:hover{border-color:var(--room)}
+#evidence{line-height:1.45}
+#evidence p{padding:5px 0}
+#review-evidence{margin-top:12px}
+.spin-row{border:none;padding:0}
+.spin-row .choice label{padding:8px 16px}
+#spin-questions button{margin-top:8px}
+.matrix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.5vw,26px);margin:20px 0}
+.matrix article{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere;border-top:2px solid var(--room);padding-top:10px}
+.matrix h3{min-height:2.4em}
+.matrix dl{margin:0;font:500 .95rem/1.5 var(--f-label)}
+.matrix dl div{display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding:5px 0}
+.matrix dd{font-weight:bold;margin:0}
+.matrix p{margin:.65rem 0;font-size:1rem}
+html[data-room] .matrix button{padding:.5rem .6rem;width:100%;margin-top:auto}
+.sentence{display:grid;grid-template-columns:1fr minmax(125px,22%);align-items:center;gap:8px}
+.sentence:has([value=Fact]:checked) textarea{text-decoration:underline;text-underline-offset:3px}
+.sentence:has([value=Opinion]:checked) textarea{outline:2px dashed var(--label);outline-offset:1px}
+@media(max-width:700px){
+ .profile{grid-template-columns:1fr;gap:12px}.profile img{max-height:212px}
+ .matrix{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sentence{grid-template-columns:1fr;gap:5px}
+ .grade-row{display:grid;grid-template-columns:1fr}
+ .grade-row .choice{display:grid;grid-template-columns:repeat(5,1fr)}
+ .choice label{min-width:0}
+}
+@media(max-width:350px){.matrix{grid-template-columns:1fr}.matrix h3{min-height:0}}
 </style>
 <link rel="stylesheet" href="../assets/fonts.css?v=20261114a">
 <link rel="stylesheet" href="rooms.css?v=20261114a">
 <link rel="stylesheet" href="lab.css?v=20261114a">
+<link rel="stylesheet" href="egypt-workbook.css">
 </head>
 <body>
 <main>
-<header><div><p class="kicker">Unit 2 · Ancient Egypt · Lesson 10</p><h1>Pharaoh Report Cards</h1></div><a href="index.html">Back to the Egypt atlas</a></header>
-<p class="lede">What can one ruler actually change about a civilization? Use the four jobs of a pharaoh to make your own report cards, check the evidence behind three famous claims, and decide which changes lasted. Grades are your reasoned judgment, not an answer key.</p>
+<div class="top"><div><h1>Pharaoh Report Cards</h1><p class="kicker">Unit 2 · Ancient Egypt · Lesson 10</p></div><a href="index.html#egypt-l10">← Egypt atlas</a></div>
+<p class="lede">Who did the best job as pharaoh? Who changed Egypt the most? See if you pick the same ruler twice.</p>
 <nav class="tabs" aria-label="Activity sections">
-<button class="tab" type="button" aria-pressed="true" data-tab="cards">1 · Grade the rulers</button>
-<button class="tab" type="button" aria-pressed="false" data-tab="spin">2 · Spin check</button>
-<button class="tab" type="button" aria-pressed="false" data-tab="case">3 · Make your case</button>
+<button data-tab="cards">1 · Report cards</button>
+<button data-tab="spin">2 · Fact or spin?</button>
+<button data-tab="case">3 · Compare</button>
+<button data-tab="voice">4 · Their side</button>
 </nav>
 <section class="panel" id="cards-panel">
-<p class="kicker">Station 1 · Make a judgment</p><h2>How well did each pharaoh do the job?</h2>
-<p class="note">The four jobs are keeping order (ma’at), defending Egypt, building for the gods, and providing for the people. Choose an evidence-based rating, or mark “?” if you need more evidence. Nothing is submitted or saved online.</p>
-<div class="rulers" id="rulers" aria-label="Choose a pharaoh"></div>
-<div id="ruler-info" class="summary"></div>
-<div id="grades" class="grid"></div>
-<div class="actions"><button class="btn primary" id="review-evidence" type="button">I’ve rated all four — review the evidence</button><span class="note" id="grade-count" aria-live="polite"></span></div>
+<h2>How well did each pharaoh do the job?</h2>
+<p>Study a source, grade the ruler and record the detail that most influenced you.</p>
+<input type="hidden" id="selected">
+<div class="rulers" id="rulers" role="group" aria-label="Choose a pharaoh"></div>
+<div id="ruler-info" class="profile"></div>
+<p class="instructions"><b>A</b> Strong result · <b>B</b> Good result · <b>C</b> Mixed results · <b>D</b> Poor result · <b>?</b> Too little evidence to judge</p>
+<div id="grades"></div>
+<button class="secondary" id="review-evidence" disabled>Review evidence</button>
+<span class="note" id="grade-count" aria-live="polite"></span>
 <div id="evidence" hidden></div>
+<div id="best"></div>
+<div class="actions"><span class="counts" id="card-progress"></span><button class="primary" id="next-ruler">Next ruler</button></div>
 </section>
 <section class="panel" id="spin-panel" hidden>
-<p class="kicker">Station 2 · Read the source</p><h2>Fact or spin?</h2>
-<p>Choose a verdict, then check who benefits from telling the story that way. Try all three claims before moving on.</p>
+<h2>Who benefits from this version?</h2>
+<p>Spin is a way of telling a story to persuade people. For each claim, make your call and explain it before checking the source.</p>
 <div id="spin-questions"></div>
+<label for="both" class="row">At Kadesh, the Hittites left their own account. What might we believe if we had only Ramesses’s version?</label>
+<textarea id="both" rows="2"></textarea>
+<div class="actions"><button class="secondary" data-go="cards">Report cards</button><button class="primary" data-go="case">Compare my grades</button></div>
 </section>
 <section class="panel" id="case-panel" hidden>
-<p class="kicker">Station 3 · Explain your judgment</p><h2>Who changed Egypt the most?</h2>
-<p>Choose one pharaoh, use two specific pieces of evidence, and decide whether the change lasted. More than one answer can be defended.</p>
-<div class="options" id="case-options"></div>
-<p class="question">Your evidence-based claim</p>
-<label for="case-text">Name your pharaoh, give two pieces of evidence, and say whether the change lasted.</label>
-<textarea class="claimarea" id="case-text" placeholder="I think ___ changed Egypt most because…"></textarea>
-<div class="actions"><button class="btn primary" id="reflection" type="button">I’ve tried — show questions to check my reasoning</button><button class="btn" id="clear" type="button">Clear this tab’s work</button></div>
-<div class="evidence" id="reflection-notes" hidden>
-<strong>Check your reasoning</strong>
-<ul>
-<li>Did you distinguish what the pharaoh did from what later writers or monuments claimed?</li>
-<li>Did you explain whether the change lasted after the ruler died?</li>
-<li>Did you use two accurate details and acknowledge a limit in what the sources tell us?</li>
-<li>Could another pharaoh be a reasonable choice for a different reason?</li>
-</ul>
-<p class="note">There is no single winner. Akhenaten attempted a sweeping change that did not last; Ramesses II left many monuments and a peace treaty; Cleopatra’s defeat ended Egypt’s independence; Hatshepsut showed a woman could rule as pharaoh. Your evidence and explanation matter more than the name you choose.</p>
-</div>
+<h2>Read your report cards together</h2>
+<p>A dash means you haven’t rated that job. A question mark means you’ve decided the sources leave a gap.</p>
+<div class="matrix" id="comparison"></div>
+<label for="highest">Who earned your highest grades overall? Explain whether your first impression changed.</label>
+<textarea id="highest" rows="2"></textarea>
+<label for="gap">Pick a question mark or your least certain grade. What evidence would help you judge it?</label>
+<textarea id="gap" rows="2"></textarea>
+<h3 class="row">Who changed Egypt the most?</h3>
+<label for="case-options">Choose one pharaoh</label>
+<select id="case-options"></select>
+<label for="case-text">Use two details to defend your choice. Which changes lasted after the ruler died?</label>
+<textarea id="case-text" rows="4"></textarea>
+<details id="reflection"><summary>Check my reasoning</summary><p>Did you separate what the ruler did from what someone claimed? Could someone defend a different choice using the same evidence?</p></details>
+<div class="actions"><button class="secondary" data-go="spin">Fact or spin?</button><button class="primary" data-go="voice">Write their side</button></div>
 </section>
-<p class="note" style="margin-top:16px">Based on the student-facing Pharaoh Report Cards activity. Your ratings and writing remain in this browser tab only.</p>
+<section class="panel" id="voice-panel" hidden>
+<h2>Give a pharaoh the last word</h2>
+<p>Write four to six sentences in your ruler’s voice. Answer the people who told their story. Stay within what the sources support.</p>
+<label for="voice">I’m writing as</label>
+<select id="voice"></select>
+<div id="voice-source"></div>
+<p class="instructions">Write one sentence per line. Mark at least two facts and one opinion. Facts have an underline. Opinions have a dashed outline.</p>
+<div id="sentences"></div>
+<p class="note" id="tally" role="status"></p>
+<label for="distinction">Why does a historian need to separate a pharaoh’s opinion from a fact?</label>
+<textarea id="distinction" rows="3"></textarea>
+<div class="actions"><button class="secondary" data-go="case">Compare my grades</button><a href="#status">Review and download ↓</a></div>
+</section>
+<footer>
+<input type="hidden" id="checked"><input type="hidden" id="stage">
+<div id="status"></div><ul id="todo"></ul>
+<div class="handoff"><button type="button" id="download">Download draft</button><button type="button" id="clear" class="secondary">Clear my work</button></div>
+<p id="saved" role="status"></p>
+<p>This tab can restore your answers after a refresh when browser storage is available. Your answers are not submitted or saved online. Download a copy before closing the tab. On a shared device, clear your work when you finish.</p>
+</footer>
 </main>
+<script src="lab-draft.js"></script>
+<script src="lab-text-file.js"></script>
+<script src="egypt-workbook.js"></script>
 <script>
 (function(){
 "use strict";
 const jobs=["Order","Defence","Building","Providing"];
 const rulers=[
- {name:"Hatshepsut",dates:"1479–1458 BCE",intro:"She was regent, then ruled with full pharaonic titles for about 21 years. Her reign included trade and major building. Later rulers damaged some monuments and erased her name; political succession is one explanation, but the evidence does not reveal every motive.",evidence:[
+ {name:"Hatshepsut",dates:"1479–1458 BCE",intro:"Hatshepsut first ruled for her young stepson. She took the full titles of pharaoh, sent ships to Punt and built a temple at Deir el-Bahari. After about 21 peaceful years in power, she died. About 20 years later, people began cutting her name off monuments.",evidence:[
   "Her reign lasted about 21 years and was mostly peaceful. Later changes to monuments show her memory was contested, though the reason is inferred.",
   "This lesson gives limited evidence about military campaigns. Mark “?” rather than guessing from her title.",
   "She organized major building projects and an expedition to Punt that brought back goods, including live incense trees.",
   "Trade and building were visible priorities. The sources here do not show exactly how benefits were shared among ordinary families."
  ]},
- {name:"Akhenaten",dates:"1353–1336 BCE",intro:"He promoted worship of the Aten, built a new capital at Akhetaten, and redirected resources from other priesthoods. After his death, the old gods returned, the city was abandoned, and later rulers removed his name from records.",evidence:[
+ {name:"Akhenaten",dates:"1353–1336 BCE",intro:"He promoted worship of the Aten, built a new capital at Akhetaten, and took income away from the priests of other gods. After his death, the old gods returned, the city was abandoned, and later rulers removed his name from records.",evidence:[
   "His religious changes disrupted long-standing institutions; later rulers restored older practices. Whether Egyptians saw this as a failure to keep ma’at is a judgment.",
   "The lesson offers little evidence about military defence. Mark “?” if you cannot support a grade.",
   "He built a new capital and changed royal art. That is clear evidence of a large building programme.",
@@ -115,7 +147,7 @@ const rulers=[
   "He built monuments including Abu Simbel and carved his version of events deeply into stone.",
   "The task provides limited evidence about how resources supported ordinary people. Mark “?” or identify what else you would need."
  ]},
- {name:"Cleopatra VII",dates:"51–30 BCE",intro:"She was the last pharaoh of a Greek dynasty. She allied with Caesar and Antony, and Egypt remained independent during much of her reign before Rome took control. Most surviving accounts were written by Roman authors.",evidence:[
+ {name:"Cleopatra VII",dates:"51–30 BCE",intro:"She was the last pharaoh of a Greek dynasty. She allied with Caesar and Antony, and Egypt remained independent during much of her reign before Rome took control. She spoke Greek and learned Egyptian. Most written accounts we have come from the Romans who defeated her.",evidence:[
   "Her reign ended when Rome took Egypt, but the sources also show she managed to preserve independence for years. Decide how you weigh the outcome and the earlier years.",
   "She worked to defend Egypt’s independence through alliances and naval power, but the kingdom was ultimately conquered by Rome.",
   "This lesson gives limited evidence about building projects. Mark “?” rather than inventing a project.",
@@ -123,56 +155,148 @@ const rulers=[
  ]}
 ];
 const grades=["A","B","C","D","?"];
-const gradeLabels={A:"Strong evidence of success",B:"Some evidence of success",C:"Mixed or limited evidence",D:"Little evidence of success","?":"I need more evidence"};
 const spins=[
  {claim:"“Ramesses II won a great victory over the Hittites at Kadesh.”",answer:"Spin",why:"Kadesh was a stalemate. Ramesses’s monuments presented it as a victory, while the Hittite account and the later peace treaty help historians compare the claims."},
- {claim:"“Hatshepsut’s stepson destroyed her monuments because he hated her.”",answer:"Spin",why:"That is an older explanation, not a proven motive. The erasure began years after her death, which points toward politics and succession, but historians cannot know every motive from the monuments alone."},
- {claim:"“Cleopatra was the only ruler of her dynasty known to have learned Egyptian.”",answer:"Fact",why:"This is the claim supported by the lesson’s sources. “Known to have” matters: evidence does not prove that no other ruler ever learned the language."}
+ {claim:"“Hatshepsut’s stepson destroyed her monuments because he hated her.”",answer:"Spin",why:"Earlier historians told a story of revenge. The delay of about 20 years raises a question about that story. Her stepson may have wanted to secure his own son’s claim to the throne."},
+ {claim:"“Cleopatra was the only ruler of her dynasty known to have learned Egyptian.”",answer:"Fact",why:"The words “known to have” matter. Our sources tell us that Cleopatra learned Egyptian. We can’t rule out another ruler learning it too."}
 ];
-const ratings=rulers.map(()=>Object.fromEntries(jobs.map(j=>[j,null])));
-const evidenceOpen=Array(rulers.length).fill(false),spinAnswers=Array(spins.length).fill(null),spinOpen=Array(spins.length).fill(false);
-let selected=0,caseChoice=null;
-function $(id){return document.getElementById(id)}
-function add(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
-function renderRulers(){
- const root=$("rulers");root.replaceChildren();
- rulers.forEach((r,i)=>{const b=add("button","ruler",r.name);b.type="button";b.setAttribute("aria-pressed",selected===i?"true":"false");b.addEventListener("click",()=>{selected=i;renderCards()});root.appendChild(b)});
+
+const photos=[
+ ["hatshepsut","Head from Deir el-Bahari","A crown and a long false beard on a statue of Hatshepsut.","What message would the crown and beard send to someone who saw this statue?","https://commons.wikimedia.org/wiki/File%3AOsiride_head_of_Hatshepsut_2.jpg","Postdlf","3.0"],
+ ["aten-family","Family relief, Egyptian Museum in Berlin","Rays from a sun disc reach Akhenaten, Nefertiti and their daughters.","Follow the rays. Which god did the royal family want people to notice?","https://commons.wikimedia.org/wiki/File%3AAkhenaten%2C_Nefertiti_and_their_children.jpg","Gerbil","3.0"],
+ ["abu-simbel","The temple at Abu Simbel","Four huge seated figures of Ramesses II frame the entrance. One has lost its upper half.","Compare the doorway with the statues. What impression did the builder want to leave?","https://commons.wikimedia.org/wiki/File%3ATemplo_de_Rams%C3%A9s_II%2C_Abu_Simbel%2C_Egipto%2C_2022-04-02%2C_DD_03.jpg","Diego Delso","4.0"],
+ ["cleopatra-coin","Silver coin from Cleopatra’s lifetime","A profile portrait of Cleopatra VII on a silver coin.","What can this portrait tell you about Cleopatra? Could it settle a disagreement about her leadership?","https://commons.wikimedia.org/wiki/File%3ACleopatra_VII_tetradrachm_Syria_mint.jpg","PHGCOM",""]
+];
+const tasks=["Keeping order (ma’at)","Defending Egypt","Building for the gods","Providing for the people"];
+const replies=["Someone chiselled my name off monuments. What should people remember?","Later rulers left me off their lists. How would I defend my changes?","","The Romans told my story after defeating me. What did they leave out?"];
+const $=id=>document.getElementById(id);
+const value=id=>$(id).value.trim();
+const answer=name=>document.querySelector('input[name="'+name+'"]:checked')?.value||"";
+const grade=(i,j)=>answer("g"+i+"-"+j);
+const count=i=>jobs.filter((_,j)=>grade(i,j)).length;
+const choices=(name,options)=>'<div class="choice">'+options.map((option,i)=>
+ '<label><input type="radio" id="'+name+'-'+i+'" name="'+name+'" value="'+option+'">'+option+'</label>').join("")+'</div>';
+const labels=["Strong result","Good result","Mixed results","Poor result","Too little evidence"];
+const rulerOptions=omit=>'<option value="">Choose a ruler</option>'+rulers.map((r,i)=>i===omit?"":'<option>'+r.name+'</option>').join("");
+$("case-options").innerHTML=rulerOptions();
+$("voice").innerHTML=rulerOptions(2);
+rulers.forEach((r,i)=>{
+ const b=document.createElement("button");
+ b.innerHTML=r.name+'<span></span>';
+ b.onclick=()=>select(i);
+ $("rulers").append(b);
+ const gradesForRuler=document.createElement("div");
+ gradesForRuler.innerHTML=tasks.map((task,j)=>'<div class="grade-row" role="group" aria-label="'+task+'"><span>'+task+'</span>'+choices("g"+i+"-"+j, grades)+'</div>').join("");
+ gradesForRuler.querySelectorAll("input").forEach((radio,n)=>radio.setAttribute("aria-label",radio.value+" · "+labels[n%5]));
+ $("grades").append(gradesForRuler);
+ const note=document.createElement("div");
+ note.innerHTML='<label for="best-'+i+'">Which detail most affected your grades for '+r.name+'? Explain why.</label><textarea rows="2" id="best-'+i+'"></textarea>';
+ $("best").append(note);
+ const column=document.createElement("article");
+ column.innerHTML='<h3>'+r.name+'</h3><dl>'+jobs.map(job=>'<div><dt>'+job+'</dt><dd></dd></div>').join("")+'</dl><p></p><button class="secondary">Edit grades</button>';
+ column.querySelector("button").onclick=()=>{select(i);book.show("cards")};
+ $("comparison").append(column);
+});
+spins.forEach((s,i)=>{
+ const article=document.createElement("article");
+ article.className="row";
+ article.innerHTML='<div class="spin-row" role="group" aria-label="Claim '+(i+1)+'"><span>'+(i+1)+'. '+s.claim+'</span>'+choices("spin"+i,["Fact","Spin"])+'</div>'+
+ '<label for="why-'+i+'">What supports this claim, or who is spinning it and why?</label><textarea rows="2" id="why-'+i+'"></textarea><button class="secondary">Check source</button><p class="feedback" role="status"></p>';
+ const feedback=article.querySelector(".feedback");
+ article.querySelector("button").onclick=()=>{
+   const verdict=answer("spin"+i);
+   feedback.textContent=!verdict||!value("why-"+i) ? "Give your verdict and a reason first." :
+     (verdict===s.answer?"Your verdict matches the evidence. ":"Reconsider your verdict. ")+s.why;
+ };
+ article.oninput=()=>feedback.textContent="";
+ $("spin-questions").append(article);
+});
+const lines=[1,2,3,4,5,6];
+$("sentences").innerHTML=lines.map(n=>'<label for="line-'+n+'">Sentence '+n+(n>4?" (optional)":"")+'</label><div class="sentence"><textarea rows="2" id="line-'+n+'"></textarea><select id="kind-'+n+'" aria-label="Mark sentence '+n+'"><option value="">Mark as…</option><option value="Fact">Fact</option><option value="Opinion">Opinion</option></select></div>').join("");
+const written=()=>lines.filter(n=>value("line-"+n));
+const marked=kind=>written().filter(n=>value("kind-"+n)===kind).length;
+const complete=i=>count(i)===4&&value("best-"+i);
+function missing(){
+ const gaps=[[],[],[],[]];
+ rulers.forEach((r,i)=>{if(!complete(i))gaps[0].push(r.name+(count(i)<4?" grades":" evidence"))});
+ spins.forEach((_,i)=>{if(!answer("spin"+i)||!value("why-"+i))gaps[1].push("claim "+(i+1))});
+ if(!value("both"))gaps[1].push("both accounts");
+ if(!value("highest"))gaps[2].push("highest grades");
+ if(!value("gap"))gaps[2].push("missing evidence");
+ if(!value("case-options")||!value("case-text"))gaps[2].push("your case");
+ if(!value("voice"))gaps[3].push("ruler");
+ if(written().length<4)gaps[3].push("at least 4 sentences");
+ if(marked("Fact")<2||!marked("Opinion"))gaps[3].push("mark 2 facts and 1 opinion");
+ if(!value("distinction"))gaps[3].push("historian’s explanation");
+ return gaps;
 }
-function renderCards(){
- renderRulers();const r=rulers[selected];$("ruler-info").textContent=r.name+" · "+r.dates+". "+r.intro;
- const root=$("grades");root.replaceChildren();let count=0;
- jobs.forEach(job=>{const row=add("div","grade-row"),label=add("label","",job);row.appendChild(label);const group=add("div","grade-options");group.setAttribute("role","group");group.setAttribute("aria-label",job+" rating");
- grades.forEach(g=>{const b=add("button","grade",g);b.type="button";b.setAttribute("aria-label",g+": "+gradeLabels[g]);b.setAttribute("aria-pressed",ratings[selected][job]===g?"true":"false");b.addEventListener("click",()=>{ratings[selected][job]=g;renderCards()});group.appendChild(b)});if(ratings[selected][job]!==null)count++;row.appendChild(group);root.appendChild(row)});
- $("grade-count").textContent=count+" of 4 jobs rated.";
- $("review-evidence").disabled=count<4;$("review-evidence").style.opacity=count<4?".55":"1";
- $("evidence").hidden=!evidenceOpen[selected];$("evidence").replaceChildren();
- if(evidenceOpen[selected]){
-  const heading=add("strong","",r.name+" · Evidence to revisit");
-  const list=add("div","grid");
-  jobs.forEach((job,i)=>{const card=add("div","evidence");card.append(add("strong","",job+" · "+ratings[selected][job]+" — "+gradeLabels[ratings[selected][job]]),add("span","",r.evidence[i]));list.appendChild(card)});
-  const reminder=add("p","note","These are evidence notes, not a mark scheme. Keep your grade if you can defend it; revise it if the evidence changes your mind.");
-  $("evidence").append(heading,list,reminder);
+function report(){
+ const lines=["1 · REPORT CARDS"];
+ rulers.forEach((r,i)=>lines.push(r.name,jobs.map((j,n)=>j+" "+(grade(i,n)||"—")).join(" | "),"Best evidence — "+value("best-"+i),""));
+ lines.push("2 · FACT OR SPIN?");
+ spins.forEach((s,i)=>lines.push(s.claim,(answer("spin"+i)||"—")+" · "+value("why-"+i),""));
+ lines.push("Both accounts of Kadesh — "+value("both"),"","3 · COMPARISON","Highest grades — "+value("highest"),"Evidence I need — "+value("gap"),"Most change — "+value("case-options"),value("case-text"),"","4 · THEIR SIDE","In the voice of "+value("voice"));
+ written().forEach(n=>lines.push("["+(value("kind-"+n)||"Unmarked")+"] "+value("line-"+n)));
+ lines.push("Why separate facts and opinions? "+value("distinction"));
+ return lines;
+}
+const book=window.egyptWorkbook({key:"pharaoh-report-cards",title:"Pharaoh Report Cards · Egypt Lesson 10",missing,report});
+let selected=0;
+function select(i){
+ selected=i;
+ book.save($("selected"),String(i));
+ const r=rulers[i];
+ const [file,title,alt,question,source,author,licence]=photos[i];
+ const credit=licence ? '<a href="https://creativecommons.org/licenses/by-sa/'+licence+'/" target="_blank" rel="noopener">CC BY-SA '+licence+'</a>' : "public domain";
+ $("ruler-info").innerHTML='<figure><a href="img/'+file+'.webp" target="_blank" rel="noopener" aria-label="Enlarge '+title+' in a new tab"><img src="img/'+file+'.webp" alt="'+alt+'"></a><figcaption>'+title+' · <a href="'+source+'" target="_blank" rel="noopener">'+author+'</a> · '+credit+'</figcaption></figure><div><h3>'+r.name+'</h3><div class="kicker">'+r.dates+'</div><p>'+r.intro+'</p><b>'+question+'</b></div>';
+ rulers.forEach((_,n)=>{
+   $("rulers").children[n].setAttribute("aria-pressed",i===n);
+   $("grades").children[n].hidden=$("best").children[n].hidden=i!==n;
+ });
+ $("evidence").hidden=true;
+ $("review-evidence").textContent="Review evidence";
+ $("review-evidence").setAttribute("aria-expanded","false");
+ $("next-ruler").textContent=i===3?"Fact or spin?":"Next · "+rulers[i+1].name;
+ refresh();
+}
+function refresh(){
+ rulers.forEach((r,i)=>{
+   $("rulers").children[i].querySelector("span").textContent=complete(i)?"Card filled in":count(i)===4?"Add evidence":count(i)+" of 4 grades";
+   const column=$("comparison").children[i];
+   column.querySelectorAll("dd").forEach((d,j)=>d.textContent=grade(i,j)||"—");
+   column.querySelector("p").textContent=value("best-"+i)||"No evidence recorded yet.";
+ });
+ $("grade-count").textContent=count(selected)+" of 4 jobs rated";
+ $("review-evidence").disabled=count(selected)<4;
+ $("card-progress").textContent=rulers.filter((_,i)=>complete(i)).length+" of 4 cards filled in";
+ $("tally").textContent=written().length+" sentences · "+marked("Fact")+" facts · "+marked("Opinion")+" opinions";
+ const i=rulers.findIndex(r=>r.name===value("voice"));
+ $("voice-source").replaceChildren();
+ if(i>=0){
+   const p=document.createElement("p");
+   p.textContent=replies[i];
+   const detail=document.createElement("p");
+   detail.className="note";
+   detail.textContent="From your card · "+(value("best-"+i)||rulers[i].intro);
+   $("voice-source").append(p,detail);
  }
 }
-function renderSpin(){
- const root=$("spin-questions");root.replaceChildren();
- spins.forEach((s,i)=>{const box=add("article","evidence");box.append(add("div","question",(i+1)+". "+s.claim));const opts=add("div","options");
- ["Fact","Spin"].forEach(answer=>{const b=add("button","option",answer);b.type="button";b.setAttribute("aria-pressed",spinAnswers[i]===answer?"true":"false");b.addEventListener("click",()=>{spinAnswers[i]=answer;renderSpin()});opts.appendChild(b)});box.appendChild(opts);
- if(spinOpen[i]){const correct=spinAnswers[i]===s.answer;box.append(add("div","summary",correct?"Good call.":"Check the source and context again."),add("p","",s.why))}
- const reveal=add("button","btn",spinOpen[i]?"Hide explanation":"I’ve made my call — reveal the source check");reveal.type="button";reveal.style.marginTop="10px";reveal.disabled=spinAnswers[i]===null;reveal.addEventListener("click",()=>{spinOpen[i]=!spinOpen[i];renderSpin()});box.appendChild(reveal);root.appendChild(box)});
-}
-function switchTab(id){
- document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===id?"true":"false"));
- $("cards-panel").hidden=id!=="cards";$("spin-panel").hidden=id!=="spin";$("case-panel").hidden=id!=="case";
- if(id==="spin")renderSpin();
-}
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
-$("review-evidence").addEventListener("click",()=>{evidenceOpen[selected]=true;renderCards()});
-$("case-options").replaceChildren();
-rulers.forEach(r=>{const b=add("button","option",r.name);b.type="button";b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>{caseChoice=r.name;Array.from($("case-options").children).forEach(x=>x.setAttribute("aria-pressed",x.textContent===caseChoice?"true":"false"))});$("case-options").appendChild(b)});
-$("reflection").addEventListener("click",()=>{$("reflection-notes").hidden=false});
-$("clear").addEventListener("click",()=>{ratings.forEach(row=>jobs.forEach(j=>row[j]=null));evidenceOpen.fill(false);spinAnswers.fill(null);spinOpen.fill(false);selected=0;caseChoice=null;$("case-text").value="";$("reflection-notes").hidden=true;Array.from($("case-options").children).forEach(x=>x.setAttribute("aria-pressed","false"));switchTab("cards");renderCards()});
-renderCards();
+$("next-ruler").onclick=()=>{
+ if(selected===3)return book.show("spin");
+ select(selected+1);
+ $("rulers").children[selected].focus({preventScroll:true});
+ $("rulers").scrollIntoView({block:"start"});
+};
+$("review-evidence").onclick=()=>{
+ const area=$("evidence");
+ area.hidden=!area.hidden;
+ $("review-evidence").textContent=area.hidden?"Review evidence":"Hide evidence";
+ $("review-evidence").setAttribute("aria-expanded",!area.hidden);
+ area.innerHTML='<p class="note">Read these notes and revise any grade you want to change.</p>'+rulers[selected].evidence.map((s,j)=>'<p><b>'+jobs[j]+'</b> · '+s+'</p>').join("");
+};
+document.addEventListener("input",refresh);
+select(rulers[Number(value("selected"))]?Number(value("selected")):0);
+book.update();
 })();
 </script>
 </body>

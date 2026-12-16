@@ -1,0 +1,48 @@
+/* The two multi-part Egypt investigations use the atlas's paper, type and controls. */
+*{box-sizing:border-box}
+[hidden],.feedback:empty{display:none!important}
+body,figure,h1,h2,h3{margin:0}
+main{width:min(100%,1000px);margin:auto;padding:22px 20px 55px}
+.top,.actions,.handoff{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.top a{font:600 .94rem var(--f-label)}
+p{margin:.55em 0}
+.kicker{margin:6px 0 0}
+.lede{max-width:74ch;margin:16px 0}
+button,summary,select,input[type=checkbox],input[type=radio]{cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+html[data-room] button:focus-visible,html[data-room] summary:focus-visible{outline:3px solid var(--label);outline-offset:3px}
+html[data-room] .actions button.primary{background:var(--room);color:var(--room-ink);border-color:var(--room)}
+html[data-room] .panel button:not(:disabled):hover{outline:2px solid var(--label);outline-offset:1px}
+.tabs,.rulers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+html[data-room] :is(.tabs,.rulers) button{font:600 .98rem/1.25 var(--f-label);padding:.6rem .3rem;letter-spacing:0;text-transform:none}
+html[data-room] .tabs button[aria-pressed=true]{background:var(--room);border-color:var(--room);color:var(--room-ink)}
+.tabs [data-done=true]::after{content:" ✓"}
+.tabs{scroll-margin-top:8px}
+html[data-room] main>section{padding:clamp(16px,3vw,30px);margin:12px 0 20px!important}
+html[data-room] h3{font-size:1.5rem}
+.note,.feedback,figcaption,.counts,.instructions{font:400 .94rem/1.45 var(--f-label);color:var(--muted)}
+.feedback{font-weight:600}
+.instructions{margin:12px 0}
+.row,.actions{border-top:1px solid var(--rule);padding-top:18px;margin-top:18px}
+label,legend{display:block;font:600 .98rem/1.4 var(--f-label);margin:14px 0 5px}
+textarea,select,input:not([type]){display:block;width:100%;min-width:0;max-width:100%;padding:10px;line-height:1.4}
+select{min-height:46px;text-overflow:ellipsis}
+textarea{resize:vertical}
+input[type=checkbox]{width:21px;height:21px;accent-color:var(--room);margin:0 9px 0 0}
+fieldset{border:0;padding:0;min-width:0;margin:0}
+summary{font-weight:600}
+html[data-room] .panel details{padding:10px 0;border:0;background:transparent}
+footer{padding-top:12px}
+footer p{max-width:85ch;line-height:1.5}
+.handoff{justify-content:flex-start;margin:14px 0}
+.handoff button:last-child{margin-left:auto}
+#todo{margin:6px 0 12px;padding-left:1.25rem;line-height:1.6;font-size:.94rem}
+#status{font-weight:700;font-size:1.02rem}
+#saved{color:var(--good)}
+@media(max-width:660px){
+ main{padding:16px 12px 36px}
+ .tabs,.rulers{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .handoff button:last-child{margin-left:0}
+ html[data-room] h1{font-size:2.12rem}
+ html[data-room] :is(.tabs,.rulers) button{font-size:.91rem}
+}
