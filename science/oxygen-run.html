@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15132c">
+<title>Oxygen Run · Grade 8 Science</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="oxygen-run.css">
+</head>
+<body data-subject="sci">
+<main id="run" aria-label="Oxygen Run. First-person circulation game">
+ <canvas id="scene" tabindex="0" aria-label="Probe view inside the bloodstream. Use the three numbered targets or select with the arrow keys and Enter."></canvas>
+ <div id="shade"></div>
+ <header>
+  <h1><svg viewBox="0 0 40 36" aria-hidden="true"><ellipse cx="16" cy="21" rx="14" ry="10" transform="rotate(-32 16 21)" fill="#ff706e"/><ellipse cx="16" cy="21" rx="8" ry="4" transform="rotate(-32 16 21)" fill="#a7284d"/><circle cx="31" cy="8" r="6" fill="#78f5e9"/><circle cx="36" cy="18" r="3" fill="#b9f8ff"/></svg> Oxygen Run</h1>
+  <nav aria-label="Mission controls">
+   <button id="pulse" aria-label="Open the heart rate graph"><svg viewBox="0 0 42 24" aria-hidden="true"><path d="M1 13H10L15 5L20 21L26 2L31 13H41"/></svg><strong id="bpm">72</strong> bpm</button>
+   <button id="map">Route</button>
+   <button id="pause" aria-label="Pause and controls"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12m6-12v12"/></svg></button>
+  </nav>
+ </header>
+ <div id="tracker">
+  <div id="leg"><span id="zone"></span><span id="count"></span></div>
+  <div id="track" aria-hidden="true"></div>
+ </div>
+ <div id="cargo"><i></i><span></span></div>
+ <div id="picks" role="group" aria-label="Choose a target"></div>
+ <div id="aim" hidden><i></i></div>
+ <div id="hud" hidden>
+  <div id="radar" aria-hidden="true"><i id="goal"></i><i id="ship"></i></div>
+  <span id="ringCount"></span>
+ </div>
+ <section id="task" aria-labelledby="question">
+  <h2 id="question"></h2>
+  <p id="detail"></p>
+  <p id="feedback" role="status"></p>
+ </section>
+ <footer>
+  <span id="keys">Tap a target or press 1, 2 or 3</span>
+  <button id="help">Get a clue</button>
+  <button id="auto" aria-pressed="false" hidden>Autopilot</button>
+  <button id="skip" hidden>Skip flight</button>
+ </footer>
+</main>
+<dialog id="panel" aria-labelledby="title">
+ <button id="close" aria-label="Close">×</button>
+ <h2 id="title"></h2>
+ <div id="body"></div>
+</dialog>
+<noscript>Please enable JavaScript to play Oxygen Run.</noscript>
+<script src="../social-studies/troy-render.js?v=oxygen"></script>
+<script src="../social-studies/lab-text-file.js"></script>
+<script src="data.js?v=20261202"></script>
+<script src="oxygen-route.js"></script>
+<script src="oxygen-world.js"></script>
+<script src="oxygen-run.js"></script>
+</body>
+</html>
