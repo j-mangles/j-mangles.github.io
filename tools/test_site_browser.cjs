@@ -690,6 +690,11 @@ async function checkOxygenRun(page,phone=false){
   await at("#next").waitFor();
   if(i!==6)assert.ok(await at("#body img").evaluate(async e=>{await e.decode();return e.naturalWidth>0}));
   if([0,2,6].includes(i))await photo("recap"+i);
+  if(i===4){
+   await click("#compare");await click("#step");await click("#step");await click("#step");
+   assert.equal(await page.locator(".molecule.moved").count(),2);
+   assert.match(await at("#inside").innerText(),/5/);await photo("exchange");await click("#backTo");
+  }
   if(i===3){await click("#direct");continue}
   await click("#next");
   if(i===0){
@@ -703,7 +708,7 @@ async function checkOxygenRun(page,phone=false){
  await click("#log");await at("#note0").fill("Oxygen diffuses into the muscle.");await photo("report");
  const [file]=await Promise.all([page.waitForEvent("download"),click("#download")]);
  const txt=fs.readFileSync(await file.path(),"utf8");
- for(const v of ["11 of 11","Oxygen diffuses","Minute 8 · 142 bpm","Minute 13 · 76 bpm","Recovery check · Complete","Oxygen loaded","Lung capillary"])assert.ok(txt.includes(v),v);
+ for(const v of ["11 of 11","Oxygen diffuses","Minute 8 · 142 bpm","Minute 13 · 76 bpm","Recovery check · Complete","Equal exchanges","Oxygen loaded","Lung capillary"])assert.ok(txt.includes(v),v);
  await click('[data-fix="0"]');await pick(1);await click("#next");assert.equal(await page.locator("[data-fix]").count(),0);
  await click("#back");await click("#pause");page.once("dialog",d=>d.accept());await click("#reset");
  await click("#map");assert.match(await at(".mark").innerText(),/0 of 11/);await click("#resume");

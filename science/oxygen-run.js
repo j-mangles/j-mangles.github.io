@@ -10,7 +10,7 @@ const tasks=[
  "Someone says all veins carry oxygen-poor blood. Which two vessels from your trip help you explain the difference?",
  "Use at least two readings to explain how the student’s heart rate changed after jogging. How does this show homeostasis?"
 ];
-const fresh=()=>({index:0,done:[],missed:[],notes:["","",""],readings:[],best:[null,null,null],minute:0});
+const fresh=()=>({index:0,done:[],missed:[],exchange:false,notes:["","",""],readings:[],best:[null,null,null],minute:0});
 const indices=(v,n)=>Array.isArray(v)&&v.length<=n&&v.every(x=>Number.isInteger(x)&&x>=0&&x<n)&&v.length===new Set(v).size;
 let p=fresh();
 try{
@@ -173,7 +173,7 @@ function recap(i,play){
  open("recap",s.result,
    '<p class="mark">'+(play?"Checkpoint "+(i+1)+" complete":"Collected recap")+' · Lesson '+l.n+'</p><p>'+s.note+'</p>'+picture(s)+
    (isFlight?'<p class="small">Steer through four tracer rings. Missed rings only affect your flight score.</p>':"")+
-   row(btn("next",play?main:"Back to route"),isFlight?btn("direct","Skip flight",true):"")+
+   row(btn("next",play?main:"Back to route"),i===4?btn("compare","Try diffusion",true):"",isFlight?btn("direct","Skip flight",true):"")+
    '<div class="links"><a href="./#cells/'+s.lesson+'" target="_blank" rel="noopener">Lesson '+l.n+' notes ↗</a>'+(s.image?'<a href="img/'+s.image+'" target="_blank" rel="noopener">Enlarge image ↗</a>':"")+'</div>');
  $("next").onclick=()=>{
   if(!play)return route();
@@ -181,8 +181,45 @@ function recap(i,play){
   if(isFlight)return launch(i);
   advance(i);
  };
+ if(i===4)$("compare").onclick=()=>exchange(play);
  if(isFlight)$("direct").onclick=()=>advance(i);
 }
+// Two equal spaces. The dots retain their identities as they cross.
+function exchange(play){
+ const path=[[0,1,2,3,4,5,6,7],[0,1,2,3,4,8],[0,1,2,3,9],[0,1,2,3,4]];
+ const captions=[
+  "Eight oxygen dots are on the blood side and two are in the tissue. Predict which side will gain oxygen.",
+  "Three crossed into the tissue and one crossed back. The tissue gained two overall.",
+  "Two crossed into the tissue and one crossed back. The two spaces now have equal concentrations. Will the dots stop moving?",
+  "One crossed each way. Both sides still have five. Molecules can keep moving with no net transfer."
+ ];
+ let step=0;
+ open("diffusion","Cross the capillary wall",
+  '<p class="small">Lesson 4 · Follow ten oxygen markers between two equal spaces. We’ve paused blood flow and oxygen use to isolate diffusion.</p>'+
+  '<div class="flask" role="img" id="flask"><span id="inside"></span><span id="outside"></span>'+
+  Array.from({length:10},(_,i)=>'<i class="molecule" id="gas'+i+'"></i>').join("")+'</div>'+
+  '<p id="change" role="status"></p>'+row(btn("step","Run one step"),btn("backTo","Back to recap",true))+
+  '<p class="small">These counts illustrate one possible sequence. In an active muscle, cells keep using oxygen and blood keeps bringing more.</p>',()=>recap(4,play));
+ function draw(){
+  const before=path[Math.max(0,step-1)],ids=path[step];
+  let left=0,right=0;
+  for(let i=0;i<10;i++){
+   const onLeft=ids.includes(i),slot=onLeft?left++:right++;
+   const dot=$("gas"+i);
+   dot.style.left=(onLeft?10+14*(slot%3):61+16*(slot%2))+"%";
+   dot.style.top=(onLeft?32+24*Math.floor(slot/3):35+23*Math.floor(slot/2))+"%";
+   dot.classList.toggle("moved",before.includes(i)!==onLeft);
+  }
+  set($("inside"),"Blood · "+left);set($("outside"),"Tissue · "+right);
+  $("flask").setAttribute("aria-label",left+" oxygen markers in blood and "+right+" in tissue. Rings mark the dots that crossed.");
+  set($("change"),captions[step]);
+  set($("step"),step===3?"Run again":step===2?"Test equal amounts":"Run one step");
+  if(step===3){p.exchange=true;save()}
+ }
+ $("step").onclick=()=>{step=(step+1)%4;draw()};
+ $("backTo").onclick=back;draw();
+}
+
 function advance(i){
  if(i===stops.length-1){back();graph(true);return}
  if(i===3)pulse(peak);
@@ -345,6 +382,7 @@ function output(){
   "My explanations",...tasks.flatMap((s,i)=>[s,p.notes[i].trim()||"(blank)",""]),
   "Jogging graph · Lesson 10 sample readings",...p.readings.map(i=>"Minute "+i+" · "+rate(i)+" bpm"),
   "Recovery check · "+(p.readings.length===3?"Complete":"Unfinished"),"",
+  ...(p.exchange?["Diffusion model · Two spaces of 8 and 2 reached 5 and 5. Equal exchanges kept these totals steady.",""]:[]),
   "Checkpoint recaps from class",...stops.flatMap((s,i)=>!p.done.includes(i)?[]:[num(i+1)+" "+s.result+" · Lesson "+lesson(s.lesson).n,s.note,""]),
   "Try again",...(p.missed.length?p.missed.map(i=>stops[i].zone):["No missed checkpoints to retry."]),"",
   "Optional manual flights · separate from lesson results",...legs.map((i,j)=>stops[i].zone+" · "+legScore(j))];
@@ -357,6 +395,7 @@ function report(){
   row(btn("download","Download log"),complete?"":btn("missing",next<0?"Check recovery":"Next checkpoint",true),btn("route","Route",true))+
   '<p class="small">Your writing stays in this tab when storage is available. Download before closing. Nothing is submitted online.</p>'+
   '<h3>Jogging graph</h3><div class="readings">'+sampleTags()+'</div>'+btn("recheck","Open graph",true)+
+  (p.exchange?'<p class="mark">Diffusion model completed · 8 and 2 → 5 and 5</p>':"")+
   tasks.map((text,i)=>'<label for="note'+i+'">'+text+'</label><textarea rows="3" maxlength="2500" id="note'+i+'"></textarea>').join("")+
   (p.missed.length?'<h3>Try these again</h3><p class="small">Choose correctly on a fresh attempt to clear a checkpoint.</p>'+p.missed.map(i=>'<div class="rowline"><b>'+stops[i].zone+'</b><button data-fix="'+i+'">Retry</button></div>').join(""):"")+
   (p.done.length?'<h3>Collected recaps</h3>'+stops.map((s,i)=>p.done.includes(i)?'<details><summary>'+s.result+'</summary><p>'+s.note+'</p><a href="./#cells/'+s.lesson+'" target="_blank" rel="noopener">Lesson '+lesson(s.lesson).n+' ↗</a></details>':"").join(""):"")+
