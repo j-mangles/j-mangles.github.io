@@ -643,6 +643,70 @@ async function checkFieldActivities(page){
  assert.equal(await el("#rule-1").inputValue(),"");
  await page.setViewportSize(initial);
 }
+async function checkThebes(page,phone=false){
+ const old=page.viewportSize(),width=old.width,at=s=>page.locator(s).first(),click=s=>at(s).click();
+ if(!phone)await page.setViewportSize({width:1280,height:900});
+ const photo=async name=>{
+  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  await checkNoHorizontalOverflow(page,"Thebes "+name);
+  if(await at("#panel").isVisible())assert.ok(await at("#panel").evaluate(e=>e.scrollWidth<=e.clientWidth+2));
+  await capture(page,"thebes-"+name+"-"+width);
+ };
+ const inspect=async()=>{
+  await at("#action:not([hidden])").waitFor({timeout:22000});
+  await click("#action");
+  await at("#panel[open]").waitFor();
+ };
+ const check=async (...choices)=>{
+  await click("#inspect");
+  for(const v of choices)await click('[data-pick="'+v+'"]');
+  await click("#check");
+  await at("#onward").waitFor({timeout:5000});
+ };
+ await goto(page,"/social-studies/ancient-egypt-walk.html"+(phone?"#stop4":""),"#pin[style]");
+ await page.evaluate(()=>document.fonts.ready);
+ assert.equal(await at("#camera").getAttribute("aria-label"),"Switch to third person");
+ await photo("street");await click("#journal");await photo("map");
+ assert.equal(await page.locator("[data-go]").count(),8);await click("#back");
+ if(phone){
+  await at("#guide").tap();await inspect();
+  await click("[data-goods='0']");assert.ok(await at("#inspect").isDisabled());
+  await click("[data-goods='2']");await photo("trade");await check(0);
+  await at("#e6").fill("Linen and grain covered the price.");await click("#free");
+  await page.reload();await at("#pin[style]").waitFor();
+  await click("#journal");await click("#book");
+  await at("#e6").evaluate(e=>e.closest("details").open=true);
+  assert.match(await at("#e6").inputValue(),/Linen/);await photo("writing");
+  await click("#close");await click("#role");await click('[data-role="2"]');
+  await click("#journal");await click('[data-go="6"]');await inspect();
+  await photo("columns");await click("#swap");await photo("ruins");await check(0);
+  await click("#free");await click("#role");await click('[data-role="0"]');
+  assert.ok(await page.evaluate(()=>JSON.parse(sessionStorage.getItem("thebes-field-1")).z>-12));
+  return;
+ }
+ await click("#guide");await inspect();await click('[data-band="0"]');await photo("gauge");
+ await click("#inspect");await click('[data-pick="0"]');await click("#check");
+ assert.match(await at("#response").innerText(),/height/);await click('[data-pick="1"]');await click("#check");
+ await at("#e0").fill("I saw a low mark.");await at("#e1").fill("Dry fields meant a smaller crop.");
+ await click("#onward");await inspect();await click("#lift");await click("#lift");await photo("field");await check(2);
+ await click("#onward");await inspect();await photo("barge");await check(2,0);
+ await click("#onward");await inspect();await click('[data-goods="0"]');await click('[data-goods="2"]');await photo("trade");await check(0);
+ await click("#onward");await inspect();await photo("scribe");await check(1);
+ await click("#onward");await inspect();await photo("mural");await check(1,2);
+ await click("#onward");await inspect();await photo("gate");await click("#pass");
+ await inspect();assert.ok(await at("#inspect").isDisabled());
+ await photo("columns");await click("#swap");await photo("ruins");await click("#swap");await check(0);
+ await click("#onward");await inspect();await click("#pass");await inspect();await photo("shrine");await check(2);
+ await click("#onward");await at("#w6").fill("The painted ceiling is gone.");
+ await photo("report");
+ const [file]=await Promise.all([page.waitForEvent("download"),click("#export")]);
+ const report=fs.readFileSync(await file.path(),"utf8");
+ for(const s of ["8 of 8","I saw a low mark","Dry fields","painted ceiling is gone","Column hall No","Sanctuary No","Sanctuary Yes","Modern ruins","Limestone Cargo Barge"])assert.ok(report.includes(s),s);
+ await click("#close");await click("#pause");page.once("dialog",d=>d.accept());await click("#restart");
+ await page.waitForFunction(()=>document.querySelector("#objective")?.textContent.includes("0/8"));
+ await page.setViewportSize(old);
+}
+
 async function checkAegean(page,phone=false){
  const initial=page.viewportSize(),width=initial.width;
  if(!phone)await page.setViewportSize({width:1280,height:900});
@@ -1468,6 +1532,8 @@ async function settlement(page,width){
   page=await browser.newPage({viewport:{width:1280,height:800},deviceScaleFactor:1,reducedMotion:"reduce"});
   const jsErrors=[];
   page.on("pageerror",err=>jsErrors.push({url:page.url(),message:err.message}));
+  stage="Thebes field journal";
+  await checkThebes(page);
   stage="Aegean walk";
   await checkAegean(page);
   stage="Troy game";
@@ -2017,6 +2083,8 @@ async function settlement(page,width){
   await goto(phone,"/",".home-tiles .home-tile");
   await checkNoHorizontalOverflow(phone,"Homepage mobile");
   await capture(phone,"home-mobile");
+  stage="Thebes on phones";
+  await checkThebes(phone,true);
   stage="Aegean walk on phones";
   await checkAegean(phone,true);
   stage="Troy game on phones";

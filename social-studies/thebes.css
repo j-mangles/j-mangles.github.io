@@ -1,0 +1,67 @@
+.thebes{--ink:#162f3a;--teal:#105754;--rust:#984224;--sand:#ffda88;--gold:var(--sand)}
+.thebes #lenses{position:absolute;top:max(81px,10%);right:var(--edge);display:flex;gap:8px}
+#lenses button{border:1px solid #ffedc457;padding:7px 14px;line-height:1.2;text-align:left;min-width:110px}
+#lenses span{display:block;color:var(--gold);font-size:12px;font-weight:500}
+#lenses b{font-size:15px}
+.thebes #toast{top:21%;max-width:64vw}
+.thebes:has(.exhibit[open]) #hud{visibility:hidden}
+.thebes dialog.exhibit{margin:auto var(--edge) auto auto;width:clamp(365px,36vw,470px);max-height:92dvh;padding:clamp(18px,2vw,29px)}
+.thebes .exhibit::backdrop{background:linear-gradient(90deg,transparent 27%,#0a203085)}
+.thebes .exhibit p{line-height:1.4}
+.thebes dialog.exhibit h2{font-size:clamp(26px,2.3vw,31px)}
+.thebes .exhibit #readout{font-weight:650;font-size:16px;color:var(--teal);margin:8px 0}
+.thebes .bands,.thebes .goods{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.thebes .goods{grid-template-columns:1fr 1fr}
+.thebes .bands button,.thebes .goods button{margin:0;text-align:center;padding:6px 4px;font-size:15px}
+.thebes .lesson .seal{display:inline-flex;align-items:center;justify-content:center;font-size:19px;width:36px;height:25px;border:2px solid var(--rust);border-radius:18px;box-shadow:3px 0 var(--card),5px 0 var(--rust);margin-right:8px}
+.thebes dialog.book{width:min(630px,94vw)}
+.thebes .link{display:inline;background:none;color:var(--teal);padding:0;font-size:14px;min-height:38px;text-decoration:underline}
+.thebes table{font-size:15px;border-collapse:collapse;width:100%;margin:15px 0 9px}
+.thebes table caption{text-align:left;font-weight:700;margin-bottom:7px}
+.thebes td,.thebes th{text-align:center;padding:8px 3px;border-bottom:1px solid var(--rule)}
+.thebes th:first-child{text-align:left;width:30%}
+.thebes .book h3{font:650 23px/1.15 var(--serif);margin:24px 0 10px}
+.thebes .book details{margin:11px 0}
+.thebes .book summary{padding:6px 0}
+.thebes .atlas .stops{align-self:center}
+.thebes .atlas .line b{font-size:15px}
+@media(max-aspect-ratio:1.14){
+ .thebes dialog.exhibit{margin:auto auto max(12px,2dvh);width:min(590px,94vw);max-height:55dvh;padding:16px 18px}
+ .thebes .exhibit::backdrop{background:linear-gradient(transparent 28%,#0c2235a6)}
+ .thebes .exhibit p{margin:8px 0;font-size:16px;line-height:1.27}
+ .thebes .exhibit p.source{font-size:14px;margin:4px 0 9px}
+ .thebes .exhibit .choice{font-size:15px;margin:6px 0;padding:7px 9px}
+ .thebes .exhibit h2{font-size:24px}
+}
+@media(max-width:790px){
+ .thebes #lenses{top:auto;bottom:calc(63px + 1dvh);gap:6px}
+ .thebes #lenses button{min-width:82px;padding:6px 9px}
+ .thebes #lenses b{font-size:13px}
+ .thebes #lenses span{font-size:11px}
+ .thebes #nearby{bottom:145px}
+ .thebes #toast{top:17%;max-width:86vw;font-size:14px}
+}
+@media(max-width:510px){
+ .thebes table{font-size:13px}
+ .thebes td,.thebes th{padding:6px 2px}
+ .thebes #stick{bottom:130px}
+ .thebes .line button{padding:8px 10px}
+ .thebes #lenses{right:12px}
+ .thebes .row button{padding:9px 12px}
+ .thebes #touch-hint{font-size:13px}
+}
+@media(max-height:510px) and (min-aspect-ratio:1.14){
+ .thebes #lenses{bottom:auto;top:68px;right:10px}
+ .thebes #lenses button{padding:6px 9px;min-width:78px}
+ .thebes #nearby{bottom:63px}
+ .thebes #toast{top:37%}
+ .thebes dialog.exhibit{width:min(47vw,420px);padding:14px}
+ .thebes .exhibit p{font-size:15px}
+}
+@media(max-width:365px){
+ .thebes nav{gap:3px}
+ .thebes #objective{font-size:12px}
+ .thebes #stick{height:92px;width:92px}
+ .thebes #nearby{max-width:54%}
+ .thebes table{font-size:12px}
+}

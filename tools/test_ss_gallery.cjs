@@ -27,8 +27,9 @@ for(const f of labs){
   assert.ok(room&&(room==="world"||units.includes(room)),f+" has no valid data-room");
   assert.ok(/<html[^>]*data-theme="light"/.test(h),f+" must stay light");
   // Full-screen game controls sit over the world instead of in a lesson sheet.
-  if(f==="troy.html"||f==="greece-walk.html"){
-    assert.equal(room,"greece");
+  if(f==="troy.html"||f==="greece-walk.html"||f==="ancient-egypt-walk.html"){
+    assert.equal(room,f==="ancient-egypt-walk.html"?"egypt":"greece");
+    if(room==="egypt")assert.ok(h.includes('src="thebes-walk.js"'));
     assert.ok(h.includes('name="viewport"')&&h.includes('href="troy.css"'));
     assert.ok(h.includes('<canvas id="scene"')&&/src="troy-game\.js(?:\?[^"]*)?"/.test(h));
     if(f==="greece-walk.html")assert.ok(h.includes('src="aegean-review.js"'));
