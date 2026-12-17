@@ -274,6 +274,7 @@ figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.35}
     <details class="lab-menu" id="lab-menu">
       <summary>Social Studies Labs</summary>
       <nav aria-label="Social Studies labs">
+        <a href="ancient-egypt-walk.html">A Walk Through Thebes<span>Ancient Egypt · 3D field journal</span></a>
         <a href="nile-settlement.html">Where would you settle along the Nile?<span>Ancient Egypt · 20–25 min</span></a>
         <a href="egypt-art-studio.html">Draw like an Egyptian<span>Ancient Egypt · 35–45 min</span></a>
         <a href="house-12.html">Who lived in House 12?<span>Ancient Egypt · 30–40 min</span></a>
@@ -736,7 +737,8 @@ const UNITS = [
 {
   id:"egypt", n:"2", name:"Ancient Egypt", status:"next",
   span:"c. 3100 – 30 BCE",
-  activities:[{href:"nile-settlement.html",title:"Where would you settle along the Nile?",blurb:"Lesson 1 · Test three sites and defend your choice with two observations."},
+  activities:[{href:"ancient-egypt-walk.html",title:"A Walk Through Thebes",blurb:"Explore eight stops from the Nile to the inner shrine. Test the temple gates as a farmer, scribe and priest."},
+    {href:"nile-settlement.html",title:"Where would you settle along the Nile?",blurb:"Lesson 1 · Test three sites and defend your choice with two observations."},
     {href:"civilization-council.html#egypt",title:"Civilization Council",blurb:"Play an eight-season settlement campaign and compare geography, labour and resources."},{href:"../computer-class/#social-civilization-council",title:"Comparative Civilization Council investigation",blurb:"65 min · Compare two campaigns and historical evidence."},{href:"river-valley-lab.html?civilization=egypt",title:"River Valley Decision Lab",blurb:"Lesson 1: living with the Nile flood."},{href:"river-valley-lab.html?civilization=egypt#settlement",title:"Which River Would You Choose?",blurb:"Use three geographic details to choose land for a farming family."},{href:"river-council.html#review",title:"River Council and Settlement Test",blurb:"Weigh new field reports in pairs, then defend a settlement independently."},{href:"giza-harbour.html",title:"The Missing Stone Shipment",blurb:"Lesson 3: a 3D mystery at the Giza harbour."},{href:"temple-walkthrough.html",title:"Inside an Egyptian Temple",blurb:"Lesson 5: walk from the pylon to the sanctuary."},
     {href:"egypt-art-studio.html",title:"Draw like an Egyptian",blurb:"Lesson 5 · Study Nebamun’s tomb painting and create a portrait on an 18-square grid."},
     {href:"house-12.html",title:"Who lived in House 12?",blurb:"Lesson 7 · Excavate a mudbrick house and weigh the evidence for three possible households."},
@@ -1718,6 +1720,7 @@ function renderSheet(keepTicketOpen=false){
     ${places.length?`<h3>On the map</h3><div class="chips">${places.map(p=>`<button class="chip" data-place="${p.id}">${glyph(p.kind)}${esc(p.name)}</button>`).join("")}</div>`:""}
     <h3>Your work</h3><p>${esc(l.work)}</p>
     ${u.id==="egypt"&&l.id==="l13"?'<nav class="lesson-activities" aria-label="Egypt assessment"><a href="egypt-fact-myth.html#quiz"><span class="activity-format" data-format="quiz">Quiz</span> Egypt evidence quiz</a><a href="egypt-exhibit-test.html"><span class="activity-format" data-format="test">Test</span> Egypt on Exhibit</a></nav>':""}
+    ${u.id==="egypt"&&["l1","l3","l4","l5","l6","l7","l8","l13"].includes(l.id)?`<p><a class="atlas-compare-link" href="ancient-egypt-walk.html#stop${({l1:1,l3:3,l4:8,l5:6,l6:5,l7:2,l8:4,l13:1})[l.id]}">A Walk Through Thebes · Explore in 3D</a></p>`:""}
     ${u.id==="egypt"&&l.id==="l1"?'<p><a class="atlas-compare-link" href="nile-settlement.html">Where would you settle along the Nile? · Map lab</a></p>':""}
     ${u.id==="egypt"&&l.id==="l5"?'<p><a class="atlas-compare-link" href="egypt-art-studio.html">Draw like an Egyptian · Portrait studio</a></p>':""}
     ${u.id==="egypt"&&l.id==="l7"?'<p><a class="atlas-compare-link" href="house-12.html">Who lived in House 12? · Excavation lab</a></p>':""}

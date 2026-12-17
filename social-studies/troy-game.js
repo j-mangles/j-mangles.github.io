@@ -1,10 +1,10 @@
 (function(){
 "use strict";
 const $=id=>document.getElementById(id),{build,blocked,camera,animate,route}=Troy;
-const town=window.AegeanTown,sites=town?town.sites:Troy.sites,seals=town?[]:Troy.seals;
+const town=window.Thebes||window.AegeanTown,sites=town?town.sites:Troy.sites,seals=town?[]:Troy.seals;
 const land=build(town),canvas=$("scene"),ctx=canvas.getContext("2d",{alpha:false}),dialog=$("panel"),body=$("body");
 const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const key=town?"aegean-walk-1":"troy-dig-1",fresh=()=>town?town.fresh():({x:0,z:15,yaw:0,first:false,found:[],tokens:[],ordered:false,solved:false,notes:""});
+const key=town?town.key||"aegean-walk-1":"troy-dig-1",fresh=()=>town?town.fresh():({x:0,z:15,yaw:0,first:false,found:[],tokens:[],ordered:false,solved:false,notes:""});
 let p=fresh();
 try{
  const s=JSON.parse(sessionStorage.getItem(key));
@@ -17,7 +17,7 @@ const keys=new Set(),stick=$("stick");
 let look=null,thumb=null,side=0,forward=0,dirty=true;
 const dist=s=>Math.hypot(s.x-p.x,s.z-p.z);
 const clamp=(x,min,max)=>Math.min(max,Math.max(min,x));
-const review=town?.play({$,p,dialog,open,save,walkTo,dist,toast,land});
+const review=town?.play({$,p,dialog,open,save,walkTo,dist,toast,land,stopWalk,redraw:()=>{dirty=true}});
 function resize(){
  const scale=Math.min(devicePixelRatio||1,1.65,Math.sqrt(860000/(innerWidth*innerHeight)));
  const w=canvas.width=Math.max(1,Math.round(innerWidth*scale)),h=canvas.height=Math.max(1,Math.round(innerHeight*scale));
@@ -51,6 +51,7 @@ function release(){
 }
 function walkTo(i){
  if(review)review.focus(i);
+ if(review?.destination)i=review.destination(i);
  if(dialog.open)dialog.close();
  release();stopWalk();
  if(dist(sites[i])<=2.26){interact(i);return}
@@ -123,7 +124,7 @@ function update(dt){
    const a=Math.atan2(x,-z)-p.yaw;
    p.yaw+=Math.atan2(Math.sin(a),Math.cos(a))*Math.min(1,dt*10);
   }else{
-   const site=sites[goal];p.yaw=Math.atan2(site.x-p.x,p.z-site.z);pitch=p.first?(town?goal===12?.66:.13:.45):.26;
+   const site=sites[goal];p.yaw=Math.atan2(site.x-p.x,p.z-site.z);pitch=p.first?(town?town.pitch?.(goal)??(goal===12?.66:.13):.45):.26;
    stopWalk();save();
   }
  }else{
@@ -159,7 +160,7 @@ function hud(){
  text($("guide").firstChild,auto?"Stop walk ":target<0?"Field notes ":"Guided walk ");
  pin.hidden=target<0||target===near;
  if(!pin.hidden){
-  const s=sites[target],[x,y,d]=render.project(s.x,1.7,s.z);
+  const s=sites[target],[x,y,d]=render.project(s.x,1.7+(town?.height?.(s.z)||0),s.z);
   const relative=Math.sin(Math.atan2(s.x-p.x,p.z-s.z)-p.yaw);
   let pos=d>0?x/canvas.width*innerWidth:relative<0?-1:innerWidth+1;
   const arrow=pos<75?"← ":pos>innerWidth-75?"→ ":"";
@@ -175,7 +176,7 @@ let lastPaint=0,portrait=null;
 function tick(now){
  requestAnimationFrame(tick);
  if(document.hidden)return;
- if(review&&dialog.open&&dialog.classList.contains("conversation")){
+ if(review&&dialog.open&&(dialog.classList.contains("conversation")||dialog.classList.contains("exhibit"))){
   const actor=review.speaker();
   if(portrait===actor&&!dirty&&(reduced||now-lastPaint<65))return;
   lastPaint=now;portrait=actor;dirty=false;

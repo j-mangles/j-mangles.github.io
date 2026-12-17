@@ -11,11 +11,11 @@ const near=.09;
 function renderer(w,h,pixels){
  const depth=new Float32Array(w*h);
  const cols=new Uint32Array(pixels.buffer,pixels.byteOffset,w*h);
- let focus,cx,cy,cz,sy,co,sp,cp;
+ let focus,middle,cx,cy,cz,sy,co,sp,cp;
  function project(x,y,z){
   const side=(x-cx)*co+(z-cz)*sy, forward=(x-cx)*sy-(z-cz)*co;
   const d=forward*cp-(y-cy)*sp;
-  return [w*.5+side*focus/d,h*.5-((y-cy)*cp+forward*sp)*focus/d,d];
+  return [w*.5+side*focus/d,middle-((y-cy)*cp+forward*sp)*focus/d,d];
  }
  // Scan horizontal spans. Reciprocal depth is linear in screen coordinates.
  function triangle(ax,ay,az,bx,by,bz,cx,cy,cz,c){
@@ -56,11 +56,11 @@ function renderer(w,h,pixels){
     if(min<near&&(d>=near)!==(e>=near)){
      const t=(near-d)/(e-d);
      screen[n++]=w/2+(xyz[j]+t*(xyz[k]-xyz[j]))*focus/near;
-     screen[n++]=h/2+(xyz[j+1]+t*(xyz[k+1]-xyz[j+1]))*focus/near;
+     screen[n++]=middle+(xyz[j+1]+t*(xyz[k+1]-xyz[j+1]))*focus/near;
      screen[n++]=1/near;mask=0;
     }
     if(d>=near){
-     const x=w/2+xyz[j]*focus/d,y=h/2+xyz[j+1]*focus/d;
+     const x=w/2+xyz[j]*focus/d,y=middle+xyz[j+1]*focus/d;
      mask&=(x<0?1:x>w?2:0)|(y<0?4:y>h?8:0);
      screen[n++]=x;screen[n++]=y;screen[n++]=1/d;
     }
@@ -74,9 +74,9 @@ function renderer(w,h,pixels){
  }
  function paint(cam,land,actors){
   cx=cam.x;cy=cam.y;cz=cam.z;co=Math.cos(cam.yaw);sy=Math.sin(cam.yaw);sp=Math.sin(cam.pitch);cp=Math.cos(cam.pitch);
-  focus=Math.max(h*.77,w*.42);
+  focus=cam.scale?w*cam.scale:Math.max(h*.77,w*.42);middle=h*(cam.center??.5);
   depth.fill(0);
-  const horizon=h*.5-focus*sp/cp;
+  const horizon=middle-focus*sp/cp;
   const [sx,sunY,d]=project(cx+39,cy+24,cz-75);
   const sun=focus*.049;
   for(let y=0;y<h;y++){

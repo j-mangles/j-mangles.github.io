@@ -240,7 +240,7 @@ function camera(p,first,pitch){
   if(blocked(x-sin(yaw)*i,z+cos(yaw)*i,.18,1.24+.29*i))break;
   distance=i;
  }
- return {x:x-sin(yaw)*distance,y:first?1.53:1.49+.29*distance,z:z+cos(yaw)*distance,yaw,pitch,show:distance>1.2};
+ return {x:x-sin(yaw)*distance,y:(first?1.53:1.49+.29*distance)+(town?.height?.(z)||0),z:z+cos(yaw)*distance,yaw,pitch,show:distance>1.2};
 }
 function explorer(step,walk,bonus){
  const swing=sin(step)*walk,bob=.042*abs(swing),coat=bonus?0x155c93:0x197e7e;
@@ -274,12 +274,12 @@ function animate(p,cam,phase,walk,time,found,tokens){
  mesh=[];
  if(cam.show){
   explorer(phase,walk,tokens.length===3);
-  const a=cos(p.yaw),b=sin(p.yaw);
+  const a=cos(p.yaw),b=sin(p.yaw),lift=town?.height?.(p.z)||0;
   for(let i=0;i<mesh.length;i+=10)for(let j=i;j<i+9;j+=3){
    const x=mesh[j],z=mesh[j+2];
-   mesh[j]=p.x+x*a-z*b;mesh[j+2]=p.z+x*b+z*a;
+   mesh[j]=p.x+x*a-z*b;mesh[j+1]+=lift;mesh[j+2]=p.z+x*b+z*a;
   }
-  disc(p.x-.17,p.z+.09,.6,.401,0x966144,.095);
+  disc(p.x-.17,p.z+.09,.6,.401,0x966144,lift+.095);
  }
  if(town){town.animate(time,found,cam.speaker==null?p:{...cam,carry:p.carry});return mesh}
  seals.forEach(([x,z],i)=>{

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-room="egypt" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102b30">
+<title>A Walk Through Thebes · Ancient Egypt</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="troy.css">
+<link rel="stylesheet" href="aegean.css">
+<link rel="stylesheet" href="thebes.css">
+</head>
+<body class="aegean thebes">
+<main aria-label="A walk through Thebes, a first-person Ancient Egypt investigation">
+ <canvas id="scene" tabindex="0" aria-label="First-person Egyptian town. Move with WASD or the arrows. Drag to look. E to investigate. C to change camera. J for your field journal."></canvas>
+ <div id="hud">
+  <header><div><h1>Thebes <span> Along the Nile</span></h1>
+   <p id="objective">Field stops · 0/8</p>
+   <p id="question">Start at the water gauge by the quay.</p></div>
+   <nav aria-label="Game controls">
+    <button id="camera" title="Switch view (C)" aria-label="Switch camera">
+     <svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></svg><span>Third person</span>
+    </button>
+    <button id="journal" title="Field journal (J)" aria-label="Open field journal">
+     <svg viewBox="0 0 24 24"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>Journal</span>
+    </button>
+    <button id="pause" title="Pause and controls (Esc)" aria-label="Pause and controls">
+     <svg viewBox="0 0 24 24"><path d="M8 4v16M16 4v16" stroke-width="4"/></svg>
+    </button>
+   </nav>
+  </header>
+  <button id="pin" aria-label="Walk to the next site" title="Walk to the next site"><span id="bearing"></span><i></i></button>
+  <div id="toast" role="status"></div>
+  <div id="lenses">
+   <button id="role" aria-label="Social lens. Change your role"><span>Social lens</span><b>Farmer</b></button>
+   <button id="era" aria-label="Era lens. Compare temple eras" aria-pressed="false"><span>Temple era</span><b>1250 BCE</b></button>
+  </div>
+  <div id="stick" aria-hidden="true"><i></i></div>
+  <div id="nearby"><button id="meet" hidden>Talk</button><button id="action" class="gold" hidden></button></div>
+  <footer>
+   <div id="legend"><span><kbd>WASD</kbd> Move</span><span><kbd>Drag</kbd> Look</span><span><kbd>Shift</kbd> Run</span><span><kbd>E</kbd> Inspect</span><span><kbd>C</kbd> View</span></div>
+   <div id="touch-hint">Move with the pad · Drag to look</div>
+   <button id="guide">Guided walk <span>→</span></button>
+  </footer>
+ </div>
+</main>
+<dialog id="panel" aria-labelledby="title">
+ <form method="dialog"><button aria-label="Back to the game" id="close">×</button></form>
+ <h2 id="title"></h2>
+ <div id="body"></div>
+</dialog>
+<noscript>Turn on JavaScript to play the Thebes walk.</noscript>
+<script src="lab-text-file.js"></script>
+<script src="troy-render.js?v=thebes1"></script>
+<script src="troy-world.js?v=thebes1"></script>
+<script src="thebes-world.js"></script>
+<script src="thebes-walk.js"></script>
+<script src="troy-game.js?v=thebes1"></script>
+</body>
+</html>
