@@ -11,7 +11,7 @@ const near=.09;
 function renderer(w,h,pixels){
  const depth=new Float32Array(w*h);
  const cols=new Uint32Array(pixels.buffer,pixels.byteOffset,w*h);
- let focus,middle,cx,cy,cz,sy,co,sp,cp;
+ let mist,focus,middle,cx,cy,cz,sy,co,sp,cp;
  function project(x,y,z){
   const side=(x-cx)*co+(z-cz)*sy, forward=(x-cx)*sy-(z-cz)*co;
   const d=forward*cp-(y-cy)*sp;
@@ -66,8 +66,8 @@ function renderer(w,h,pixels){
     }
    }
    if(mask||n<9)continue;
-   const fog=mesh[i+1]<.15&&mesh[i+4]<.15&&mesh[i+7]<.15?0:Math.max(0,Math.min(.84,((min+max)*.5-5)*.011));
-   const c=pixel(mix(mesh[i+9],0xffdfb9,fog));
+   const fog=mist!=null?Math.min(1,Math.max(0,((min+max)*.5-6)/27)):mesh[i+1]<.15&&mesh[i+4]<.15&&mesh[i+7]<.15?0:Math.max(0,Math.min(.84,((min+max)*.5-5)*.011));
+   const c=pixel(mix(mesh[i+9],mist??0xffdfb9,fog));
    triangle(screen[0],screen[1],screen[2],screen[3],screen[4],screen[5],screen[6],screen[7],screen[8],c);
    if(n===12)triangle(screen[0],screen[1],screen[2],screen[6],screen[7],screen[8],screen[9],screen[10],screen[11],c);
   }
@@ -76,6 +76,8 @@ function renderer(w,h,pixels){
   cx=cam.x;cy=cam.y;cz=cam.z;co=Math.cos(cam.yaw);sy=Math.sin(cam.yaw);sp=Math.sin(cam.pitch);cp=Math.cos(cam.pitch);
   focus=cam.scale?w*cam.scale:Math.max(h*.77,w*.42);middle=h*(cam.center??.5);
   depth.fill(0);
+  mist=cam.mist;
+  if(mist!=null){cols.fill(pixel(mist));draw(land);draw(actors);return}
   const horizon=middle-focus*sp/cp;
   const [sx,sunY,d]=project(cx+39,cy+24,cz-75);
   const sun=focus*.049;

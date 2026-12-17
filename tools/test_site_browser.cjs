@@ -643,6 +643,76 @@ async function checkFieldActivities(page){
  assert.equal(await el("#rule-1").inputValue(),"");
  await page.setViewportSize(initial);
 }
+async function checkOxygenRun(page,phone=false){
+ const old=page.viewportSize(),width=old.width;
+ if(!phone)await page.setViewportSize({width:1280,height:900});
+ const at=s=>page.locator(s).first(),click=s=>at(s).click(),pick=i=>click('[data-pick="'+i+'"]');
+ const photo=async name=>{
+  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  await checkNoHorizontalOverflow(page,"Oxygen Run "+name);
+  if(await at("#panel").isVisible())assert.ok(await at("#panel").evaluate(e=>e.scrollWidth<=e.clientWidth+2));
+  await capture(page,"oxygen-"+name+"-"+width);
+ };
+ const time=async v=>at("#time").evaluate((e,i)=>{e.value=String(i);e.dispatchEvent(new Event("input",{bubbles:true}))},v);
+ const targets=async()=>{
+  await at(".pick").waitFor();
+  assert.ok(await page.evaluate(()=>{
+   const bottom=document.getElementById("task").getBoundingClientRect().top;
+   return [...document.querySelectorAll(".pick>span")].every(b=>{
+    const r=b.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.bottom<bottom+1;
+   });
+  }),"Every control fits above the question.");
+ };
+ await goto(page,"/science/","#science-labs-link");
+ await page.evaluate(()=>document.fonts.ready);await photo("science");
+ await click("#science-labs-link");await at("#lab-search").fill("Oxygen Run");
+ await photo("labs");await click('a[href="oxygen-run.html"]');await targets();await photo("start");
+ await click("#map");await photo("map");await click("#resume");
+ if(phone){
+  await at('[data-pick="1"]').tap();await photo("blood");await click("#next");
+  await at("#auto").tap();await photo("flight");await click("#skip");
+  await targets();await photo("vessel");await pick(2);await click("#next");
+  await click("#map");await click('[data-jump="6"]');await targets();await photo("cell");
+  await pick(2);await photo("equation");await click("#next");
+  await click("#pulse");await time(0);await click("#record");await time(8);await photo("graph");
+  await click("#log");await at("#note1").fill("The pulmonary vein is an exception.");
+  await page.reload();await at("#picks .pick").waitFor();
+  assert.match(await at("#zone").innerText(),/Leaving the muscle/);
+  await click("#map");await click("#report");
+  assert.match(await at("#note1").inputValue(),/pulmonary/);await photo("writing");
+  return;
+ }
+ await pick(0);assert.match(await at("#feedback").innerText(),/infection/);await photo("hint");
+ for(const [i,n] of [1,2,0,1,2,0,2,1,0,2,1].entries()){
+  await targets();
+  if([2,4,6,7,10].includes(i))await photo("stop"+i);
+  if(i===1)await page.keyboard.press("3");else await pick(n);
+  await at("#next").waitFor();
+  if(i!==6)assert.ok(await at("#body img").evaluate(async e=>{await e.decode();return e.naturalWidth>0}));
+  if([0,2,6].includes(i))await photo("recap"+i);
+  if(i===3){await click("#direct");continue}
+  await click("#next");
+  if(i===0){
+   await click("#auto");await photo("flight");
+   await at("#continue").waitFor({timeout:24000});assert.match(await at("#title").innerText(),/4 of 4/);await click("#continue");
+  }
+  if(i===7){await page.keyboard.down("d");await page.waitForTimeout(100);await page.keyboard.up("d");await click("#pause");await click("#resume");await click("#skip")}
+ }
+ await time(0);await click("#record");await time(8);await click("#record");await time(12);await click("#record");assert.match(await at("#tip").innerText(),/earliest/);
+ await time(13);await click("#record");await photo("graph");
+ await click("#log");await at("#note0").fill("Oxygen diffuses into the muscle.");await photo("report");
+ const [file]=await Promise.all([page.waitForEvent("download"),click("#download")]);
+ const txt=fs.readFileSync(await file.path(),"utf8");
+ for(const v of ["11 of 11","Oxygen diffuses","Minute 8 · 142 bpm","Minute 13 · 76 bpm","Recovery check · Complete","Oxygen loaded","Lung capillary"])assert.ok(txt.includes(v),v);
+ await click('[data-fix="0"]');await pick(1);await click("#next");assert.equal(await page.locator("[data-fix]").count(),0);
+ await click("#back");await click("#pause");page.once("dialog",d=>d.accept());await click("#reset");
+ await click("#map");assert.match(await at(".mark").innerText(),/0 of 11/);await click("#resume");
+ await goto(page,"/science/#cells/circulatory",'a[href="oxygen-run.html#heart"]');await photo("lesson");
+ await click('a[href="oxygen-run.html#heart"]');await at(".pick").waitFor();
+ assert.match(await at("#zone").innerText(),/Leaving the lungs/);
+ await page.setViewportSize(old);
+}
+
 async function checkThebes(page,phone=false){
  const old=page.viewportSize(),width=old.width,at=s=>page.locator(s).first(),click=s=>at(s).click();
  if(!phone)await page.setViewportSize({width:1280,height:900});
@@ -1536,6 +1606,8 @@ async function settlement(page,width){
   page=await browser.newPage({viewport:{width:1280,height:800},deviceScaleFactor:1,reducedMotion:"reduce"});
   const jsErrors=[];
   page.on("pageerror",err=>jsErrors.push({url:page.url(),message:err.message}));
+  stage="Oxygen Run";
+  await checkOxygenRun(page);
   stage="Thebes field journal";
   await checkThebes(page);
   stage="Aegean walk";
@@ -2087,6 +2159,8 @@ async function settlement(page,width){
   await goto(phone,"/",".home-tiles .home-tile");
   await checkNoHorizontalOverflow(phone,"Homepage mobile");
   await capture(phone,"home-mobile");
+  stage="Oxygen Run on phones";
+  await checkOxygenRun(phone,true);
   stage="Thebes on phones";
   await checkThebes(phone,true);
   stage="Aegean walk on phones";
