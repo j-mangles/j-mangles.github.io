@@ -65,3 +65,10 @@
  .thebes #nearby{max-width:54%}
  .thebes table{font-size:12px}
 }
+.thebes .sourceView{width:min(585px,94vw)}
+.thebes dialog #nebamun{height:auto;max-height:47dvh;background:var(--card)}
+.thebes .sourceView blockquote{font:550 22px/1.25 var(--serif);margin:18px 0 8px}
+.thebes .comparison{font-weight:650;margin:15px 0;font-size:15px}
+.thebes .comparison div{background:#e3d6b8;margin:5px 0 10px}
+.thebes .comparison i{display:block;height:12px;background:var(--teal)}
+.thebes #source,.thebes #swap{margin:4px 6px 4px 0}

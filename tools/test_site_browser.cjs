@@ -691,8 +691,10 @@ async function checkThebes(page,phone=false){
  await click("#onward");await inspect();await click("#lift");await click("#lift");await photo("field");await check(2);
  await click("#onward");await inspect();await photo("barge");await check(2,0);
  await click("#onward");await inspect();await click('[data-goods="0"]');await click('[data-goods="2"]');await photo("trade");await check(0);
- await click("#onward");await inspect();await photo("scribe");await check(1);
- await click("#onward");await inspect();await photo("mural");await check(1,2);
+ await click("#onward");await inspect();await photo("scribe");await click("#source");await photo("compare");await click("#model");await check(1);
+ await click("#onward");await inspect();await photo("mural");await click("#source");
+ assert.ok(await at("#nebamun").evaluate(async e=>{await e.decode();return e.naturalWidth>0}));
+ await photo("source");await click("#model");await check(1,2);
  await click("#onward");await inspect();await photo("gate");await click("#pass");
  await inspect();assert.ok(await at("#inspect").isDisabled());
  await photo("columns");await click("#swap");await photo("ruins");await click("#swap");await check(0);

@@ -22,7 +22,7 @@ const stops=[
  hint:"Look for a transport record from the project and physical evidence of meals.",
  recap:"The Nile carried heavy cargo. Merer recorded boat trips to Giza. The village, food remains and burials support an organized workforce of skilled crews and farmers who owed labour. This challenges the story that enslaved people built the pyramids."},
  {name:"Barter Market",lesson:8,action:"Make a trade",
- clue:"The trader wants goods worth 7 deben. Balance the two pans with a bundle from the market. These are practice prices.",
+ clue:"The trader asks 7 deben for a goat. Choose goods worth that much. The pans compare value. The prices are made up for practice.",
  prompt:"The merchant accepts your goods. What did the two of you use the deben for?",
  options:["To compare value using a standard weight","To count the coins you handed over","To tell how much the goat weighed"],right:[0],
  hint:"Different goods could have equal value, even if they weighed different amounts.",
@@ -184,6 +184,22 @@ town.play=function({$,p,dialog,open,save,walkTo,dist,toast,land,stopWalk,redraw}
   else p.miss=p.miss.filter(j=>j!==i);
   save();recap(i);
  }
+ const sources={
+  2:["Merer’s logbook",
+     '<p class="source">Giza · Old Kingdom · Lesson 3</p><p>Merer, an official, kept a record of limestone deliveries by boat. Archaeologists found his logbook in 2013.</p><p>Compare that record with this model cargo barge. Which part of the scene does the log support? Could it tell you what sort of ramp the crew used once they reached land?</p><p class="small">Class booklet summary. Giza’s pyramids were already ancient by the time of this walk.</p>'],
+  4:["Was a scribe’s life easy?",
+     '<p class="source">Lesson 6 · Two sources from different periods</p><blockquote>“There is no profession free of directors, except the scribe – he IS the director.”</blockquote><p class="small">The Satire of the Trades · Middle Kingdom. Translation by Digital Egypt for Universities, UCL.</p><p>Now look at physical evidence from earlier Egypt. In a study of 69 men buried at Abusir, 30 were identified as scribes. Researchers found jaw damage more often among the scribes.</p><div class="comparison">Scribes · about 64%<div><i style="width:64%"></i></div>Other men · about 30%<div><i style="width:30%"></i></div></div><p class="small">Abusir study, 2024 · Figures from your class booklet. This small sample cannot speak for every scribe.</p><p>What might Khety have left out of his sales pitch to Pepi?</p>'],
+  5:["Nebamun in the marshes",
+     '<p class="source">Thebes · Around 1350 BCE · Lesson 5</p><figure><img id="nebamun" src="img/nebamun-marshes.jpg" alt="Nebamun faces left with both shoulders visible. His wife stands behind him and his smaller daughter sits at his feet."><figcaption>Nebamun hunting in the marshes · British Museum · Public domain</figcaption></figure><p>Look at Nebamun’s eye, shoulders and feet. Which details match the artist’s practice wall? Who stands out because of their size?</p>'],
+  6:["How big was Karnak?",
+     '<p class="source">Thebes · Lesson 5</p><p>Count the columns on one side of the central aisle in the game. There are nine on each side. The Great Hypostyle Hall at Karnak had <strong>134 columns</strong>. The tallest rose about 21 metres.</p><p>Imagine walking between those columns. How would the hall change what you could see of the sanctuary?</p><p class="small">The game compresses the space so you can walk the route in class. The figures for Karnak come from the unit booklet.</p>']
+ };
+ function compare(i){
+  const [title,material]=sources[i];
+  modal(title,material+row(btn("model","Back to the scene"),btn("evidence","Check the evidence",true)),"sourceView");
+  $("model").onclick=()=>study(i);$("evidence").onclick=()=>challenge(i);
+  if(i===6&&p.seen.length!==2)$("evidence").hidden=true;
+ }
  function study(i){
   studying=i;choices=[];offer=[];level=1;town.offer=town.lift=0;town.gauge=1;
   const s=stops[i];
@@ -194,7 +210,9 @@ town.play=function({$,p,dialog,open,save,walkTo,dist,toast,land,stopWalk,redraw}
    action='<div class="goods">'+goods.map(([v,n],j)=>'<button class="choice" data-goods="'+j+'" aria-pressed="false">'+v+' · '+n+'</button>').join("")+'</div><p id="readout" role="status">0 of 7 deben offered</p>';ready=false;
   }
   if(i>=6){action=btn("swap","Show "+modes[+!p.ruins]);ready=i===6?p.seen.length===2:!p.ruins}
+  if(sources[i])action=action+btn("source",["","","About Merer’s record","","Compare two sources","See the real painting","Compare with Karnak"][i],true);
   modal(s.name,'<p class="source">Stop '+(i+1)+' · Lesson '+s.lesson+'</p><p>'+s.clue+'</p>'+action+row(btn("inspect","Check the evidence")),"exhibit");
+  if(sources[i])$("source").onclick=()=>compare(i);
   const inspect=$("inspect");inspect.disabled=!ready;
   if(i===0)for(const b of body.querySelectorAll("[data-band]"))b.onclick=()=>{
    level=town.gauge=+b.dataset.band;

@@ -70,7 +70,7 @@ function build(tools){
   }
   for(const s of [-1,1])ring(x+a+s*.24,h-.67,z,.11,.66,.18,0xaa471e,6);
  }
- for(const v of [[-4.1,18,5.8],[9,20.6,5.9],[-12.1,15.1,5],[-13.63,9.12,6],[-5.6,1,6.3],[4.6,7,5.8],[14.1,12,5.4],[11.9,23,5.8],[-10,-3,5.3],[12.5,-3,6]])palm(...v);
+ for(const v of [[-4.1,18,5.8],[9,20.6,5.9],[-12.1,15.1,5],[-14.62,10.9,6],[-6.3,1.95,6.3],[4.6,7,5.8],[14.1,12,5.4],[11.9,23,5.8],[-10,-3,5.3],[12.5,-2.4,6]])palm(...v);
  for(let i=0;i<11;i++)palm(-33-rand()*3,6*i-28,4+rand()*4);
  for(let i=0;i<12;i++){
   const x=i%2?17.9:-9.8,z=i%2?i*2.92-10:28;
@@ -155,10 +155,10 @@ function build(tools){
   }
   block(x,b+.687,z+.21,.086,.023,.031,0x522a1b);
  }
- person(-10.4,23.5,skin,ivory,ink);person(-5.35,11.4,0x75361f,red,ink);
+ person(-10.4,24.2,skin,ivory,ink);person(-5.35,11.4,0x75361f,red,ink);
  person(-12.22,1.7,0x703b21,ivory,ivory);person(5.1,15,skin,teal,ink);
  person(10,8.46,0x783920,ivory,ink,true);person(9.05,.44,skin,ivory,ink);
- person(2.53,-2.9,0x793a24,ivory,ivory);
+ person(2.19,-1.32,0x793a24,ivory,ivory);
  for(const [x,z] of [[-10.4,21.9],[-11.15,21.9],[6.9,16.6],[7.67,16.55],[12.5,10.7],[-11,1.6],[-6.45,5.05]])jar(x,z,.75);
  for(const s of [-1,1])for(const j of [-1,1])beam([5+s*2,.01,15.43+j*1.57],[5+s*2,3.04,15.43+j*1.57],.073,wood);
  for(let i=0;i<10;i++){
@@ -284,8 +284,8 @@ function build(tools){
    }
   }
   for(let i=0;i<3;i++)for(let j=0;j<3;j++){
-   const z=-13.82-2.94*i;
-   column(s*(2.86+j*2.96),z,height(z),6.06-height(z),1.46,ruins?1:.83-j*.11,(i+j+(s>0?0:1))%3===0);
+   const z=-14-3*i;
+   column(s*(3+j*3),z,height(z),6.06-height(z),1.46,ruins?1:.83-j*.11,(i+j+(s>0?0:1))%3===0);
   }
   wall(s*5,-24.83,.48,4.1,7.27,paint(0xab663e,.64),1.31);
   for(const v of [-24,-26.34]){
@@ -315,7 +315,7 @@ function build(tools){
     flat(x,a,y-.016,.135,.023,gold);flat(x,a,y-.018,.023,.135,gold);
    }
   }
-  for(const z of [-13.82,-16.76,-19.7])block(0,5.86,z,21,.44,.64,0x603c32);
+  for(const z of [-14,-17,-20])block(0,5.86,z,21,.44,.64,0x603c32);
  }else{
   for(const x of [-6,3])block(x,6.25,-15.2,1.45,.5,4,0xbc9268);
  }

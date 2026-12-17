@@ -24,6 +24,9 @@ const makeView=()=>{
  assert.ok(new Set(new Uint32Array(pixels.buffer)).size>50);
  return pixels;
 };
+for(const x of [-7.5,-4.5,4.5,7.5]){
+ for(const z of [-18.5,-15.5])assert.ok(Troy.route({x,z},t.sites[0]).length,"route out of column hall");
+}
 const painted=makeView();
 t.ruins=true;assert.notDeepEqual(makeView(),painted);
 assert.ok(t.height(-8)<t.height(-16)&&t.height(-16)<t.height(-24));
