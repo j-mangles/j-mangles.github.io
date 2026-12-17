@@ -667,7 +667,12 @@ async function checkOxygenRun(page,phone=false){
  await page.evaluate(()=>document.fonts.ready);await photo("science");
  await click('.sz-hero a[href="labs.html"]');await at("#lab-search").fill("Oxygen Run");
  await photo("labs");await click('a[href="oxygen-run.html"]');await targets();await photo("start");
- await click("#map");await photo("map");await click("#resume");
+ await click("#map");
+ assert.equal(await page.locator("#delivery .rowline").count(),7);
+ assert.equal(await page.locator("#returnTrip .rowline").count(),4);
+ assert.match(await at("#delivery .rowline").innerText(),/Lung capillary/);
+ assert.match(await at("#returnTrip .rowline").innerText(),/Leaving the muscle/);
+ await photo("map");await click("#resume");
  if(phone){
   await at('[data-pick="1"]').tap();await photo("blood");await click("#next");
   await at("#auto").tap();await photo("flight");await click("#skip");

@@ -7,6 +7,7 @@
 body{background:var(--bg);color:var(--paper);margin:0;overflow:hidden;overscroll-behavior:none}
 button,textarea,input{font:inherit}
 button,a,input,summary{touch-action:manipulation}
+.pick{-webkit-tap-highlight-color:transparent}
 button{color:inherit;cursor:pointer;font-weight:650;min-height:44px;padding:9px 15px;border:1px solid transparent;border-radius:9px;background:var(--glass)}
 button:disabled{opacity:.55;cursor:default}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}

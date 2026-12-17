@@ -69,7 +69,7 @@ function renderView(){
  const frameKind=flight&&flight.i===3?"artery":kind;
  const cam={x:cameraX,y:cameraY,z:0,yaw:0,pitch:0,scale:focus,center:mid,mist:kind==="cell"?0x123855:kind==="return"?0x46152c:0x5e1632};
  if(zoom&&innerWidth>=940){
-  cam.x=look.x+1.25;cam.y=look.y;cam.z=-look.d+5*focus;cam.center=.5;
+  cam.x=look.x+1.37;cam.y=look.y;cam.z=-look.d+5.52*focus;cam.center=.5;
  }else if(flight){cam.center=.45;cam.scale=Math.min(.88,.84*height/width)}
  const geometry=world({time:t,beat,kind:frameKind,travel,aims:zoom?[{...look,type:look.type}]:objects,
   flight:flight?flight.rings.slice(flight.n):null});
@@ -169,7 +169,7 @@ function recap(i,play){
  const s=stops[i],l=lesson(s.lesson);
  if(play){chosen=s.answer;$("run").classList.add("zoom")}
  const isFlight=s.flight&&play&&!inReplay;
- let main=inReplay?"Back to report":i===stops.length-1?"Check recovery":isFlight?"Pilot the flight":"Continue";
+ const main=inReplay?"Back to report":i===stops.length-1?"Check recovery":isFlight?"Pilot the flight":"Continue";
  open("recap",s.result,
    '<p class="mark">'+(play?"Checkpoint "+(i+1)+" complete":"Collected recap")+' · Lesson '+l.n+'</p><p>'+s.note+'</p>'+picture(s)+
    (isFlight?'<p class="small">Steer through four tracer rings. Missed rings only affect your flight score.</p>':"")+
@@ -322,11 +322,12 @@ function route(){
     '<small>'+(done?'✓ '+s.result:i===p.index?'Current checkpoint':'Lesson '+lesson(s.lesson).n)+'</small></b>'+
     (done?'<button class="light" data-read="'+i+'">Recap</button>':"")+
     '<button data-jump="'+i+'">'+(done?'Replay':'Go')+'</button></div>';
- }).join("");
+ });
  open("map","Your route",'<p class="mark">'+p.done.length+' of 11 checkpoints · '+p.readings.length+' of 3 pulse readings</p>'+
   '<p>Follow oxygen from the lungs to a muscle. Then follow a different marker carrying carbon dioxide back to the lungs.</p>'+
   row(btn("report","Flight log"),btn("graphOpen","Heart rate",true),btn("resume","Resume",true))+
-  '<h3>Oxygen delivery</h3>'+rows.slice(0,7)+'<h3>Carbon dioxide return</h3>'+rows.slice(7)+
+  '<section id="delivery"><h3>Oxygen delivery</h3>'+rows.slice(0,7).join("")+'</section>'+
+  '<section id="returnTrip"><h3>Carbon dioxide return</h3>'+rows.slice(7).join("")+'</section>'+
   '<p class="small">Jump to any checkpoint. Gates are choices in a learning model. Objects, distances, speed and colours are simplified.</p>');
  $("report").onclick=report;$("graphOpen").onclick=()=>graph(false);$("resume").onclick=back;
  for(const b of body.querySelectorAll("[data-read]"))b.onclick=()=>recap(+b.dataset.read,false);
