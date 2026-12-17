@@ -167,7 +167,7 @@ function makeWorld(){
     if(v.d<=.22||v.d>=31)continue;
     hoop(v.x,v.y,v.d,v.r,colour,.092);
     hoop(v.x,v.y,v.d+.24,v.r+.12,0xffffff,.025);
-    model(v.tag,v.x,v.y,v.d,.34,t,0);
+    model(v.tag,v.x,v.y,v.d,.34*min(1,v.d/2.3),t,0);
    }
   }else aims.forEach((v,i)=>model(v.type,v.x,v.y,v.d,v.r,t,i));
   mesh.length=size;

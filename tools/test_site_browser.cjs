@@ -663,9 +663,9 @@ async function checkOxygenRun(page,phone=false){
    });
   }),"Every control fits above the question.");
  };
- await goto(page,"/science/","#science-labs-link");
+ await goto(page,"/science/",'.sz-hero a[href="oxygen-run.html"]');
  await page.evaluate(()=>document.fonts.ready);await photo("science");
- await click("#science-labs-link");await at("#lab-search").fill("Oxygen Run");
+ await click('.sz-hero a[href="labs.html"]');await at("#lab-search").fill("Oxygen Run");
  await photo("labs");await click('a[href="oxygen-run.html"]');await targets();await photo("start");
  await click("#map");await photo("map");await click("#resume");
  if(phone){

@@ -73,7 +73,7 @@ function render(el,{go}){
     <h1>From the Sun<br>to a single particle</h1>
     <p class="sz-lede">This year we zoom in, one unit at a time. We start out in space and end inside a drop of water. Scroll down through the year, or jump to where we are.</p>
     ${now?`<a class="sz-btn" href="#${now.id}" data-go="${now.id}">Go to ${esc(unit(now.id).name)} &rarr;</a>`:""}
-    <a class="sz-btn sz-ghost" href="#overview" data-go="overview">Course map</a><a class="sz-btn sz-ghost" href="#resources" data-go="resources">Resource Library</a><a class="sz-btn sz-ghost" href="labs.html">Interactive Labs</a></header>
+    <a class="sz-btn sz-ghost" href="#overview" data-go="overview">Course map</a><a class="sz-btn sz-ghost" href="#resources" data-go="resources">Resource Library</a><a class="sz-btn sz-ghost" href="labs.html">Interactive Labs</a><a class="sz-btn sz-ghost" href="oxygen-run.html">Oxygen Run · 3D game</a></header>
    <ol class="sz-levels">${LEVELS.map((L,i)=>{const u=unit(L.id),n=(u.lessons||[]).length,here=u.status==="now";
     return `<li class="sz-level s-${esc(u.status||"soon")}" style="--tint:${L.tint}" id="zoom-${L.id}">
      <div class="sz-ruler" aria-hidden="true"><b>${L.exp}</b><span>${esc(L.scale)}</span><i>${esc(L.what)}</i></div>
