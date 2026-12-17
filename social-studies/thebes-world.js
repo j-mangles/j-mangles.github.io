@@ -156,7 +156,7 @@ function build(tools){
   block(x,b+.687,z+.21,.086,.023,.031,0x522a1b);
  }
  person(-10.4,24.2,skin,ivory,ink);person(-5.35,11.4,0x75361f,red,ink);
- person(-12.22,1.7,0x703b21,ivory,ivory);person(5.1,15,skin,teal,ink);
+ person(-12.22,1.7,0x703b21,ivory,ivory);person(5.51,14.93,skin,teal,ink);
  person(10,8.46,0x783920,ivory,ink,true);person(9.05,.44,skin,ivory,ink);
  person(2.19,-1.32,0x793a24,ivory,ivory);
  for(const [x,z] of [[-10.4,21.9],[-11.15,21.9],[6.9,16.6],[7.67,16.55],[12.5,10.7],[-11,1.6],[-6.45,5.05]])jar(x,z,.75);
@@ -251,7 +251,7 @@ function build(tools){
     const c=j===1?red:blue;
     quad([f,12.58,-3.27],[f+2.19,12.3,-2.92],[f+2.19,9.74,-2.92],[f,10.13,-3.27],c);
     tri([f+2.19,9.74,-2.92],[f+1.32,9.93,-3.1],[f+2.54,8.84,-2.78],c);
-    solid(f,-3.28,.18,.18,13);
+
    }
    // Recessed painted panels with processional figures.
    block(x,1.18,-3.69,5.51,7.6,.35,0xefd193);
@@ -263,6 +263,8 @@ function build(tools){
     block(x+j*.67,7.86,-3.422,.49,.172,.059,blue);
    }
   }
+  // Keep collision boundaries stable when switching era beside a flagpole.
+  for(const j of [-1,1])solid(x+j*3.06,-3.28,.18,.18,13);
   // Paired tapered obelisks and avenue.
   const a=s*3.57;
   wall(a,2,1.51,.57,1.51,paint(red));cast(a,2,1.41,1.41,7.33);
@@ -390,7 +392,7 @@ function portrait(i,ratio){
  const wide=ratio>=1.14;
  const [x,y,z,tx,ty,tz]=[
   [-11.44,1.86,22.57,-14.73,1.1,19.5],[-9.3,2.81,17.48,-9,1.48,11.35],
-  [-10.12,2.4,5.07,-17.7,3.35,3],[5,1.56,19.29,5,1.29,16],
+  [-10.12,2.4,5.07,-17.7,3.35,3],[5,2.86,19.29,5,1.32,16],
   [10,1.64,11.39,10,.87,8.85],[7,1.87,5.42,7,1.81,.12],
   [0,2.25,-12.96,0,3.76,-19],[0,2.99,-21.99,0,3.16,-26.4]
  ][i];

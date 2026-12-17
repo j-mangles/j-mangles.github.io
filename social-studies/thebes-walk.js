@@ -80,8 +80,10 @@ Object.assign(town,{stops,answers,worth,destination});
 town.play=function({$,p,dialog,open,save,walkTo,dist,toast,land,stopWalk,redraw}){
  const {sites}=town;
  const arrived=/^#stop([1-8])$/.exec(location.hash);
- if(arrived)p.selected=+arrived[1]-1;
- let studying=-1,choices=[],offer=[],level=1,repeat=!!arrived;
+ // Honour a lesson link on entry. A reload should resume the active route.
+ const followLink=arrived&&(!p.found.length||performance.getEntriesByType("navigation")[0]?.type!=="reload");
+ if(followLink)p.selected=+arrived[1]-1;
+ let studying=-1,choices=[],offer=[],level=1,repeat=!!followLink;
  const body=$("body"),found=i=>p.found.includes(i);
  const set=(el,v)=>{if(el.textContent!==v)el.textContent=v};
  const label=i=>i<8?stops[i].name:sites[i].name;
@@ -196,9 +198,9 @@ town.play=function({$,p,dialog,open,save,walkTo,dist,toast,land,stopWalk,redraw}
  };
  function compare(i){
   const [title,material]=sources[i];
-  modal(title,material+row(btn("model","Back to the scene"),btn("evidence","Check the evidence",true)),"sourceView");
-  $("model").onclick=()=>study(i);$("evidence").onclick=()=>challenge(i);
-  if(i===6&&p.seen.length!==2)$("evidence").hidden=true;
+  modal(title,material+row(btn("model","Back to the scene"),btn("fromSource","Check the evidence",true)),"sourceView");
+  $("model").onclick=()=>study(i);$("fromSource").onclick=()=>challenge(i);
+  if(i===6&&p.seen.length!==2)$("fromSource").hidden=true;
  }
  function study(i){
   studying=i;choices=[];offer=[];level=1;town.offer=town.lift=0;town.gauge=1;

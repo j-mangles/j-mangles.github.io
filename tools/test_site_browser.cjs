@@ -674,6 +674,8 @@ async function checkThebes(page,phone=false){
   await click("[data-goods='2']");await photo("trade");await check(0);
   await at("#e6").fill("Linen and grain covered the price.");await click("#free");
   await page.reload();await at("#pin[style]").waitFor();
+  assert.match(await at("#bearing").innerText(),/Nile quay/);
+  assert.match(await at("#objective").innerText(),/1\/8/);
   await click("#journal");await click("#book");
   await at("#e6").evaluate(e=>e.closest("details").open=true);
   assert.match(await at("#e6").inputValue(),/Linen/);await photo("writing");
