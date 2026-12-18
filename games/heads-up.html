@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heads Up · Mr. Mangles' Class</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0f5132,#0a2e1d);--card:light-dark(#fff,#13261c);--cardink:light-dark(#0f2a1c,#f3f7f4);--red:#d62b2b;--gold:#ffd54a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:#fff;font:17px/1.5 Fredoka,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:20px 16px}
+h1{margin:0 0 12px;font-size:clamp(28px,5vw,44px);line-height:1.05}
+.top{display:flex;gap:24px;justify-content:center;font-size:clamp(22px,4vw,34px);font-weight:700;margin-bottom:12px}
+#time.low{color:var(--gold)}
+#card{width:min(100%,1000px);min-height:50vh;background:var(--card);color:var(--cardink);border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:12px}
+#word{font-weight:700;font-size:clamp(44px,11vw,130px);line-height:1.05}
+#sub{font-size:18px;opacity:.75}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+button{min-height:60px;padding:0 30px;border-radius:30px;border:0;font:700 22px Fredoka,sans-serif;cursor:pointer}
+#got{background:#2ea44f;color:#fff}#pass{background:var(--red);color:#fff}#start{background:var(--gold);color:#1a1a1a}
+input{font:16px Fredoka,sans-serif;min-height:48px;padding:0 14px;border-radius:24px;border:0;width:min(100%,260px)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#board{width:min(100%,600px);margin-top:22px}
+#board h2{font-size:22px;margin:0 0 6px}
+#board ol{margin:0;padding-left:24px;font-size:19px}
+#list{font-size:16px;opacity:.8;max-width:700px}
+.hint{font-size:14px;opacity:.8;margin-top:10px;text-align:center}
+.dk{min-height:44px;padding:0 18px;font-size:16px;font-weight:600;background:transparent;color:#fff;border:2px solid #fff}
+.dk[aria-pressed=true]{background:#fff;color:#0f5132}
+#decks{margin:0 0 12px}
+[hidden]{display:none!important}
+.back{align-self:flex-start;color:#fff;font-size:16px;margin-bottom:8px}
+</style></head><body>
+<a class="back" href="../">← Mr. Mangles' Class</a>
+<h1>Heads Up</h1>
+<div class="top"><span>⏱ <span id="time">60</span></span><span>Score: <span id="score">0</span></span></div>
+<div id="card"><div id="word">Ready?</div><div id="sub">Pick a deck, type the player's name, then press Start. Hold the screen so the class can see it.</div><div id="list"></div></div>
+<div class="row" id="decks"></div>
+<div class="row" id="setup"><input id="name" placeholder="Player's name" aria-label="Player's name"><button id="start">Start 1 minute</button></div>
+<div class="row" id="play" hidden><button id="got">Got it ✓</button><button id="pass">Pass</button></div>
+<div class="hint">Keyboard: Space or → for Got it, ← for Pass.</div>
+<div id="board" hidden><h2>Scoreboard</h2><ol id="scores"></ol></div>
+<script>
+{
+const D={"Holiday":["snowman","candy cane","mittens","present","Christmas tree","igloo","sled","snowflake","star","bell","stocking","cookie","reindeer","gingerbread house","hot chocolate","snow angel","penguin","chimney","icicle","toque","polar bear","wreath","fireplace","skates","snowball fight","ugly sweater","Zamboni","tobogganing","building a snow fort","shovelling the driveway","elf","wrapping presents","hockey game","Santa","Grinch","Rudolph","candle","ornament","sleigh","North Pole","winter boots","scarf","marshmallow","eggnog","mistletoe","nutcracker","fruitcake","Frosty","ice fishing","snowplow","blizzard","hibernating bear","New Year's Eve","fireworks","Jingle Bells","holiday movie","school concert","Christmas lights","cozy blanket","sledding hill","gift card","snow globe","advent calendar","tinsel","candy canes on the tree","Santa's workshop","stocking stuffer","carolling","snow day","frozen pond","hot tub in winter","ice castle","polar express","dreidel","menorah","latkes","Kwanzaa candles","holiday sweater party","secret Santa","boxing day sale","snowmobile","cross-country skiing","ice skating rink","chopping wood","building a gingerbread man","leaving cookies for Santa","milk and cookies","reindeer games","elf ears","candy cane stripes","snow pants"],
+"Animals":["giraffe","kangaroo","octopus","penguin","moose","beaver","polar bear","hamster","shark","flamingo","sloth","skunk","peacock","bald eagle","jellyfish","raccoon","turtle","gorilla","bat","walrus","chameleon","porcupine","goldfish","owl","crocodile","zebra","squirrel","dolphin","snail","wolf","cheetah","hippo","rhino","koala","panda","camel","llama","ostrich","parrot","penguin chick","lobster","crab","seal","orca","starfish","seahorse","frog","toad","lizard","snake","spider","ant","bee","butterfly","ladybug","mosquito","dragonfly","deer","fox","coyote","bison","horse","pig","cow","goat","sheep","chicken","duck","goose","rabbit","mouse","hedgehog","otter","lion","tiger","leopard","hyena","elephant","monkey","armadillo","narwhal","pufferfish","woodpecker"],
+"Sports":["volleyball","hockey","basketball","soccer","curling","skateboarding","swimming","baseball","football","tennis","snowboarding","bowling","golf","gymnastics","wrestling","dodgeball","badminton","lacrosse","track and field","rock climbing","figure skating","boxing","fishing","surfing","karate","ping pong","skiing","cycling","referee","Stanley Cup","Olympics","goalie","slap shot","touchdown","home run","slam dunk","penalty kick","hat trick","spike","serve","bump","set","dig","water polo","diving","rowing","canoeing","kayaking","archery","fencing","horse racing","car racing","BMX","parkour","yoga","weightlifting","marathon","relay race","high jump","long jump","pole vault","hurdles","javelin","discus","shot put","cheerleading","dance","ultimate frisbee","kickball","four square","tetherball","tug of war","arm wrestling","sumo wrestling","trampoline","mascot","scoreboard","whistle","trophy","gold medal"],
+"Food":["pizza","poutine","tacos","sushi","pancakes","popcorn","spaghetti","hot dog","ice cream","french fries","chicken nuggets","grilled cheese","Kraft Dinner","perogies","watermelon","banana","cereal","nachos","cheeseburger","doughnut","bacon","maple syrup","birthday cake","s'mores","corn on the cob","pickle","bubble gum","milkshake","apple pie","ketchup chips","lasagna","burrito","quesadilla","ramen","dumplings","fried rice","butter chicken","shawarma","bannock","meatballs","mac and cheese","chicken wings","ribs","steak","salad","soup","sandwich","peanut butter and jelly","waffles","French toast","scrambled eggs","bagel","cinnamon bun","muffin","cookie","brownie","cupcake","cheesecake","Jell-O","pudding","candy floss","lollipop","gummy bears","chocolate bar","granola bar","strawberry","pineapple","grapes","orange","carrot","broccoli","potato","onion","lemon","coconut","avocado","smoothie","lemonade","hot sauce","mustard"],
+"Movies & TV":["Frozen","Toy Story","Spider-Man","Shrek","Harry Potter","Home Alone","Minions","Star Wars","SpongeBob","The Lion King","Finding Nemo","Elf","The Grinch","Batman","Cars","Moana","Encanto","Kung Fu Panda","Ghostbusters","Jurassic Park","Pokémon","The Simpsons","Scooby-Doo","Inside Out","Despicable Me","Madagascar","Ice Age","Zootopia","Coco","Super Mario Bros.","Mario Kart","Minecraft","Fortnite","Roblox","Among Us","Sonic","Pac-Man","Tetris","Avengers","Iron Man","Hulk","Black Panther","Wonder Woman","Superman","The Incredibles","Up","Monsters Inc.","WALL-E","Ratatouille","Aladdin","Beauty and the Beast","Cinderella","Snow White","The Little Mermaid","Peter Pan","Pinocchio","Winnie the Pooh","Paw Patrol","Peppa Pig","Bluey","Sesame Street","Paddington","Willy Wonka","The Wizard of Oz","Ninja Turtles","Transformers","King Kong","Godzilla","Barbie","Lego Movie","Night at the Museum","Diary of a Wimpy Kid","The Hunger Games","Stranger Things","Wednesday","Mr. Bean","Garfield"],
+"Jobs":["teacher","firefighter","dentist","chef","pilot","police officer","farmer","doctor","astronaut","mechanic","plumber","hairdresser","lifeguard","vet","bus driver","librarian","magician","zookeeper","scientist","artist","construction worker","mail carrier","coach","nurse","YouTuber","janitor","cashier","lawyer","DJ","photographer","surgeon","pharmacist","paramedic","electrician","carpenter","painter","dancer","singer","actor","comedian","clown","news reporter","weather forecaster","taxi driver","truck driver","train conductor","ship captain","fisher","lumberjack","miner","baker","butcher","waiter","barista","pizza delivery","dog walker","babysitter","personal trainer","game developer","programmer","engineer","architect","judge","mayor","prime minister","soldier","detective","security guard","park ranger","beekeeper","tattoo artist","fashion designer","model","tailor","principal","referee","umpire","sports announcer","video editor","tour guide"]};
+let deck="Holiday";const W=()=>D[deck];
+const $=i=>document.getElementById(i);
+let bag=[],score=0,left=60,timer=null,got=[],passed=[],cur="",results=[];
+const shuffle=()=>{bag=W().slice();for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}};
+const next=()=>{if(!bag.length)shuffle();cur=bag.pop();$("word").textContent=cur};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const draw=()=>{$("score").textContent=score;$("time").textContent=left;$("time").classList.toggle("low",left<=10)};
+const end=()=>{clearInterval(timer);timer=null;const n=$("name").value.trim()||"Player "+(results.length+1);results.push({n,s:score});results.sort((a,b)=>b.s-a.s);
+$("word").textContent=`${n}: ${score}`;$("sub").textContent="Time's up!";
+$("list").innerHTML=(got.length?"Got: "+got.map(esc).join(", "):"")+(passed.length?"<br>Passed: "+passed.map(esc).join(", "):"");
+$("scores").innerHTML=results.map(r=>`<li>${esc(r.n)}: ${r.s}</li>`).join("");$("board").hidden=false;
+$("play").hidden=true;$("setup").hidden=false;$("name").value="";$("start").textContent="Next player";};
+$("start").onclick=()=>{score=0;left=60;got=[];passed=[];$("list").innerHTML="";$("sub").textContent="";draw();next();$("setup").hidden=true;$("play").hidden=false;
+timer=setInterval(()=>{left--;draw();if(left<=0)end()},1000)};
+$("got").onclick=()=>{if(!timer)return;score++;got.push(cur);draw();next()};
+$("pass").onclick=()=>{if(!timer)return;passed.push(cur);next()};
+addEventListener("keydown",e=>{if(!timer)return;if(e.key===" "||e.key==="ArrowRight"){e.preventDefault();$("got").click()}else if(e.key==="ArrowLeft"){e.preventDefault();$("pass").click()}});
+$("decks").innerHTML=Object.keys(D).map(k=>`<button class="dk" data-k="${k}" aria-pressed="${k===deck}">${k}</button>`).join("");
+$("decks").onclick=e=>{const b=e.target.closest("button");if(!b||timer)return;deck=b.dataset.k;document.querySelectorAll(".dk").forEach(x=>x.setAttribute("aria-pressed",x===b));shuffle();$("word").textContent=deck+" deck";};
+shuffle();
+}
+</script></body></html>
