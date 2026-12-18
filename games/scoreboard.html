@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz Scoreboard · Mr. Mangles' Class</title>
+<style>
+:root{--bg:#0f1a14;--card:#18291f;--ink:#f4f1e8;--mute:#a9b8ad;--red:#d8423a;--gold:#f2c14e;--green:#3fae6a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:16px 24px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(22px,3vw,36px);flex:1}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:8px 14px;background:#2a4334;color:var(--ink)}
+button:hover{filter:brightness(1.15)}
+.add{display:flex;gap:8px}.add input{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid #33503f;background:#122018;color:var(--ink);width:180px}
+#board{display:flex;flex-direction:column;gap:10px;padding:8px 24px 24px}
+.team{display:grid;grid-template-columns:56px 1fr auto auto;align-items:center;gap:14px;background:var(--card);border-radius:16px;padding:12px 18px;transition:transform .3s}
+.rank{font-size:clamp(22px,3vw,34px);font-weight:800;color:var(--mute);text-align:center}
+.team.first{outline:3px solid var(--gold)}.team.first .rank{color:var(--gold)}
+.name{font-size:clamp(22px,3.4vw,42px);font-weight:700;outline:none;border-radius:6px;padding:2px 6px;min-width:60px}
+.name:focus{background:#122018}
+.pts{font-size:clamp(34px,6vw,72px);font-weight:900;min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+.pts.bump{animation:b .4s}@keyframes b{50%{transform:scale(1.25);color:var(--gold)}}
+.ctl{display:flex;gap:6px}.ctl button{font-size:22px;width:48px;height:48px;padding:0}
+.plus{background:var(--green)}.minus{background:#5a2a27}.del{background:transparent;color:var(--mute);font-size:16px!important;width:32px!important}
+.empty{color:var(--mute);padding:30px;text-align:center;font-size:20px}
+.hint{color:var(--mute);font-size:14px;padding:0 24px 20px}
+.back{display:inline-block;color:var(--ink);font-size:16px;padding:14px 24px 0}
+</style></head><body>
+<a class="back" href="../">← Mr. Mangles' Class</a>
+<header><h1>🎄 Class Quiz Scoreboard</h1>
+<form class="add" id="f"><input id="nm" placeholder="Team name" maxlength="30"><button type="submit">Add team</button></form>
+<button id="sort">Sort now</button><button id="reset">Reset scores</button><button id="clear">Clear teams</button></header>
+<div id="board"></div>
+<p class="hint">Click a team name to rename it. Scores are saved on this computer, so a refresh won't lose them. Teams re-sort by score after each change.</p>
+<script>
+const K="class-quiz-scoreboard-v1";
+let T=[];try{T=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+if(!T.length)T=[1,2,3,4].map(i=>({id:Date.now()+i,name:"Team "+i,pts:0}));
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(T))}catch(e){}};
+const B=document.getElementById("board");let bumped=null,autoSort=true;
+function render(){
+  if(autoSort)T.sort((a,b)=>b.pts-a.pts);
+  B.innerHTML="";
+  if(!T.length){B.innerHTML='<div class="empty">Add a team to start.</div>';return}
+  const top=Math.max(...T.map(t=>t.pts));
+  T.forEach((t,i)=>{
+    const d=document.createElement("div");d.className="team"+(t.pts===top&&top>0?" first":"");
+    const r=document.createElement("div");r.className="rank";r.textContent=i+1;
+    const n=document.createElement("div");n.className="name";n.contentEditable="true";n.spellcheck=false;n.textContent=t.name;
+    n.onblur=()=>{t.name=n.textContent.trim().slice(0,30)||t.name;save();render()};
+    n.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();n.blur()}};
+    const p=document.createElement("div");p.className="pts"+(bumped===t.id?" bump":"");p.textContent=t.pts;
+    const c=document.createElement("div");c.className="ctl";
+    const mk=(txt,cls,fn)=>{const b=document.createElement("button");b.className=cls;b.textContent=txt;b.onclick=fn;c.appendChild(b)};
+    mk("−","minus",()=>chg(t,-1));mk("+","plus",()=>chg(t,1));
+    mk("✕","del",function(){if(this.dataset.arm){T=T.filter(x=>x!==t);save();render()}else{this.dataset.arm=1;this.textContent="?";this.title="Click again to remove"}});
+    d.append(r,n,p,c);B.appendChild(d);
+  });
+  bumped=null;
+}
+function chg(t,v){t.pts+=v;bumped=t.id;save();render()}
+document.getElementById("f").onsubmit=e=>{e.preventDefault();const v=document.getElementById("nm").value.trim();if(!v)return;T.push({id:Date.now(),name:v.slice(0,30),pts:0});document.getElementById("nm").value="";save();render()};
+document.getElementById("sort").onclick=render;
+function arm(id,label,fn){const b=document.getElementById(id);b.onclick=()=>{if(b.dataset.arm){delete b.dataset.arm;b.textContent=label;fn();save();render()}else{b.dataset.arm=1;b.textContent="Click again to confirm";setTimeout(()=>{delete b.dataset.arm;b.textContent=label},3000)}}}
+arm("reset","Reset scores",()=>T.forEach(t=>t.pts=0));
+arm("clear","Clear teams",()=>{T=[]});
+render();
+</script></body></html>
