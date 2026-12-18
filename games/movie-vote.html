@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Movie Vote · Mr. Mangles' Class</title>
+<style>
+body{margin:0;background:#0f1a14;color:#f4f1e8;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+h1{font-size:clamp(28px,5vw,56px);margin:28px 0 6px;text-align:center}
+p.sub{color:#a9b8ad;margin:0 0 24px;font-size:clamp(16px,2vw,22px);text-align:center}
+.opts{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;padding:0 20px}
+.opt{font:inherit;cursor:pointer;border:0;border-radius:24px;padding:34px 28px;width:min(42vw,420px);min-width:240px;color:#fff;font-size:clamp(26px,3.6vw,44px);font-weight:800;line-height:1.15;box-shadow:0 8px 0 rgba(0,0,0,.35);transition:transform .1s}
+.opt:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.a{background:#d8423a}.b{background:#3fae6a}
+.opt small{display:block;font-size:.45em;font-weight:600;opacity:.85;margin-top:8px}
+#thanks{height:40px;margin:22px 0 6px;font-size:clamp(20px,2.6vw,30px);color:#f2c14e;font-weight:700}
+#count{color:#a9b8ad;font-size:20px}
+.bar{display:flex;gap:10px;margin:26px 0;flex-wrap:wrap;justify-content:center}
+.bar button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;background:#2a4334;color:#f4f1e8}
+#res{display:none;width:min(90vw,800px);margin-bottom:30px}
+.row{margin:14px 0}.lab{display:flex;justify-content:space-between;font-size:clamp(20px,2.6vw,30px);font-weight:700}
+.track{background:#18291f;border-radius:12px;height:44px;overflow:hidden;margin-top:6px}
+.fill{height:100%;width:0;transition:width 1.2s ease}
+#winner{text-align:center;font-size:clamp(28px,4.5vw,52px);font-weight:900;color:#f2c14e;margin-top:20px}
+.back{color:#a9b8ad;align-self:flex-start;margin:14px 20px 0;text-decoration:none}
+</style></head><body>
+<a class="back" href="../">← Mr. Mangles' Class</a>
+<h1>🎬 Movie Vote</h1>
+<p class="sub">Come up one at a time and tap your pick. Votes stay secret until the reveal.</p>
+<div class="opts">
+<button class="opt a" data-k="A">Home Alone<small>1990</small></button>
+<button class="opt b" data-k="B">The Christmas Chronicles<small>2018</small></button>
+</div>
+<div id="thanks"></div>
+<div id="count"></div>
+<div class="bar"><button id="reveal">Reveal results</button><button id="hide">Hide results</button><button id="undo">Undo last vote</button><button id="reset">Reset votes</button></div>
+<div id="res">
+<div class="row"><div class="lab"><span>Home Alone</span><span id="na"></span></div><div class="track"><div class="fill a" id="fa"></div></div></div>
+<div class="row"><div class="lab"><span>The Christmas Chronicles</span><span id="nb"></span></div><div class="track"><div class="fill b" id="fb"></div></div></div>
+<div id="winner"></div>
+</div>
+<script>
+const K="class-movie-vote-v1";let V={A:0,B:0,log:[]};
+try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.log)V=s}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(V))}catch(e){}};
+const $=id=>document.getElementById(id);let lock=false,tt;
+function count(){const n=V.A+V.B;$("count").textContent=n+(n===1?" vote":" votes")+" so far"}
+function show(){const n=V.A+V.B||1;$("na").textContent=V.A;$("nb").textContent=V.B;
+ $("fa").style.width="0";$("fb").style.width="0";
+ requestAnimationFrame(()=>setTimeout(()=>{$("fa").style.width=V.A/n*100+"%";$("fb").style.width=V.B/n*100+"%"},50));
+ $("winner").textContent=V.A===V.B?(V.A?"It's a tie! 🎄":""):"Winner: "+(V.A>V.B?"Home Alone":"The Christmas Chronicles")+" 🎉";}
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(lock)return;lock=true;V[b.dataset.k]++;V.log.push(b.dataset.k);save();count();
+ if($("res").style.display==="block")show();
+ $("thanks").textContent="Vote counted! Next person ✓";clearTimeout(tt);tt=setTimeout(()=>{$("thanks").textContent="";lock=false},1200)});
+$("reveal").onclick=()=>{$("res").style.display="block";show()};
+$("hide").onclick=()=>{$("res").style.display="none"};
+$("undo").onclick=()=>{const k=V.log.pop();if(k){V[k]--;save();count();if($("res").style.display==="block")show()}};
+$("reset").onclick=function(){if(this.dataset.arm){V={A:0,B:0,log:[]};save();count();$("res").style.display="none";delete this.dataset.arm;this.textContent="Reset votes"}else{this.dataset.arm=1;this.textContent="Click again to reset";setTimeout(()=>{delete this.dataset.arm;this.textContent="Reset votes"},3000)}};
+count();
+</script></body></html>
