@@ -273,9 +273,9 @@ const tasks=[
     const unit = page.locator("#unit-"+id);
     const entries = await unit.locator(".entry").count();
     assert.ok(entries>0,"Upcoming unit has activities: "+id);
-    // Six standalone light investigations are available before the full unit.
+    // Standalone activities can open while the corresponding units stay locked.
     const released=id==="light"?["mirror-maze.html","surface-heating-lab.html","virtual-spectrometer.html",
-     "human-eye-explorer.html","solar-panel-challenge.html","light-materials-lab.html"]:[];
+     "human-eye-explorer.html","solar-panel-challenge.html","light-materials-lab.html"]:id==="matter"?["matter-density-fluids-lab.html"]:[];
     const links=await unit.locator(".entry a").evaluateAll(nodes=>nodes.map(a=>a.getAttribute("href")));
     assert.deepEqual(links.sort(),released.sort(),"Only the released investigations can open: "+id);
     assert.equal(await unit.locator(".entry .soon").count(),entries-released.length,"Every unreleased activity is marked: "+id);
