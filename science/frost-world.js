@@ -343,6 +343,8 @@ lab.animate=function(t,found,p){
 lab.portrait=(i,aspect)=>{
  const wide=aspect>1.12,centre=wide?.47:.204;
  if(i===4){
+  // Widen the view at landfall so the cargo and lighthouse are both visible.
+  if(view.step===4)return {x:-5,y:1.35,z:-33.9,yaw:.45,pitch:-.15,show:false,scale:Math.min(1.04,(wide?.44:.394)/aspect),center:wide?.39:.354};
   const z=-17.9-view.distance*5.1;
   return {x:view.steer*1.38,y:3.23,z:z+3.77,yaw:0,pitch:wide?.554:.473,show:false,scale:Math.min(.78,.756/aspect),center:wide?.318:.214};
  }

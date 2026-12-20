@@ -134,8 +134,12 @@ function render(){
   const matches=u.items.filter(item=>(item[0]+" "+item[1]+" "+u.name).toLowerCase().includes(search));
   if(!matches.length)return "";
   total+=matches.length;
-  return '<section class="unit" id="unit-'+u.id+'"><div class="unit-head"><h2>'+escape(u.name)+'</h2><span class="unit-meta">'+u.status+' · '+matches.length+' activities</span></div><div class="rows">'+matches.map(item=>{
-   const number=u.items.indexOf(item)+1,available=u.status==="Available"||["matter-density-fluids-lab.html","light-materials-lab.html","mirror-maze.html","surface-heating-lab.html","virtual-spectrometer.html","human-eye-explorer.html","solar-panel-challenge.html"].includes(item[2]);
+  const isOpen=item=>u.status==="Available"||["matter-density-fluids-lab.html","light-materials-lab.html","mirror-maze.html","surface-heating-lab.html","virtual-spectrometer.html","human-eye-explorer.html","solar-panel-challenge.html"].includes(item[2]);
+  const openCount=matches.filter(isOpen).length;
+  const summary=openCount&&openCount<matches.length?openCount+" of "+matches.length+" available":
+   (openCount?"Available":"Coming soon")+" · "+matches.length+(matches.length===1?" activity":" activities");
+  return '<section class="unit" id="unit-'+u.id+'"><div class="unit-head"><h2>'+escape(u.name)+'</h2><span class="unit-meta">'+summary+'</span></div><div class="rows">'+matches.map(item=>{
+   const number=u.items.indexOf(item)+1,available=isOpen(item);
    return '<article class="entry"><span class="index">'+String(number).padStart(2,"0")+'</span><div><h3>'+escape(item[0])+'</h3><p>'+escape(item[1])+'</p></div>'+
     (available?'<a href="'+(item[2].includes(".html")?"":"./#")+encodeURI(item[2])+'">'+(item[2].includes(".html")?"Open activity":"Open lesson")+'</a>':'<span class="soon">Coming soon</span>')+'</article>';
   }).join("")+'</div></section>';

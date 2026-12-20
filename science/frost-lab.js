@@ -20,6 +20,7 @@ const prompts=[
 ];
 const add=(arr,i)=>{if(!arr.includes(i))arr.push(i)};
 const fmt=x=>x.toFixed(2);
+const count=(n,unit)=>n+" "+unit+(n===1?"":"s");
 const action=(id,t,plain=false)=>'<button id="'+id+'"'+(plain?' class="plain"':'')+'>'+t+'</button>';
 const row=(...b)=>'<div class="row">'+b.join("")+'</div>';
 const info=t=>'<p class="small">'+t+'</p>';
@@ -110,7 +111,7 @@ lab.play=function({$,dialog,p,open,save,walkTo,toast,dist,redraw}){
    $("heatQ").hidden=p.heat.length!==2;redraw();save();
   }
   bind("bath",i=>{v.hot=!!i;add(p.heat,i);for(const b of body.querySelectorAll("[data-bath]"))b.setAttribute("aria-pressed",String(+b.dataset.bath===i));update()});
-  bind("heatanswer",i=>i===1?complete(0):status("The bottle is sealed. Which of mass and volume changed?"));
+  bind("heatanswer",i=>i===1?complete(0):status("The bottle is sealed. Did the mass or the volume change?"));
   update();
  }
  function heatTable(){
@@ -214,16 +215,16 @@ lab.play=function({$,dialog,p,open,save,walkTo,toast,dist,redraw}){
    '<div class="fields">'+choose("width","Width (cm)",[3,4,5,6],v.width)+choose("height","Height (cm)",[2,2.5,3],v.height)+'</div>'+
    '<div class="value" id="floatState" role="status"></div>'+
    row(action("cargo","Add 5 g"),action("max","Load to failure"),action("clear","Unload",true))+
-   '<div id="trial"></div>'+info("Test two different shapes to failure. The model floods when water reaches the rim. It ignores waves and tipping.")+
+   '<div id="trial"></div>'+info("The calculation uses the whole boat’s volume, including the hollow space. Test two shapes until water reaches the rim. The model ignores waves and tipping.")+
    '<div id="boatEnd"></div>');
   function update(){
    const {width:w,height:h,load:n}=v,m=hull(w,h,n);
    if(m.sunk&&!p.trials.some(a=>a[0]===w&&a[1]===h)){p.trials.push([w,h]);save()}
-   set("floatState",n+" weights · "+m.mass+" g ÷ "+m.v+" cm³ = "+fmt(m.rho)+" g/cm³ · "+(m.sunk?"Flooded":"Floating"));
+   set("floatState",count(n,"weight")+" · "+m.mass+" g ÷ "+m.v+" cm³ = "+fmt(m.rho)+" g/cm³ · "+(m.sunk?"Flooded":"Floating"));
    $("cargo").disabled=$("max").disabled=m.sunk;
    const top=best(p);
-   $("trial").innerHTML=(m.sunk?'<p class="note">This design held '+m.capacity+' weights before sinking.</p>':"")+
-    (top?info(p.trials.length+" designs logged · Best load "+hull(...top).capacity+" weights"):"");
+   $("trial").innerHTML=(m.sunk?'<p class="note">This design held '+count(m.capacity,"weight")+' before sinking.</p>':"")+
+    (top?info(count(p.trials.length,"design")+" logged · Best load "+count(hull(...top).capacity,"weight")):"");
    $("boatEnd").innerHTML=results(p)?action("boatDone","Finish boat lab"):p.trials.length>=2?action("needColumn","Complete liquid column"):"";
    click("boatDone",()=>complete(2));click("needColumn",layers);
    redraw();
@@ -264,14 +265,14 @@ lab.play=function({$,dialog,p,open,save,walkTo,toast,dist,redraw}){
  }
  function freeze(){
   v.temp=0;
-  bench("freeze","Why does ice float?",'<p>Compare three states of the same sample. Watch the particle spacing.</p>'+
+  bench("freeze","Why does ice float?",'<p>Cool the same water sample from 20 °C to 4 °C, then freeze it. Watch the particle spacing.</p>'+
    row(options(["20 °C","4 °C","Ice · 0 °C"],"temp"))+
    '<div id="waterView">'+info("Try all three settings to record the observations.")+'</div><div id="freezeQ" hidden><p>When is fresh liquid water densest?</p>'+row(options(["20 °C","0 °C","4 °C"],"densest"))+'</div>');
   const lines=["Liquid water at room temperature. The particles can move past one another.","The same mass takes up its smallest volume here. This water can settle below colder water.","Ice has an open arrangement and a density of about 0.92 g/cm³. The sample floats."];
   bind("temp",i=>{
    v.temp=i;add(p.water,i);save();
    for(const b of body.querySelectorAll("[data-temp]"))b.setAttribute("aria-pressed",String(+b.dataset.temp===i));
-   $("waterView").innerHTML=lattice(i)+info(lines[i]+" · "+p.water.length+" of 3 observed. Diagram enlarged for clarity.");
+   $("waterView").innerHTML=lattice(i)+info(lines[i]+" · "+p.water.length+" of 3 observed. Spacing exaggerated for clarity.");
    $("freezeQ").hidden=p.water.length<3;redraw();
   });
   bind("densest",i=>i===2?complete(3):status("Select the temperature where the same mass takes up the least space."));
@@ -354,7 +355,7 @@ lab.play=function({$,dialog,p,open,save,walkTo,toast,dist,redraw}){
     "","3. Density column and clay boat",p.views.includes(1)?"Bottom to top · "+liquids.map(l=>l.name+" ("+fmt(l.rho)+" g/mL)").join(", "):"Column incomplete",
     ...p.shots.map(i=>drops[i].name+" · "+layerName(drops[i].level)),
     "36 g of clay per trial · 5 g per weight",...(p.ball?["Solid ball · Sank with 0 weights"]:[]),
-    ...p.trials.map(a=>"Hull 6 × "+a.join(" × ")+" cm · "+hull(...a).v+" cm³ · held "+hull(...a).capacity+" weights"),
+    ...p.trials.map(a=>"Hull 6 × "+a.join(" × ")+" cm · "+hull(...a).v+" cm³ · held "+count(hull(...a).capacity,"weight")),
     "","4. Compression and ice",...(p.syringe.includes(0)?["Air · 20 to 10 mL. Water · about 20 mL throughout."]:[]),
     ...p.water.map(j=>["20 °C liquid","4 °C liquid","Ice at 0 °C"][j]+" observed"),
     "","Model boat delivery · "+(p.launched?"Delivered 4 weights":"Pending"),"",

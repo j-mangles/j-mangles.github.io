@@ -659,12 +659,15 @@ async function checkFrostLake(page,phone=false){
  };
  const boat=async()=>{
   await click('[data-ball="1"]');await click("#cargo");await photo("boat");
+  assert.match(await at("#floatState").innerText(),/^1 weight · 41 g/);
   await click("#max");assert.match(await at("#trial").innerText(),/held 2/);
   await at("#width").selectOption("5");await click("#max");assert.match(await at("#trial").innerText(),/held 4/);
  };
  await goto(page,"/science/",'.sz-hero a[href="matter-density-fluids-lab.html"]');
  await photo("science");
  await click('.sz-hero a[href="labs.html"]');await fill("#lab-search","Frost Lake");await photo("lablist");
+ assert.equal(await at("#unit-matter .unit-meta").innerText(),"Available · 1 activity");
+ if(!phone)await page.emulateMedia({reducedMotion:"no-preference"});
  await click('a[href="matter-density-fluids-lab.html"]');await at("#pin[style]").waitFor();
  await photo("dock");await click("#journal");await photo("map");await click("#back");
  if(phone){
@@ -705,7 +708,8 @@ async function checkFrostLake(page,phone=false){
  await fill("#estimate","56");await click("#go");await photo("sailing");
  await click('[data-lane="2"]');assert.match(await at("#warning").innerText(),/Ice ahead/);
  for(let j of [0,2,1,0])await click('[data-lane="'+j+'"]');
- await photo("delivery");await click("#finishTrip");await photo("report");
+ await at("#finishTrip").waitFor();await photo("delivery");await click("#finishTrip");await photo("report");
+ await page.emulateMedia({reducedMotion:"reduce"});
  const [file]=await Promise.all([page.waitForEvent("download"),click("#download")]);
  const log=fs.readFileSync(await file.path(),"utf8");
  for(const word of ["4 of 4","The mass stayed the same","Copper","2.70","4 weights","honey","Delivered 4"])assert.ok(log.includes(word),word);
