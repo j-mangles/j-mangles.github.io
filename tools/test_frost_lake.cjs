@@ -34,6 +34,10 @@ for(let i of [0,1,2,3,4,0,3,1,4]){
   if(src===p)[p.x,p.z]=way.at(-1);
  }
 }
+// The guide must be able to leave both ends of the piers and the console.
+for(const [x,z] of [[-12,6],[12,6],[-12,-6],[12,-6],[0,-13.5]]){
+ assert.ok(!Troy.blocked(x,z)&&Troy.route({x,z},lake.sites[4]).length);
+}
 assert.ok(Troy.blocked(6,-11)&&Troy.blocked(0,-16));
 let k=0;
 for(const [i,mode] of [[0,"dye"],[0,"balloon"],[1,"measure"],[2,"layers"],[2,"boat"],[3,"press"],[3,"freeze"],[4,"sail"]]){

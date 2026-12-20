@@ -33,7 +33,8 @@ lab.play=function({$,dialog,p,open,save,walkTo,toast,dist,redraw}){
  const body=$("body");
  v.poured=p.views.includes(1)?5:0;
  const done=i=>p.found.includes(i),ready=()=>p.found.length===4;
- let active=0,dropOrder=[];
+ let active=0,dropOrder=[],sailingFrame=0;
+ const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
  const set=(id,text)=>{if($(id).textContent!==text)$(id).textContent=text};
  const bind=(key,fn)=>{for(const b of body.querySelectorAll("[data-"+key+"]"))b.onclick=()=>fn(Number(b.getAttribute("data-"+key)))};
  const click=(id,fn)=>{if($(id))$(id).onclick=fn};
@@ -49,7 +50,7 @@ lab.play=function({$,dialog,p,open,save,walkTo,toast,dist,redraw}){
   }
   redraw();
  }
- dialog.addEventListener("close",()=>{v.sailing=false;redraw()});
+ dialog.addEventListener("close",()=>{cancelAnimationFrame(sailingFrame);v.sailing=false;redraw()});
  function bench(mode,title,content){
   v.mode=mode;
   const tabs=active===2?'<div class="tools">'+options(["Liquid column","Clay boat"],"tab",mode==="boat"?1:0)+'</div>':"";
@@ -251,10 +252,11 @@ lab.play=function({$,dialog,p,open,save,walkTo,toast,dist,redraw}){
    add(p.syringe,1);save();freeze();
   });
  }
- function lattice(ice){
+ function lattice(setting){
+  const ice=setting===2,spacing=setting===1?.90:1;
   let marks="";
   for(let j=0;j<3;j++)for(let i=0;i<6;i++){
-   const a=i*Math.PI/3,x=ice?61+j*97+Math.cos(a)*40:89+i*29+6*Math.cos(i*4+j),y=ice?51+Math.sin(a)*40:31+j*20+5*Math.sin(i*3+j);
+   const a=i*Math.PI/3,x=ice?61+j*97+Math.cos(a)*40:161+(i-2.5)*29*spacing+6*Math.cos(i*4+j),y=ice?51+Math.sin(a)*40:51+(j-1)*20*spacing+5*Math.sin(i*3+j);
    if(ice)marks+='<path stroke="#5c99be" stroke-width="2" d="M'+x+' '+y+'L'+(61+j*97+Math.cos(a+Math.PI/3)*40)+' '+(51+Math.sin(a+Math.PI/3)*40)+'"/>';
    marks+='<circle cx="'+x+'" cy="'+y+'" r="6"/>';
   }
@@ -269,7 +271,7 @@ lab.play=function({$,dialog,p,open,save,walkTo,toast,dist,redraw}){
   bind("temp",i=>{
    v.temp=i;add(p.water,i);save();
    for(const b of body.querySelectorAll("[data-temp]"))b.setAttribute("aria-pressed",String(+b.dataset.temp===i));
-   $("waterView").innerHTML=lattice(i===2)+info(lines[i]+" · "+p.water.length+" of 3 observed. Diagram enlarged for clarity.");
+   $("waterView").innerHTML=lattice(i)+info(lines[i]+" · "+p.water.length+" of 3 observed. Diagram enlarged for clarity.");
    $("freezeQ").hidden=p.water.length<3;redraw();
   });
   bind("densest",i=>i===2?complete(3):status("Select the temperature where the same mass takes up the least space."));
@@ -286,7 +288,7 @@ lab.play=function({$,dialog,p,open,save,walkTo,toast,dist,redraw}){
    panel("One more design","<p>Your boat needs room for four 5 g weights. Calculate the total mass with the clay. Try a hull with a larger outer volume so the rim stays above water.</p>"+action("walk","Go to the boat lab"));
    click("walk",()=>{focus(2);retryBoat=true;walkTo(2)});return;
   }
-  v.ship=shape;v.step=v.lane=0;
+  v.ship=shape;v.step=v.lane=v.distance=v.steer=0;
   const m=hull(...shape);
   panel("Launch your model boat",'<p>Collect four yellow cargo weights on the way to the lighthouse. Each weighs 5 g. Choose the open lane between the ice floes.</p>'+
    value("Best design · 6 × "+shape.join(" × ")+" cm<br>Mass · 36 g &nbsp; / &nbsp; Outer volume · "+m.v+" cm³")+
@@ -303,14 +305,30 @@ lab.play=function({$,dialog,p,open,save,walkTo,toast,dist,redraw}){
   }
   bind("lane",j=>{
    if(j-1!==lab.lanes[v.step]){set("warning","Ice ahead. Look for the yellow flag in the next row.");return}
-   v.lane=j-1;v.step++;show();
+   const from=v.lane,lane=j-1,start=performance.now();
+   const buttons=Array.from(body.querySelectorAll("[data-lane]"));
+   buttons.forEach(b=>b.disabled=true);
+   function move(now){
+    const u=reduced?1:Math.max(0,Math.min(1,(now-start)/360));
+    const eased=u*u*(3-2*u);
+    v.steer=from+(lane-from)*Math.min(1,eased*1.45);
+    v.distance=v.step+eased;
+    redraw();
+    if(u<1){sailingFrame=requestAnimationFrame(move);return}
+    v.lane=lane;v.step++;
+    buttons.forEach(b=>b.disabled=false);
+    show();landed();
+   }
+   move(start);
+  });
+  function landed(){
    if(v.step===4){
     p.launched=true;save();
     $("deck").innerHTML=action("finishTrip","View results");
-    set("warning","Delivery complete. Your hull kept all four weights above the water.");
+    set("warning","Delivery complete. Your hull carried all four weights.");
     click("finishTrip",book);
    }
-  });
+  }
   show();
  }
  function layout(){

@@ -6,7 +6,7 @@ const snow=0xf4fcff,frost=0xb6d9eb,ice=0x91d2e5,water=0x237f9d,
  navy=0x18344c,metal=0x61859a,wood=0x985b3b,oak=0xbc7953,red=0xd74632,teal=0x06868c,
  gold=0xffb432,lamp=0xffe487,black=0x142331,green=0x30be87,sh=0x774c42;
 let kit;
-const view=lab.view={mode:"",hot:false,spread:0,load:0,width:0,height:2,part:0,phase:0,drop:-1,press:0,liquid:0,temp:0,lane:0,step:0};
+const view=lab.view={mode:"",hot:false,spread:0,load:0,width:0,height:2,part:0,phase:0,drop:-1,press:0,liquid:0,temp:0,lane:0,step:0,distance:0,steer:0};
 const {sites}=lab;
 lab.outside=(x,z,r)=>!(
  (abs(x)<=2.42-r&&z>=-15.9+r&&z<=18-r)||
@@ -167,14 +167,14 @@ lab.build=function(tools){
    block(x+s*2.04,3.86,z-2.02,.42,1.77,.42,0x415061);
    block(x+s*2.04,5.61,z-2.02,.56,.16,.56,snow);
   }
-  crate(x+s*3.87,.04,z+1.55,1.24);solid(x+s*3.87,z+1.55,.93,.69,.8);
+  crate(x+s*4.34,.04,z+2.63,1.24);solid(x+s*4.34,z+2.63,.93,.69,.8);
  });
  for(const s of [-1,1]){
   cap(1.91*s,-15.73,1.68,.18);
   block(s*1.91,1.73,-15.73,.38,.28,.38,gold);
  }
  block(0,0,-14.79,1.61,1.02,.62,navy);
- block(0,1,-14.79,1.67,.153,.72,teal);solid(0,-14.79,1.6,.67,1.2);
+ block(0,1,-14.79,1.67,.153,.72,teal);solid(0,-15.18,1.6,1.46,1.2);
  for(let j=-2;j<=2;j++)block(.26*j,1.12,-14.67,.13,.11,.13,j===2?red:snow);
 };
 function sphere(x,y,z,r,c,stretch=1){
@@ -203,7 +203,7 @@ function heat(t){
    ring(x+sin(a)*.223*u,1+h,7.421,.024,.039,.024,0x44238a,5);
   }
  }
- const x=-6.41,r=view.hot?.57:.317;
+ const x=-6.41,r=view.hot?.55:.317;
  ring(x,1,7,.48,.29,.48,view.hot?red:0x3096c1,10);
  ring(x,1.26,7,.287,.58,.287,0xbbe6ef,10);ring(x,1.84,7,.28,.17,.119,frost);
  ring(x,2.01,7,.116,.17,.116,0x44729c);
@@ -237,7 +237,7 @@ function surface(x,z,y,w,d,left,right,far,near,col){
 }
 function boat(x,y,z,k,w,h,n){
  const {block}=kit,m=lab.hull(w,h,n);
- if(!w){sphere(x,y-.195*k,z,.24*k,0xc95332);return}
+ if(!w){sphere(x,y+.277*k,z,.24*k,0xc95332);return}
  const a=.99*k,b=w*.165*k,c=h*.165*k,f=.056*k;
  const bottom=y-c*Math.min(1.28,m.draft);
  if(z< -15)surface(x,z,y-.013,a-f,b-f,-6,6,-42,-16,water);
@@ -320,10 +320,10 @@ lab.animate=function(t,found,p){
  }
  for(let j=0;j<49;j++)if(abs(sin(j*2.391))>.49)flat(12*sin(j*2.391),-43+j*.73,-.628,.37+.23*sin(t*1.8+j),.061,0x8feafa);
  const active=view.sailing;
- const step=active?view.step:0,lane=active?view.lane:0;
+ const step=active?view.distance:0,lane=active?view.steer:0;
  const k=active?1.75:1.49;
- boat(lane*3,-.627,-17.9-step*5.1,k,active?view.ship[0]:5,active?view.ship[1]:2.5,step);
- for(let i=step;i<4;i++){
+ boat(lane*3,-.627,-17.9-step*5.1,k,active?view.ship[0]:5,active?view.ship[1]:2.5,active?view.step:0);
+ for(let i=active?view.step:0;i<4;i++){
   const z=-23-i*5.1;
   for(let j=-1;j<=1;j++){
    const x=j*3;
@@ -331,7 +331,7 @@ lab.animate=function(t,found,p){
     ring(x,-.67,z,.59,.205,.53,navy,10);crate(x,-.46,z,.84);
     beam([x-.373,-.46,z],[x-.373,.89,z],.027,navy);
     block(x-.17,.6,z,.47,.27,.04,gold);
-    if(i===step)ring(x,.978+.084*sin(t*1.78),z,.001,.27,.201,gold,6);
+    if(i===(active?view.step:0))ring(x,.978+.084*sin(t*1.78),z,.001,.27,.201,gold,6);
    }else{
     ring(x,-.9,z,1.32,.573,.971,ice,7,1.22);
     ring(x,-.33,z,.966,.15,.87,snow,7,1.21);
@@ -343,8 +343,8 @@ lab.animate=function(t,found,p){
 lab.portrait=(i,aspect)=>{
  const wide=aspect>1.12,centre=wide?.47:.204;
  if(i===4){
-  const z=-17.9-view.step*5.1;
-  return {x:view.lane*1.72,y:2.96,z:z+3.57,yaw:0,pitch:.473,show:false,scale:Math.min(.78,.756/aspect),center:wide?.337:.214};
+  const z=-17.9-view.distance*5.1;
+  return {x:view.steer*1.38,y:3.23,z:z+3.77,yaw:0,pitch:wide?.554:.473,show:false,scale:Math.min(.78,.756/aspect),center:wide?.318:.214};
  }
  const site=sites[i],mode=view.mode;
  let dx=0,dist=3.17,aim=1.66,y=2.07;
