@@ -643,6 +643,78 @@ async function checkFieldActivities(page){
  assert.equal(await el("#rule-1").inputValue(),"");
  await page.setViewportSize(initial);
 }
+async function checkFrostLake(page,phone=false){
+ const old=page.viewportSize(),width=old.width;
+ const at=s=>page.locator(s).first(),click=s=>at(s).click(),fill=(s,t)=>at(s).fill(t);
+ if(!phone)await page.setViewportSize({width,height:900});
+ const photo=async label=>{
+  await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+  await checkNoHorizontalOverflow(page,"Frost Lake "+label);
+  if(await at("#panel").isVisible())assert.ok(await at("#panel").evaluate(el=>el.scrollWidth<=el.clientWidth+3),label);
+  await capture(page,"frost-"+label+"-"+width);
+ };
+ const arrive=async()=>{
+  await at("#action:not([hidden])").waitFor({timeout:18000});
+  await click("#action");await at("#panel[open]").waitFor();
+ };
+ const boat=async()=>{
+  await click('[data-ball="1"]');await click("#cargo");await photo("boat");
+  await click("#max");assert.match(await at("#trial").innerText(),/held 2/);
+  await at("#width").selectOption("5");await click("#max");assert.match(await at("#trial").innerText(),/held 4/);
+ };
+ await goto(page,"/science/",'.sz-hero a[href="matter-density-fluids-lab.html"]');
+ await photo("science");
+ await click('.sz-hero a[href="labs.html"]');await fill("#lab-search","Frost Lake");await photo("lablist");
+ await click('a[href="matter-density-fluids-lab.html"]');await at("#pin[style]").waitFor();
+ await photo("dock");await click("#journal");await photo("map");await click("#back");
+ if(phone){
+  await goto(page,"/science/labs.html","#lab-search");
+  await goto(page,"/science/matter-density-fluids-lab.html#boat","[data-ball]");
+  await boat();await photo("result");await click("#record");
+  await fill("#entry3","The larger hull could take two more weights.");
+  await page.reload();await at("#journal").waitFor();await click("#journal");await click("#book");
+  assert.match(await at("#entry3").inputValue(),/larger hull/);
+  assert.match(await at("#body").innerText(),/48 cm³/);
+  await click("#map");await click('[data-travel="1"]');await arrive();
+  await click("#measure");await click("#measure");await photo("solid");
+  await click("#leave");await click("#journal");await click('[data-travel="3"]');await arrive();
+  await click("#push");await click('[data-gas="1"]');await click('[data-temp="2"]');await photo("ice");
+  return;
+ }
+ await click("#guide");await arrive();await click('[data-guess="1"]');
+ for(let j=0;j<3;j++)await click("#spread");
+ await photo("dye");await click("#balloon");await click('[data-bath="0"]');await click('[data-bath="1"]');await photo("balloon");
+ await click('[data-heatanswer="0"]');assert.match(await at("#feedback").innerText(),/sealed/);
+ await click('[data-heatanswer="1"]');await fill("#entry1","The mass stayed the same.");await click("#next");await arrive();
+ for(const [i,[end,vol,rho,side,id]] of [["54","12","2.70","Sink","A"],["60","25","0.24","Float","B"],["59","7","8.96","Sink","C"],["61","15","1.18","Sink","D"]].entries()){
+  await click("#measure");await click("#measure");
+  if(i===0){
+   await photo("solid");await fill("#end","53");await click("#verify");assert.match(await at("#feedback").innerText(),/dashed/);
+  }
+  await fill("#end",end);await fill("#vol",vol);await fill("#rho",rho);await at("#float").selectOption(side);await at("#material").selectOption(id);await click("#verify");
+  await click(i===3?"#finish":"#another");
+ }
+ await photo("table");await click("#next");await arrive();
+ await click('[data-pour="2"]');assert.match(await at("#feedback").innerText(),/highest/);
+ for(let j=0;j<5;j++)await click('[data-pour="'+j+'"]');
+ for(let j=0;j<4;j++)await click('[data-drop="'+j+'"]');
+ await photo("layers");await click("#shape");await boat();await click("#boatDone");await click("#next");await arrive();
+ await click("#push");await photo("press");await click('[data-gas="1"]');
+ for(let j=0;j<3;j++)await click('[data-temp="'+j+'"]');
+ await photo("ice");await click('[data-densest="2"]');await click("#next");await arrive();
+ await fill("#estimate","56");await click("#go");await photo("sailing");
+ await click('[data-lane="2"]');assert.match(await at("#warning").innerText(),/Ice ahead/);
+ for(let j of [0,2,1,0])await click('[data-lane="'+j+'"]');
+ await photo("delivery");await click("#finishTrip");await photo("report");
+ const [file]=await Promise.all([page.waitForEvent("download"),click("#download")]);
+ const log=fs.readFileSync(await file.path(),"utf8");
+ for(const word of ["4 of 4","The mass stayed the same","Copper","2.70","4 weights","honey","Delivered 4"])assert.ok(log.includes(word),word);
+ await click("#back");await click("#pause");page.once("dialog",d=>d.accept());await click("#reset");
+ await page.waitForFunction(()=>document.querySelector("#objective")?.textContent.includes("0/4"));
+ await page.setViewportSize(old);
+}
+
+
 async function checkOxygenRun(page,phone=false){
  const old=page.viewportSize(),width=old.width;
  if(!phone)await page.setViewportSize({width:1280,height:900});
@@ -1616,6 +1688,8 @@ async function settlement(page,width){
   page=await browser.newPage({viewport:{width:1280,height:800},deviceScaleFactor:1,reducedMotion:"reduce"});
   const jsErrors=[];
   page.on("pageerror",err=>jsErrors.push({url:page.url(),message:err.message}));
+  stage="Frost Lake";
+  await checkFrostLake(page);
   stage="Oxygen Run";
   await checkOxygenRun(page);
   stage="Thebes field journal";
@@ -2169,6 +2243,8 @@ async function settlement(page,width){
   await goto(phone,"/",".home-tiles .home-tile");
   await checkNoHorizontalOverflow(phone,"Homepage mobile");
   await capture(phone,"home-mobile");
+  stage="Frost Lake on phones";
+  await checkFrostLake(phone,true);
   stage="Oxygen Run on phones";
   await checkOxygenRun(phone,true);
   stage="Thebes on phones";

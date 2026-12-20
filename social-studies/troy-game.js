@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 const $=id=>document.getElementById(id),{build,blocked,camera,animate,route}=Troy;
-const town=window.Thebes||window.AegeanTown,sites=town?town.sites:Troy.sites,seals=town?[]:Troy.seals;
+const town=window.FrostLake||window.Thebes||window.AegeanTown,sites=town?town.sites:Troy.sites,seals=town?[]:Troy.seals;
 const land=build(town),canvas=$("scene"),ctx=canvas.getContext("2d",{alpha:false}),dialog=$("panel"),body=$("body");
 const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const key=town?town.key||"aegean-walk-1":"troy-dig-1",fresh=()=>town?town.fresh():({x:0,z:15,yaw:0,first:false,found:[],tokens:[],ordered:false,solved:false,notes:""});
