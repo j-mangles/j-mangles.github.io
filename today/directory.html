@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><title>Teaching directory · Mr. Mangles</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#1b322f;font:16px/1.5 system-ui}header{background:#153e37;color:#fff;padding:16px 6%;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}a{color:inherit;text-underline-offset:4px}main{max-width:1170px;padding:24px 5%;margin:auto}h1,h2{font:600 clamp(32px,5vw,52px)/1.1 Georgia;margin:15px 0}h2{font-size:25px}small{color:#855030;font-weight:bold;letter-spacing:.055em}button,select,input,textarea{max-width:100%;background:white;color:inherit;border:1px solid #a4b4aa;border-radius:6px;padding:10px;font:inherit}select,input,textarea{width:100%;display:block;margin-top:5px}button{cursor:pointer}button:hover,button[aria-pressed=true],.primary{background:#155746;color:white}button:focus-visible,a:focus-visible{outline:3px solid #bd681d;outline-offset:2px}label{display:block;font-weight:600}input,select,textarea{font-weight:400}textarea{resize:vertical;min-height:96px}.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:16px 0}.bar label{flex:1 1 145px;min-width:0}.box{background:white;border:1px solid #d6dcd2;border-radius:10px;padding:20px;margin:14px 0}.entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #ced7cc}.entry a{font-weight:650;font-size:18px}.entry span{display:block;font-size:.9rem;color:#465e56}.muted{color:#53695f}#paper{white-space:pre-wrap}progress{width:100%;accent-color:#156952}button:disabled{opacity:.5} @media print{body{background:white}header,button,.bar,.hidePrint{display:none!important}.entry{break-inside:avoid}}</style>
+<header><a href="../">Class home</a><a href="./">Mission Control</a><a href="../science/labs.html">Science labs</a><a href="../ela/quest.html">Quest journal</a></header>
+<main><small>PLANNING &nbsp; / &nbsp; GRADES 7 AND 8</small><h1>Teaching directory</h1>
+<p>Find a lesson across all five subjects. Pin a sequence for the board or print a list for a substitute. Pins stay in this browser.</p>
+<div class="bar"><label style="flex-grow:2">Search<input id="q" type="search" placeholder="Try density, propaganda or fractions"></label><label>Subject<select id="sub"></select></label><label>Unit<select id="unit"></select></label><label>Format<select id="kind"></select></label></div>
+<div class="bar"><button id="only" aria-pressed="false">Pinned</button><button id="reset">All resources</button><button onclick="print()">Print list</button></div><p role="status" id="count"></p><div id="list"></div></main>
+<script src="lesson-index.js"></script><script>
+const $=s=>document.getElementById(s),data=window.lessonIndex,storage='mangles-teaching-pins-v1';
+let pinned=[],only=false,local=true;
+try{const a=JSON.parse(localStorage.getItem(storage)||'[]');if(Array.isArray(a))pinned=a}catch{local=false}
+function options(key,n,rows){$(key).replaceChildren(new Option('All',''),...[...new Set(rows.map(r=>r[n]))].map(v=>new Option(v,v)))}
+options('sub',0,data);options('kind',5,data);
+function units(){options('unit',1,data.filter(r=>!$('sub').value||r[0]===$('sub').value))}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const key=r=>r[4]+'|'+r[3];
+function render(){
+ const words=norm($('q').value.trim()).split(/\s+/);
+ const hits=data.filter(r=>(!only||pinned.includes(key(r)))&&[['sub',0],['unit',1],['kind',5]].every(([k,i])=>!$(k).value||$(k).value===r[i])&&words.every(w=>norm(r.join(' ')).includes(w)));
+ if(only)hits.sort((a,b)=>pinned.indexOf(key(a))-pinned.indexOf(key(b)));
+ $('count').textContent=(hits.length?hits.length+' results':'No matches. Try a different unit or clear your search.')+(local?'':' • Pins last only until you leave this page.');
+ $('only').textContent='Pinned ('+pinned.length+')';$('only').setAttribute('aria-pressed',String(only));
+ $('list').replaceChildren(...hits.map(r=>{
+ const el=document.createElement('div'),left=document.createElement('div'),a=document.createElement('a'),s=document.createElement('span'),b=document.createElement('button'),k=key(r),on=pinned.includes(k);
+ el.className='entry';s.textContent=[r[0],r[1],r[2],r[5]].join(' · ');a.textContent=r[3];a.href=r[4];b.textContent=on?'Unpin':'Pin';b.setAttribute('aria-label',b.textContent+' '+r[3]);b.setAttribute('aria-pressed',String(on));
+ b.onclick=()=>{pinned=on?pinned.filter(x=>x!==k):[...pinned,k];try{localStorage.setItem(storage,JSON.stringify(pinned))}catch{local=false}render();const next=[...$('list').querySelectorAll('button')][hits.indexOf(r)];(next||$('only')).focus({preventScroll:true})};left.append(s,a);el.append(left,b);return el}))
+}
+function clear(){for(const k of ['sub','q','kind'])$(k).value='';units()}
+$('only').onclick=()=>{only=!only;clear();render()};$('reset').onclick=()=>{only=false;clear();render()};$('sub').onchange=()=>{units();render()};$('q').oninput=$('unit').onchange=$('kind').onchange=render;units();render()
+</script></html>
