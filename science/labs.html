@@ -40,7 +40,7 @@
 <main class="wrap labs-page">
 <a class="back" href="./">← Science lessons</a>
 <h1>Interactive Science Labs</h1>
-<p class="intro">Explore a diagram, change a variable, make a prediction, and use the result to explain a science idea. Current lessons are ready to open. Later units are listed so you can see what is coming next.</p>
+<p class="intro">Explore a diagram, change a variable, make a prediction, and use the result to explain a science idea. Explore any unit. Choose a model, then record what changes and what stays the same.</p>
 <div class="controls">
 <label for="lab-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Search science labs</label>
 <input id="lab-search" type="search" placeholder="Search diagrams and labs…" autocomplete="off">
@@ -86,7 +86,7 @@ const units=[
  ,["Cells and Systems Unit Review","Write an answer for every lesson in the unit, compare it with the answer and mark yourself. A full class of work.","cells-systems-review.html"]
  ,["Label It: Cells and Blood Flow","Place the labels on an animal cell, a plant cell and the path of blood through the heart, then check your work.","label-practice.html"]
  ]},
- {id:"matter",name:"Matter, Density & Fluids",status:"Coming soon",items:[
+ {id:"matter",name:"Matter, Density & Fluids",status:"Available",items:[
  ["Frost Lake Lab","Walk between four stations, measure mystery solids and design a clay boat for a cargo run.","matter-density-fluids-lab.html"],
  ["Particle Motion Lab","Model particle spacing, heating and changes of state.","matter/states"],
  ["Density Investigation","Use mass and volume to predict floating and sinking.","matter/lab"],
@@ -99,7 +99,7 @@ const units=[
  ["Pressure & Compressibility","Investigate gas particles, temperature and compression.","matter/pressure"],
  ["Winter Lake Density Lab","Explore why ice floats and where denser freshwater settles.","matter/water"]
  ]},
- {id:"light",name:"Solar Energy & Light",status:"Coming soon",items:[
+ {id:"light",name:"Solar Energy & Light",status:"Available",items:[
  ["Mirror Maze","Rotate a mirror to reach three sensors.","mirror-maze.html"],
  ["Surface Heating Lab","Compare controlled heating curves for sand and water.","surface-heating-lab.html"],
  ["Virtual Spectrometer","Match mystery emission spectra using wavelength readings.","virtual-spectrometer.html"],
@@ -115,7 +115,7 @@ const units=[
  ["Earth Energy Ledger","Compare albedo, infrared absorption and quantitative energy balance.","earth-energy-ledger.html"],
  ["Greenhouse Effect Explorer","Investigate absorption and re-emission of infrared energy.","light/u3t5-greenhouse"]
  ]},
- {id:"earth",name:"Earth Science",status:"Coming soon",items:[
+ {id:"earth",name:"Earth Science",status:"Available",items:[
  ["Earth Interior & Plates","Explore Earth's layers, moving plates and boundary types.","earth"],
  ["Continental Drift Evidence Detective","Match fossil, glacial, rock and shape evidence; build a claim.","earth/e5-drift"],
  ["Geological Dating Lab","Order layers and use an isotope half-life model to estimate elapsed time.","earth/e2-time"],
@@ -134,7 +134,7 @@ function render(){
   const matches=u.items.filter(item=>(item[0]+" "+item[1]+" "+u.name).toLowerCase().includes(search));
   if(!matches.length)return "";
   total+=matches.length;
-  const isOpen=item=>u.status==="Available"||["matter-density-fluids-lab.html","light-materials-lab.html","mirror-maze.html","surface-heating-lab.html","virtual-spectrometer.html","human-eye-explorer.html","solar-panel-challenge.html"].includes(item[2]);
+  const isOpen=()=>u.status==="Available";
   const openCount=matches.filter(isOpen).length;
   const summary=openCount&&openCount<matches.length?openCount+" of "+matches.length+" available":
    (openCount?"Available":"Coming soon")+" · "+matches.length+(matches.length===1?" activity":" activities");

@@ -267,15 +267,16 @@ const tasks=[
    await page.goto(origin+"/science/labs.html",{waitUntil:"domcontentloaded",timeout:30000});
    await page.locator(".labs-page").waitFor({state:"visible",timeout:15000});
    assert.equal(await page.locator(".unit").count(),5,"Five Science units in the Lab Library");
-   assert.equal(await page.locator('.entry a[href^="./#"]').count(),15,"Only current Science labs should link");
+   assert.equal(await page.locator('.entry a[href^="./#"]').count(),34,"All embedded Science lab links");
    assert.equal(await page.locator('.entry a[href="oxygen-review.html#review"]').count(),1,"The paired review and test open from the library");
    for (const id of ["matter","light","earth"]) {
     const unit = page.locator("#unit-"+id);
     const entries = await unit.locator(".entry").count();
     assert.ok(entries>0,"Upcoming unit has activities: "+id);
-    // Standalone activities can open while the corresponding units stay locked.
-    const released=id==="light"?["mirror-maze.html","surface-heating-lab.html","virtual-spectrometer.html",
-     "human-eye-explorer.html","solar-panel-challenge.html","light-materials-lab.html"]:id==="matter"?["matter-density-fluids-lab.html"]:[];
+    const expected=JSON.parse(require("node:fs").readFileSync(require("node:path").join(__dirname,"../today/lesson-index.js"),"utf8").split("window.lessonIndex=")[1].trim().slice(0,-1));
+    const labels={matter:"Matter, Density & Fluids",light:"Solar Energy & Light",earth:"Earth Science"};
+    const released=expected.filter(r=>r[5]==="Lab"&&r[1]===labels[id]).map(r=>r[4].replace("../science/","").replace(/^#/,"./#"));
+    assert.equal(entries,released.length);
     const links=await unit.locator(".entry a").evaluateAll(nodes=>nodes.map(a=>a.getAttribute("href")));
     assert.deepEqual(links.sort(),released.sort(),"Only the released investigations can open: "+id);
     assert.equal(await unit.locator(".entry .soon").count(),entries-released.length,"Every unreleased activity is marked: "+id);
@@ -283,7 +284,7 @@ const tasks=[
    }
    await page.locator("#lab-search").fill("refraction");
    assert.equal(await page.locator(".entry").count(),1,"Science Lab Library search");
-   assert.equal(await page.locator(".entry a").count(),0,"Future labs must not open from the library");
+   assert.equal(await page.locator(".entry a").count(),1,"Refraction must open from the library");
    await page.locator("#lab-search").fill("");
    await page.locator('[data-unit="cells"]').click();
    assert.equal(await page.locator(".entry").count(),17,"Cells lab and review filter");

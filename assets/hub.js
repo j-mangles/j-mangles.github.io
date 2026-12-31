@@ -69,7 +69,7 @@
     const cur=$("#units").querySelector('[aria-selected="true"]'); if(cur) cur.scrollIntoView({block:"nearest",inline:"nearest"});
   }
 
-  function statusLabel(u){ return u.status==="now"?"We're here now":u.status==="done"?"Finished":u.status==="ongoing"?"All year":u.status==="next"?"Up next":"Coming up"; }
+  function statusLabel(u){ if(u.status==="available")return "Available"; return u.status==="now"?"We're here now":u.status==="done"?"Finished":u.status==="ongoing"?"All year":u.status==="next"?"Up next":"Coming up"; }
 
   function renderUnit(u){
     const done=getDone(); const ls=u.lessons||[]; const tool=H.tools&&H.tools[u.id];
@@ -244,7 +244,7 @@
       ${l.html?`<div style="margin-top:18px">${l.html}</div>`:""}
       ${l.terms&&l.terms.length?`<h3>Key terms</h3><dl class="terms">${l.terms.map(t=>`<dt>${esc(t[0])}</dt><dd>${esc(t[1])}</dd>`).join("")}</dl>`:""}
       ${imgs.length>1?`<h3>Pictures from the lesson</h3><div class="gal">${imgs.slice(1).map(m=>`<figure><img src="${m.src}" alt="" loading="lazy" data-cap="${esc(m.cap)}"><figcaption>${esc(m.cap)}</figcaption></figure>`).join("")}</div>`:""}
-      ${l.work?`<h3>Your work</h3><div class="task"><p>${esc(l.work)}</p><p class="note">Get the handout from Mr. Mangles if you don't have it.</p></div>`:""}
+      ${l.work?`<h3>Your work</h3><div class="task"><p>${esc(l.work)}</p><p class="note">${l.activity?'Complete the activity below or use paper.':"Get the handout from Mr. Mangles if you don't have it."}</p></div>`:""}
       ${l.activity?`<h3>Complete the activity</h3>${activityHTML(u,l)}`:""}
       ${H.subject==="sci"&&u.id==="cells"?({"plant":[{"id":"science-cells-plant-conditions","title":"Plant cell conditions detective"}],"animal":[{"id":"science-cells-animal-structure","title":"Animal cell structure and function"}],"metabolism":[{"id":"science-cells-metabolism","title":"Energy and enzymes inside cells"}],"reproduction":[{"id":"science-cells-division","title":"Division under control"}],"specialized":[{"id":"science-cells-specialization","title":"Cells built for different jobs"}],"levels":[{"id":"science-cells-organization","title":"From one cell to a whole organism"}],"circulatory":[{"id":"science-cells-exercise","title":"Exercise and circulation: read the data"}],"systems":[{"id":"science-cells-homeostasis","title":"Homeostasis: responding to change"},{"id":"science-cells-digestion","title":"The two pathways of a bite"}]}[l.id]||[]).map(a=>`<p><a href="../computer-class/#${a.id}">${a.title} · digital investigation</a></p>`).join(""):""}
       ${qs?`<h3>Check yourself</h3>${qs}`:""}

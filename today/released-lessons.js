@@ -275,6 +275,30 @@ g.MissionReleasedLessons=[
   "description": "Fraction Operations"
  },
  {
+  "id": "released-math-int-l1",
+  "subject": "math",
+  "kind": "Course lesson",
+  "title": "Modelling Integer Addition and Subtraction",
+  "href": "../math/#int/l1",
+  "description": "Integer Operations"
+ },
+ {
+  "id": "released-math-int-l2",
+  "subject": "math",
+  "kind": "Course lesson",
+  "title": "Adding and Subtracting Integers",
+  "href": "../math/#int/l2",
+  "description": "Integer Operations"
+ },
+ {
+  "id": "released-math-int-l3",
+  "subject": "math",
+  "kind": "Course lesson",
+  "title": "Skill Check • Temperature changes",
+  "href": "../math/#int/l3",
+  "description": "Integer Operations"
+ },
+ {
   "id": "released-sci-skills-obs",
   "subject": "sci",
   "kind": "Course lesson",
