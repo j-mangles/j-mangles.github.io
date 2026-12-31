@@ -67,7 +67,7 @@ function render(el,{go,units}){
     ${o?`<section class="cw-group cw-open-group" aria-label="Open case"><a class="cw-card cw-open" href="#${esc(o.key)}" data-go="${esc(o.key)}" style="--x:${(OPEN[0]/W*100).toFixed(2)}%;--y:${OPEN[1]}px;--w:${(OPEN[2]/W*100).toFixed(2)}%;--r:0deg"><span class="cw-no">Lesson ${esc(o.lesson.n)} · ${esc(o.unit.name)}</span><b>${esc(o.lesson.title)}</b>${o.lesson.big?`<span class="cw-brief">${esc(o.lesson.big)}</span>`:""}<span class="cw-crack">Open case · crack it</span></a></section>`:""}
     ${L.groups.filter(g=>g.cards.length).map(g=>`<section class="cw-group" aria-label="${esc(g.name)}"><h2 class="cw-tape t-${g.thread}" style="--x:${(g.tape[0]/W*100).toFixed(2)}%;--y:${g.tape[1]}px;--r:${tilt(g.id)}deg">${esc(g.name)}</h2>${g.cards.map(c=>card(c,checked)).join("")}</section>`).join("")}
    </div>
-   ${L.unsorted.length?`<section class="cw-unsorted" aria-label="Unsorted"><h2 class="cw-tape t-plain">Unsorted</h2><div>${L.unsorted.map(c=>card(c,checked)).join("")}</div></section>`:""}
+   ${L.unsorted.length?`<section class="cw-unsorted" aria-label="Additional investigations"><h2 class="cw-tape t-plain">Additional investigations</h2><div>${L.unsorted.map(c=>card(c,checked)).join("")}</div></section>`:""}
    <p class="cw-key"><span><b class="k-mint">Green thread</b> · evidence, and what we can really know</span><span><b class="k-violet">Purple thread</b> · persuasion and strategy</span><span>Get every Check yourself question right and that card gets a stamp. Stamps are only saved on this device.</span></p></div>`;
   el.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();go(a.dataset.go);}));
 }
