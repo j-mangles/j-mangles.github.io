@@ -7,7 +7,7 @@ const normalize=v=>String(v||"").toLowerCase().normalize("NFKD").replace(/[\u030
 const trim=(v,max=148)=>{const s=String(v||"").replace(/\s+/g," ").trim();return s.length>max?s.slice(0,max-1).trimEnd()+"…":s;};
 const path=(u,l)=>"#"+encodeURIComponent(u)+(l?"/"+encodeURIComponent(l):"");
 const imgPath=s=>typeof s==="string" && /^img\/[a-zA-Z0-9/_ .-]+\.(?:png|jpe?g|webp|gif|svg)$/i.test(s) && !s.includes("..")?s:null;
-const statuses={now:"Current",next:"Up next",done:"Completed",soon:"Planned"};
+const statuses={now:"Current",next:"Up next",done:"Completed",available:"Available",soon:"Planned"};
 function collect(H){
  const tools=H.lessonTools||{}, unitTools=H.tools||{},result=[];
  for(const u of H.units||[]){
@@ -36,8 +36,8 @@ function collect(H){
     result.push({...lesson,type:"practice",title:"Interactive: "+l.title,
      summary:"Explore the live model or investigation attached to this lesson.",label:"Interactive investigation"});
    if(l.activity)
-    result.push({...lesson,type:"practice",title:trim(l.activity.title||"Guided activity: "+l.title,90),
-     summary:"Complete the student activity directly on the lesson page.",label:"Guided activity"});
+    result.push({...lesson,type:"practice",title:trim(l.title+" · "+(l.activity.title||"Guided activity"),100),
+     summary:trim(l.activity.context||"Complete the student activity directly on the lesson page."),label:"Guided activity"});
    if(l.work)
     result.push({...lesson,type:"task",title:"Class task: "+l.title,
      summary:trim(l.work),label:"Assignment instructions"});
