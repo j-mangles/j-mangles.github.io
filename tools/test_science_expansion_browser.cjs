@@ -317,9 +317,9 @@ const tasks=[
    assert.match(await page.innerText("#labels"),/Melting/);
    await page.fill("#notes","Water");
    await page.click("#next");
-   await page.waitForURL("**#L16");
+   await page.waitForFunction(()=>document.querySelector("#pick").value==="L16");
    await page.click("#prev");
-   await page.waitForURL("**#L15");
+   await page.waitForFunction(()=>document.querySelector("#pick").value==="L15");
    assert.equal(await page.inputValue("#notes"),"Water");
    for(const t of tasks){
     const url=origin+"/science/#"+t.hash;
