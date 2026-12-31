@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-room="all">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canadian History Atlas · Mr. Mangles' Class</title>
+<meta name="description" content="Grade 11 Canadian History on a map: every lesson, from the First Peoples to today, with notes, key terms and self-checks.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F2A30'/%3E%3Cpath d='M4 12H28M4 20H28M8 8V24M16 8V24M24 8V24' stroke='%23E0B65C' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><h1>Canadian History Atlas</h1><a href="../">Grade 11 · Mr. Mangles' Class</a></div>
+    <div class="controls">
+      <div class="seg" id="modes" role="group" aria-label="Mode">
+        <button data-mode="explore">Explore</button><button data-mode="find">Find it</button><button data-mode="name">Name it</button>
+      </div>
+      <button class="tog" id="t-labels">Labels</button>
+      <button class="tog" id="t-borders">Today's borders</button>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Units"></nav>
+  </header>
+  <main class="main">
+    <div class="mapcol">
+      <div class="mapwrap" id="mapwrap">
+        <svg id="map" role="group" aria-label="Map"></svg>
+        <div class="seg plates" id="plates" role="group" aria-label="Which map"></div>
+        <div class="banner" id="banner" aria-live="polite" hidden></div>
+        <div class="note" id="note" hidden></div>
+        <div class="zoombtns"><button id="z-in" aria-label="Zoom in">+</button><button id="z-out" aria-label="Zoom out">&minus;</button><button id="z-fit" aria-label="Show everything" title="Show everything">&#8962;</button></div>
+      </div>
+      <div class="timeline" id="timeline" role="region" aria-label="Timeline" tabindex="0"></div>
+    </div>
+    <section class="panel" id="panel" aria-label="Lessons and places"></section>
+  </main>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden><div class="sheet-card" id="sheetcard"></div></div>
+</div>
+<script src="../assets/review.js?v=20261124"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="map-data.js"></script>
+<script src="unit-1.js"></script>
+<script src="unit-2.js"></script>
+<script src="unit-3.js"></script>
+<script src="unit-4.js"></script>
+<script src="unit-5.js"></script>
+<script src="images.js"></script>
+<script src="atlas.js"></script>
+</body>
+</html>

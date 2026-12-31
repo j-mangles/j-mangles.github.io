@@ -1,0 +1,20 @@
+name: Test Canadian History Atlas
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  canadian-history:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check every lesson, place and picture
+        run: |
+          node --check canadian-history/atlas.js
+          node tools/test_canadian_history.cjs
+          node tools/test_site_integration.cjs

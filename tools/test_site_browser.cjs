@@ -1247,13 +1247,13 @@ async function illustratedDirectory(page,width){
  };
  const find=name=>page.getByRole("button",{name,exact:true});
  await goto(page,"/","[data-cover=cells]");
- assert.deepEqual(await page.locator(".feature-links [data-format]").evaluateAll(nodes=>nodes.map(n=>n.dataset.format)),["simulation","review","review","review","test","review","review","review"]);
- assert.deepEqual(await page.locator(".home-tile").evaluateAll(nodes=>nodes.map(n=>n.dataset.cover)),["cells","egypt","books","transit","evidence"]);
+ assert.deepEqual(await page.locator(".feature-links [data-format]").evaluateAll(nodes=>nodes.map(n=>n.dataset.format)),["simulation","simulation","review","review","review","test","review","review","review"]);
+ assert.deepEqual(await page.locator(".home-tile").evaluateAll(nodes=>nodes.map(n=>n.dataset.cover)),["cells","egypt","books","transit","evidence","canada"]);
  const covers=await page.locator(".home-tile .cover-art").evaluateAll(nodes=>Promise.all(nodes.map(async n=>{
   const src=getComputedStyle(n).backgroundImage.match(/url\("(.*)"\)/)[1];const img=new Image();img.src=src;await img.decode();return img.naturalWidth;
  })));
  assert.ok(covers.every(w=>w>0));await snap("home");
- await page.locator('.feature-links a').first().click();
+ await page.locator('.feature-links a[href$="virtual-microscope"]').click();
  await page.locator("#virtual-microscope").waitFor();assert.equal(await page.evaluate(()=>document.activeElement.id),"virtual-microscope");
  await snap("microscope");
  await goto(page,"/science/#cells/systems",".lesson-activities");
@@ -1719,7 +1719,7 @@ async function settlement(page,width){
   await checkFieldActivities(page);
   stage="homepage";
   await goto(page,"/",".home-tiles .home-tile");
-  assert.equal(await page.locator(".home-tile").count(),5,"Homepage should have five course cards");
+  assert.equal(await page.locator(".home-tile").count(),6,"Homepage should have six course cards");
   await capture(page,"01-home-desktop");
   stage="illustrated directory and smartboard reveals";
   await illustratedDirectory(page,1280);
