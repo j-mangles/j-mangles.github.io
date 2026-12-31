@@ -40,7 +40,7 @@ for(const p of B.tasks){
 assert.equal(B.formatAddition(4,11),"x + 4 = 11");
 assert.equal(B.formatAddition(0,7),"x = 7");
 assert.equal(B.formatAddition(-3,5),"x − 3 = 5");
-const html=read("math/index.html"),tags=[...html.matchAll(/<script src="([^"]+)"/g)].map(x=>x[1]);
+const html=read("math/index.html"),tags=[...html.matchAll(/<script src="([^"]+)"/g)].map(x=>x[1].split("?")[0]);
 assert.ok(tags.includes("balance-studio.js"));
 assert.ok(tags.indexOf("tools.js")<tags.indexOf("balance-studio.js"));
 assert.ok(tags.indexOf("balance-studio.js")<tags.indexOf("../assets/course-map.js"));
@@ -48,5 +48,5 @@ assert.ok(read("index.html").includes('href="math/#eq"'));
 assert.ok(read("assets/course-map.js").includes('eq:"Equation Balance Studio"'));
 const data={window:{}};vm.runInNewContext(read("math/data.js"),data);
 const eq=data.window.HUB.units.find(u=>u.id==="eq");
-assert.ok(eq&&eq.name==="Patterns and Equations"&&!(eq.lessons||[]).length,"Do not invent unpublished lessons");
+assert.ok(eq&&eq.name==="Patterns and Equations"&&eq.lessons.length===6,"Six pattern and equation workshops");
 console.log("Balance Studio tests passed: 6 bags, preserving vs breaking equality, exact answers, SVGs and navigation.");
