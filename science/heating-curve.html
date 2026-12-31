@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 8 Science — Heating Curve &amp; Phase Change Lab</title>
+<style>
+  :root {
+    --bg: #f4f6f9; --card: #fff; --ink: #1e293b; --muted: #475569;
+    --border: #cbd5e1; --primary: #991b1b; --accent: #0f4c81;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  header { background: var(--primary); color: #fff; padding: 14px 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  header h1 { margin: 0; font-size: 1.3rem; }
+  header .sub { font-size: 0.85rem; opacity: 0.9; }
+  button { font-family: inherit; font-size: 0.88rem; font-weight: 600; padding: 8px 13px; border-radius: 7px; border: 1px solid transparent; cursor: pointer; }
+  .btn-light { background: #fff; color: var(--primary); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  main { max-width: 1180px; margin: 16px auto; padding: 0 16px 36px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .card h2 { margin: 0 0 10px; font-size: 1.08rem; color: var(--primary); }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
+  .kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; }
+  .kpi .lbl { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; }
+  .kpi .val { font-size: 1.15rem; font-weight: 700; color: var(--primary); }
+  select, input[type="range"], input[type="text"], textarea { font-family: inherit; font-size: 0.88rem; padding: 6px 9px; border: 1px solid var(--border); border-radius: 6px; width: 100%; }
+  canvas { width: 100%; height: 220px; display: block; border: 1px solid var(--border); border-radius: 8px; background: #0f172a; }
+  svg { width: 100%; height: auto; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 10px; }
+  th, td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; }
+  th { background: var(--primary); color: #fff; }
+  @media print {
+    header .actions, .no-print { display: none !important; }
+    .grid { display: block; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<nav style="max-width:1050px;margin:12px auto;padding:14px;background:white;color:#18354b;border-radius:10px;font:16px/1.5 system-ui"><a href="./#matter/phase">← Lesson</a> · <a href="labs.html">Science labs</a> · <a href="matter-diagrams.html#L15">Diagram practice</a><br>Pure substances at standard atmospheric pressure. Heating progress is illustrative. Phase changes overcome attractions between molecules without breaking the molecules apart.</nav>
+<header>
+  <div>
+    <h1>Heating Curve &amp; Phase Change Interactive Lab</h1>
+    <div class="sub">Grade 8 Science · Matter, Density &amp; Fluids</div>
+  </div>
+  <div class="actions" style="display:flex; gap:8px; flex-wrap:wrap;">
+    <button type="button" class="btn-light" id="btnReset">Reset Curve</button>
+    <button type="button" class="btn-accent" id="btnPrint">Print Student Record</button>
+  </div>
+</header>
+
+<main>
+  <div class="grid">
+    <div class="card">
+      <h2>Live Temperature vs. Heat Added Curve</h2>
+      <svg id="curveSvg" viewBox="0 0 660 320" role="img" aria-label="Interactive heating curve graph">
+        <rect x="0" y="0" width="660" height="320" fill="#f8fafc" rx="8"/>
+        <line x1="65" y1="275" x2="625" y2="275" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="65" y1="25" x2="65" y2="275" stroke="#1e293b" stroke-width="2.5"/>
+        <line id="mpGuide" x1="65" y1="205" x2="625" y2="205" stroke="#94a3b8" stroke-dasharray="4,4"/>
+        <line id="bpGuide" x1="65" y1="80" x2="625" y2="80" stroke="#94a3b8" stroke-dasharray="4,4"/>
+        <text id="mpLbl" x="58" y="209" text-anchor="end" font-size="11" font-weight="700" fill="#0f4c81">0 °C</text>
+        <text id="bpLbl" x="58" y="84" text-anchor="end" font-size="11" font-weight="700" fill="#991b1b">100 °C</text>
+        <text x="345" y="305" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Thermal Energy Added (kJ)</text>
+        <text x="18" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" transform="rotate(-90, 18, 150)">Temperature (°C)</text>
+        <polyline id="fullCurve" points="" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="5,4"/>
+        <polyline id="activeCurve" points="" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-linejoin="round"/>
+        <circle id="curDot" cx="65" cy="245" r="7" fill="#0f4c81" stroke="#fff" stroke-width="2"/>
+      </svg>
+
+      <div class="kpi-row">
+        <div class="kpi"><div class="lbl">Temperature</div><div class="val" id="kTemp">-20.0 °C</div></div>
+        <div class="kpi"><div class="lbl">Phase / State</div><div class="val" id="kPhase">Solid</div></div>
+        <div class="kpi"><div class="lbl">Energy Added</div><div class="val" id="kEnergy">0 kJ</div></div>
+        <div class="kpi"><div class="lbl">Energy Role</div><div class="val" id="kRole" style="font-size:0.95rem;">Faster Particles</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Particle View &amp; Heater Controls</h2>
+      <canvas id="particleCanvas" width="420" height="220"></canvas>
+
+      <div style="margin-top:12px;">
+        <label for="subSelect" style="font-weight:600; font-size:0.88rem;">Substance</label>
+        <select id="subSelect" style="margin-top:4px; margin-bottom:10px;">
+          <option value="water" selected>Pure Water (MP 0 °C, BP 100 °C — Strong H-bonds)</option>
+          <option value="alcohol">Pure Isopropanol (MP −89 °C, BP 82 °C — Weaker)</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label for="heatSlider" style="display:flex; justify-content:space-between; font-weight:600; font-size:0.88rem;">
+          <span>Thermal Energy Progress</span>
+          <span id="heatPct">0%</span>
+        </label>
+        <input type="range" id="heatSlider" min="0" max="100" step="1" value="0">
+      </div>
+
+      <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <button type="button" class="btn-primary" id="btnPlay">Play Heater</button>
+        <button type="button" class="btn-accent" id="btnSnap">Log Data Point</button>
+      </div>
+
+      <div id="explainBox" style="background:#fef2f2; border-left:4px solid var(--primary); padding:10px 12px; font-size:0.87rem;">
+        Solid particles vibrate in fixed positions. Added heat increases kinetic energy (temperature rises).
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Student Heating Curve Lab Record</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-bottom:10px;">
+      <input type="text" id="stName" placeholder="Student Name">
+      <input type="text" id="stClass" placeholder="Class / Period (65 min)">
+      <input type="text" id="stDate" placeholder="Date (YYYY-MM-DD)">
+    </div>
+    <table>
+      <thead>
+        <tr><th>Point</th><th>Substance</th><th>Energy Progress (%)</th><th>Temperature (°C)</th><th>State / Phase</th><th>Where Is Energy Going?</th></tr>
+      </thead>
+      <tbody id="dataBody">
+        <tr><td colspan="6" style="text-align:center; color:var(--muted);">Scrub or play the heater and click "Log Data Point" at key segments (solid, melting plateau, liquid, boiling plateau, gas).</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.88rem; font-weight:600; margin:12px 0 4px;">Explain why the thermometer stays flat at 0 °C while ice is melting even though the hot plate is still turned ON:</p>
+    <textarea id="stExplain" rows="3" placeholder="Use particle attractions and kinetic energy in your answer..."></textarea>
+  </div>
+</main>
+
+<script>
+(function() {
+  const SUBSTANCES = {
+    water:   { name: "Pure Water", mp: 0, bp: 100, tMin: -25, tMax: 130, segs: [15, 35, 60, 88, 100] },
+    alcohol: { name: "Isopropanol", mp: -89, bp: 82, tMin: -110, tMax: 115, segs: [15, 30, 62, 82, 100] },
+  };
+
+  const state = { sub: "water", progress: 0, playing: false, timer: null, logs: [] };
+  const slider = document.getElementById("heatSlider");
+  const subSel = document.getElementById("subSelect");
+  const canvas = document.getElementById("particleCanvas");
+  const ctx = canvas.getContext("2d");
+
+  const particles = Array.from({ length: 36 }, (_, i) => ({
+    bx: 70 + (i % 9) * 34,
+    by: 45 + Math.floor(i / 9) * 38,
+    x: 70 + (i % 9) * 34,
+    y: 45 + Math.floor(i / 9) * 38,
+    vx: (Math.random() - 0.5) * 2,
+    vy: (Math.random() - 0.5) * 2
+  }));
+
+  function evalPoint(subKey, p) {
+    const s = SUBSTANCES[subKey];
+    const [s1, s2, s3, s4] = s.segs;
+    let temp, phase, role, explain;
+    if (p <= s1) {
+      temp = s.tMin + (s.mp - s.tMin) * (p / s1);
+      phase = "Solid"; role = "Kinetic Energy ↑";
+      explain = "Solid particles vibrate faster in fixed positions; temperature rises steadily.";
+    } else if (p <= s2) {
+      temp = s.mp; phase = "Melting (S + L)"; role = "Overcoming attractions";
+      explain = `Melting plateau at ${s.mp} °C! Added thermal energy helps particles overcome attractions instead of raising temperature.`;
+    } else if (p <= s3) {
+      temp = s.mp + (s.bp - s.mp) * ((p - s2) / (s3 - s2));
+      phase = "Liquid"; role = "Kinetic Energy ↑";
+      explain = "Liquid particles slide past one another faster and faster as temperature rises.";
+    } else if (p <= s4) {
+      temp = s.bp; phase = "Boiling (L + G)"; role = "Overcoming attractions";
+      explain = `Boiling plateau at ${s.bp} °C! Thermal energy separates liquid particles into gas vapour; temperature stays constant.`;
+    } else {
+      temp = s.bp + (s.tMax - s.bp) * ((p - s4) / (100 - s4));
+      phase = "Gas (Vapour)"; role = "Kinetic Energy ↑";
+      explain = "Gas particles fly rapidly in all directions with large spaces between them; temperature rises again.";
+    }
+    return { temp, phase, role, explain };
+  }
+
+  function mapX(p) { return 65 + (p / 100) * 560; }
+  function mapY(subKey, t) {
+    const s = SUBSTANCES[subKey];
+    return 275 - ((t - s.tMin) / (s.tMax - s.tMin)) * 240;
+  }
+
+  function renderCurve() {
+    const s = SUBSTANCES[state.sub];
+    const mpY = mapY(state.sub, s.mp);
+    const bpY = mapY(state.sub, s.bp);
+    document.getElementById("mpGuide").setAttribute("y1", mpY);
+    document.getElementById("mpGuide").setAttribute("y2", mpY);
+    document.getElementById("bpGuide").setAttribute("y1", bpY);
+    document.getElementById("bpGuide").setAttribute("y2", bpY);
+    document.getElementById("mpLbl").setAttribute("y", mpY + 4);
+    document.getElementById("mpLbl").textContent = `${s.mp} °C`;
+    document.getElementById("bpLbl").setAttribute("y", bpY + 4);
+    document.getElementById("bpLbl").textContent = `${s.bp} °C`;
+
+    const fullPts = [];
+    const actPts = [];
+    for (let p = 0; p <= 100; p += 1) {
+      const pt = evalPoint(state.sub, p);
+      const coord = `${mapX(p).toFixed(1)},${mapY(state.sub, pt.temp).toFixed(1)}`;
+      fullPts.push(coord);
+      if (p <= state.progress) actPts.push(coord);
+    }
+    document.getElementById("fullCurve").setAttribute("points", fullPts.join(" "));
+    document.getElementById("activeCurve").setAttribute("points", actPts.join(" "));
+
+    const cur = evalPoint(state.sub, state.progress);
+    document.getElementById("curDot").setAttribute("cx", mapX(state.progress).toFixed(1));
+    document.getElementById("curDot").setAttribute("cy", mapY(state.sub, cur.temp).toFixed(1));
+
+    document.getElementById("heatPct").textContent = `${state.progress}%`;
+    document.getElementById("kTemp").textContent = `${cur.temp.toFixed(1)} °C`;
+    document.getElementById("kPhase").textContent = cur.phase;
+    document.getElementById("kEnergy").textContent = `${(state.progress * 3.1).toFixed(0)} kJ`;
+    document.getElementById("kRole").textContent = cur.role;
+    document.getElementById("explainBox").textContent = cur.explain;
+  }
+
+  function animateParticles() {
+    const cur = evalPoint(state.sub, state.progress);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const isSolid = cur.phase === "Solid";
+    const isMelt = cur.phase.startsWith("Melting");
+    const isLiq = cur.phase === "Liquid" || cur.phase.startsWith("Boiling");
+    const speed = isSolid ? 0.6 : (isMelt ? 1.4 : (isLiq ? 2.4 : 4.8));
+
+    particles.forEach((pt, idx) => {
+      if (isSolid || (isMelt && idx % 2 === 0)) {
+        pt.x = pt.bx + (Math.random() - 0.5) * speed * 4;
+        pt.y = pt.by + (Math.random() - 0.5) * speed * 4;
+      } else {
+        pt.x += pt.vx * speed;
+        pt.y += pt.vy * speed;
+        const minY = isLiq ? 85 : 14;
+        if (pt.x < 14 || pt.x > canvas.width - 14) pt.vx *= -1;
+        if (pt.y < minY || pt.y > canvas.height - 14) pt.vy *= -1;
+        pt.x = Math.max(14, Math.min(canvas.width - 14, pt.x));
+        pt.y = Math.max(minY, Math.min(canvas.height - 14, pt.y));
+      }
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 7, 0, Math.PI * 2);
+      ctx.fillStyle = isSolid ? "#38bdf8" : (isMelt ? "#60a5fa" : (isLiq ? "#f59e0b" : "#f87171"));
+      ctx.fill();
+    });
+    requestAnimationFrame(animateParticles);
+  }
+
+  function renderLogs() {
+    const tb = document.getElementById("dataBody");
+    if (!state.logs.length) {
+      tb.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--muted);">Scrub or play the heater and click "Log Data Point" at key segments.</td></tr>';
+      return;
+    }
+    tb.innerHTML = state.logs.map((r, i) => `
+      <tr><td>#${i + 1}</td><td>${r.subName}</td><td>${r.progress}%</td><td>${r.temp.toFixed(1)} °C</td><td>${r.phase}</td><td>${r.role}</td></tr>
+    `).join("");
+  }
+
+  slider.addEventListener("input", () => { state.progress = parseInt(slider.value, 10); renderCurve(); });
+  subSel.addEventListener("change", () => { state.sub = subSel.value; renderCurve(); });
+  document.getElementById("btnPlay").addEventListener("click", () => {
+    state.playing = !state.playing;
+    document.getElementById("btnPlay").textContent = state.playing ? "Pause Heater" : "Play Heater";
+    if (state.playing) {
+      if (state.progress >= 100) state.progress = 0;
+      state.timer = setInterval(() => {
+        if (state.progress >= 100) {
+          clearInterval(state.timer); state.playing = false;
+          document.getElementById("btnPlay").textContent = "Play Heater";
+          return;
+        }
+        state.progress += 1; slider.value = state.progress; renderCurve();
+      }, 140);
+    } else {
+      clearInterval(state.timer);
+    }
+  });
+  document.getElementById("btnSnap").addEventListener("click", () => {
+    const cur = evalPoint(state.sub, state.progress);
+    state.logs.push({ subName: SUBSTANCES[state.sub].name, progress: state.progress, temp: cur.temp, phase: cur.phase, role: cur.role });
+    renderLogs();
+  });
+  document.getElementById("btnReset").addEventListener("click", () => {
+    clearInterval(state.timer); state.playing = false; state.progress = 0; state.logs = [];
+    slider.value = 0; document.getElementById("btnPlay").textContent = "Play Heater";
+    renderCurve(); renderLogs();
+  });
+  document.getElementById("btnPrint").addEventListener("click", () => window.print());
+
+  renderCurve();
+  animateParticles();
+})();
+</script>
+</body>
+</html>
