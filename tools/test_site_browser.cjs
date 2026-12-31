@@ -1073,8 +1073,8 @@ async function cellAndGreeceAssessments(page, width) {
   assert.equal(await page.locator("#q5").inputValue(),"My evidence.");
   await checkNoHorizontalOverflow(page,test);
  }
- await goto(page,"/social-studies/#greece-l13",'a[href="greece-review-circuit.html"]');
- await page.locator('a[href="greece-review-circuit.html"]').first().click();
+ await goto(page,"/social-studies/#greece-l13",'#sheet a[href="greece-review-circuit.html"]');
+ await page.locator('#sheet a[href="greece-review-circuit.html"]').first().click();
  for(const [i,v] of ["a","b","c","c","a","b"].entries())await page.locator('input[name="q'+(i+1)+'"][value="'+v+'"]').check();
  for(let i=1;i<=4;i++)await page.locator("#t"+i).selectOption(String(i));
  await page.locator("#check").click();
