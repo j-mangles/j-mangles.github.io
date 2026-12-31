@@ -31,8 +31,8 @@ assert.ok(scripts.includes("camera-studio.js")&&scripts.indexOf("tools.js")<scri
 const data={window:{}};vm.runInNewContext(read("ela/data.js"),data);
 const u=data.window.HUB.units.find(x=>x.id==="film");
 assert.ok(u&&u.name==="Media and Film");
-assert.ok(u&&u.status==="soon","Keep the unit staged until it is taught");
-assert.equal(u.lessons?.length,1,"Only add the student-grounded first lesson");
+assert.ok(u&&u.status==="available","Independent film study must open");
+assert.equal(u.lessons?.length,22,"Full film and media sequence");
 assert.equal(u.lessons[0].id,"l1");
 assert.equal(u.lessons[0].title,"The Present: Every Shot Is a Choice");
 assert.equal(u.lessons[0].activity.prompts.length,3,"Lesson should include a page-only viewing response");
