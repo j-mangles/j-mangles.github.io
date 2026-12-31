@@ -57,7 +57,7 @@ function render(el,{go,units}){
      <p class="mm-links"><a href="#overview" data-go="overview">Course map</a><a href="#resources" data-go="resources">Resource Library</a><a href="probability-investigation.html">Probability Investigation</a><a href="cup-flip.html">Mystery Cup Flip</a></p></div>
     <ul class="mm-legend" aria-label="Lines">${LINES.map(L=>`<li><span style="background:${L.colour}"></span>${esc(L.name)}</li>`).join("")}</ul></header>
    <div class="mm-map" tabindex="0" role="group" aria-label="Transit map of the Math 7 units. Scroll sideways to see every station.">
-    <svg viewBox="0 0 1480 570" role="img" aria-label="${units.length} units on ${LINES.length} lines. ${esc(now.name)} is the current station.">
+    <svg viewBox="0 0 1480 570" style="min-width:1220px" role="img" aria-label="${units.length} units on ${LINES.length} lines. ${esc(now.name)} is the current station.">
      <g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">${LINES.map(L=>`<path d="${L.path}" stroke="${L.colour}"/>`).join("")}</g>
      ${units.filter(u=>STATIONS[u.id]).map(u=>station(u,STATIONS[u.id])).join("")}</svg></div>
    <p class="mm-swipe">Swipe the map sideways to ride the whole line.</p>
@@ -74,7 +74,7 @@ function render(el,{go,units}){
    </div></div>`;
   el.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();go(a.dataset.go);}));
   const map=el.querySelector(".mm-map"),S=STATIONS[now.id];
-  if(S&&map.scrollWidth>map.clientWidth)map.scrollLeft=Math.max(0,S.x/1200*map.scrollWidth-map.clientWidth/2);
+  if(S&&map.scrollWidth>map.clientWidth)map.scrollLeft=Math.max(0,S.x/1480*map.scrollWidth-map.clientWidth/2);
 }
 H.home=render;H.metro={LINES,STATIONS};
 })();
