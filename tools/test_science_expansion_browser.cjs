@@ -293,6 +293,34 @@ const tasks=[
    await page.locator('[data-unit="all"]').click();
    const libraryOverflow=await page.evaluate(()=>({w:window.innerWidth,s:document.documentElement.scrollWidth}));
    assert.ok(libraryOverflow.s<=libraryOverflow.w+5,"Science Lab Library horizontal overflow");
+   await page.goto(origin+"/science/submarine-ballast.html");
+   for(const density of ["1000","1012","1025"]){
+    await page.selectOption("#waterSelect",density);
+    await page.click("#btnNeutral");
+    assert.match(await page.innerText("#statusBox"),/NEUTRAL/);
+    await page.click("#btnLog");
+    assert.match(await page.innerText("#logBody"),/Neutral/);
+    await page.click("#btnDive");
+    assert.match(await page.innerText("#statusBox"),/NEGATIVE/);
+   }
+   await page.goto(origin+"/science/heating-curve.html");
+   await page.locator("#heatSlider").fill("20");
+   await page.click("#btnSnap");
+   assert.match(await page.innerText("#dataBody"),/Melting/);
+   await page.goto(origin+"/science/hydraulic-excavator.html");
+   const oilForce=await page.innerText("#kpiF2");
+   await page.selectOption("#fluidSelect","air");
+   assert.notEqual(await page.innerText("#kpiF2"),oilForce);
+   await page.goto(origin+"/science/matter-diagrams.html#L15");
+   assert.match(await page.innerText("#heading"),/Heating Curve/);
+   await page.click("#check");
+   assert.match(await page.innerText("#labels"),/Melting/);
+   await page.fill("#notes","Water");
+   await page.click("#next");
+   await page.waitForFunction(()=>document.querySelector("#pick").value==="L16");
+   await page.click("#prev");
+   await page.waitForFunction(()=>document.querySelector("#pick").value==="L15");
+   assert.equal(await page.inputValue("#notes"),"Water");
    for(const t of tasks){
     const url=origin+"/science/#"+t.hash;
     await page.goto(url,{waitUntil:"domcontentloaded",timeout:30000});
