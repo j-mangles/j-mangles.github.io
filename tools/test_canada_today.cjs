@@ -41,5 +41,6 @@ for(const [n,im] of pics){
 }
 const html=read("index.html");
 for(const [,src] of html.matchAll(/(?:src|href)="([^":]+?)(?:\?[^"]*)?"/g)) assert.ok(fs.existsSync(path.join(dir,src)),"Missing file: "+src);
+for(const u of units)for(const l of u.lessons) assert.ok(images[l.n],l.n+" has no picture");
 assert.ok(fs.readFileSync(path.join(dir,"..","index.html"),"utf8").includes('href="canada-today/"'),"The home page doesn't link to the atlas");
 console.log(`PASS Canada Today: ${units.flatMap(u=>u.lessons).length} lessons, ${units.flatMap(u=>u.places).length} places, ${checks} questions, ${pics.length} pictures`);
