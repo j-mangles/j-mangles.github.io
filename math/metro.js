@@ -9,12 +9,13 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",
 
 // Lines: the stations in travel order, and the path the line draws (H, V and 45-degree moves only).
 const LINES=[
- {id:"number",name:"Number",colour:"#D9482B",stops:["fdp","div","fracops","int","dec"],path:"M140 110 H1060"},
- {id:"stats",name:"Statistics and Probability",colour:"#7046B8",stops:["fdp","prob","area","prob2"],path:"M140 110 V200 L200 260 H1060"},
- {id:"shape",name:"Shape and Space",colour:"#22914E",stops:["lin","circ","area","geo"],path:"M480 470 L600 350 H670 L760 260 L850 350 H1060"},
+ {id:"number",name:"Number",colour:"#D9482B",stops:["fdp","div","fracops","int","dec","june"],path:"M140 110 H1320"},
+ {id:"stats",name:"Statistics and Probability",colour:"#7046B8",stops:["fdp","prob","area","prob2","stats","june"],path:"M140 110 V200 L200 260 H1320 V110"},
+ {id:"shape",name:"Shape and Space",colour:"#22914E",stops:["lin","circ","area","geo","transform"],path:"M480 470 L600 350 H670 L760 260 L850 350 H1320"},
  {id:"patterns",name:"Patterns and Relations",colour:"#1F6FB2",stops:["eq","lin","pat2"],path:"M260 470 H1060"}];
 // Stations: where each unit sits, and which side its name goes on.
 const STATIONS={
+ june:{x:1320,y:110,side:"up"}, stats:{x:1320,y:260,side:"up",anchor:"end"}, transform:{x:1320,y:350,side:"down"},
  fdp:{x:140,y:110,side:"up"}, div:{x:370,y:110,side:"up"}, fracops:{x:600,y:110,side:"up"}, int:{x:830,y:110,side:"up"}, dec:{x:1060,y:110,side:"up"},
  prob:{x:400,y:260,side:"down"}, area:{x:760,y:260,side:"up"}, prob2:{x:1060,y:260,side:"up"},
  circ:{x:635,y:350,side:"down"}, geo:{x:1060,y:350,side:"down",anchor:"end"},
@@ -28,7 +29,7 @@ const done=()=>{try{return JSON.parse(localStorage.getItem("hub-done-"+H.subject
 
 function station(u,S){
   const lines=linesOf(u.id),c=lines[0]?lines[0].colour:"#15202B",x=S.x,y=S.y,change=lines.length>1,now=u.status==="now";
-  const name=split(u.name),up=S.side==="up",anchor=S.anchor||"middle",tx=anchor==="end"?x+16:x;
+  const name=split(u.name),up=S.side==="up",anchor=S.anchor||"middle",tx=u.id==="stats"?x-20:anchor==="end"?x+16:x;
   const sub=["Unit "+u.n,now?"":u.status==="next"?"next stop":u.status==="done"?"done":"",now?"":dated(u),change?"change here":""].filter(Boolean).join(" · ");
   const lh=20,gap=change||now?32:26;
   const nameY=i=>up?y-gap-(name.length-1-i)*lh:y+gap+12+i*lh+(change&&!up?0:0);
@@ -56,7 +57,7 @@ function render(el,{go,units}){
      <p class="mm-links"><a href="#overview" data-go="overview">Course map</a><a href="#resources" data-go="resources">Resource Library</a><a href="probability-investigation.html">Probability Investigation</a><a href="cup-flip.html">Mystery Cup Flip</a></p></div>
     <ul class="mm-legend" aria-label="Lines">${LINES.map(L=>`<li><span style="background:${L.colour}"></span>${esc(L.name)}</li>`).join("")}</ul></header>
    <div class="mm-map" tabindex="0" role="group" aria-label="Transit map of the Math 7 units. Scroll sideways to see every station.">
-    <svg viewBox="0 0 1200 570" role="img" aria-label="${units.length} units on ${LINES.length} lines. ${esc(now.name)} is the current station.">
+    <svg viewBox="0 0 1480 570" role="img" aria-label="${units.length} units on ${LINES.length} lines. ${esc(now.name)} is the current station.">
      <g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">${LINES.map(L=>`<path d="${L.path}" stroke="${L.colour}"/>`).join("")}</g>
      ${units.filter(u=>STATIONS[u.id]).map(u=>station(u,STATIONS[u.id])).join("")}</svg></div>
    <p class="mm-swipe">Swipe the map sideways to ride the whole line.</p>
