@@ -3,7 +3,7 @@
 (function(){
  "use strict";
  const escapeHTML=value=>String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const statuses={done:"Completed",now:"Current unit",ongoing:"All year",next:"Up next",soon:"Planned"};
+ const statuses={done:"Completed",now:"Current unit",ongoing:"All year",next:"Up next",soon:"Planned",available:"Available"};
  // Labels follow the existing, already-published tool names in each subject's tools.js.
  const unitToolNames={
   math:{fdp:"Percent & Decimal Practice",prob:"Probability Bag",fracops:"Fraction Strip Lab",int:"Integer Tiles & Number Line",eq:"Equation Balance Studio",area:"Circle Graph Construction Lab"},
@@ -41,7 +41,7 @@
   const entries=[];
   for(const u of H.units){
    const href="#"+encodeURIComponent(u.id);
-   const available=["done","now","ongoing"].includes(u.status);
+   const available=["done","now","ongoing","available","next","soon"].includes(u.status) && (!!u.lessons?.length || !!H.tools?.[u.id]);
    const unitModel=available&&typeof H.tools?.[u.id]==="function"?modelLabel(H,u):"";
    entries.push({title:u.name,href,model:unitModel,context:"Unit "+u.n+" · "+(statuses[u.status]||"Unit"),keywords:u.intro||""});
    if(!available)continue;

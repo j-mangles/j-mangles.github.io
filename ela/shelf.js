@@ -65,8 +65,9 @@ function render(el,{go,units}){
      <h1>Our shelf so far</h1>
      <p class="sh-lede">Every story and film we read goes on the shelf. Pull one out to get its notes, key words and questions.</p>
      <p class="sh-links"><a href="#overview" data-go="overview">Course map</a><a href="#resources" data-go="resources">Resource Library</a><a href="storyboard-studio.html">Storyboard Studio</a><a href="media-framing.html">Headline Framing Lab</a></p></div>
-    <dl class="sh-stats"><div><dd>${books}</dd><dt>${books===1?"story":"stories"} read</dt></div><div><dd>${films}</dd><dt>short ${films===1?"film":"films"}</dt></div><div class="sh-left"><dd>${L.spaces.length}</dd><dt>${L.spaces.length===1?"unit":"units"} still to come</dt></div></dl></header>
+    <dl class="sh-stats"><div><dd>${books}</dd><dt>${books===1?"story":"stories"} read</dt></div><div><dd>${films}</dd><dt>short ${films===1?"film":"films"}</dt></div><div class="sh-left"><dd>${L.spaces.length}</dd><dt>${L.spaces.length===1?"unit":"units"} to explore</dt></div></dl></header>
    <div class="sh-cols">
+    <nav class="sh-drawer" aria-label="Independent workshops">${units.filter(u=>u.status==="available").map((u,i)=>`<a href="#${esc(u.id)}" data-go="${esc(u.id)}" style="--tab:${CLOTH[i]}"><strong>${esc(u.name)}</strong><br>${u.lessons.length} lessons →</a>`).join("")}</nav>
     <section class="sh-main" aria-label="The shelf">
      <p class="sh-cap"><span>${now?`Unit ${esc(now.n)} · ${esc(now.name)}`:"This year's reading"}</span><span>Read left to right</span></p>
      <div class="sh-scroll" tabindex="0" role="group" aria-label="Bookshelf. Scroll sideways to see every text.">

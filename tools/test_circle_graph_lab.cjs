@@ -43,7 +43,7 @@ assert.ok(scripts.includes("circle-graph-lab.js")&&scripts.indexOf("tools.js")<s
 const data={window:{}};vm.runInNewContext(read("math/data.js"),data);
 const unit=data.window.HUB.units.find(u=>u.id==="area");
 assert.ok(unit&&unit.name==="Area and Circle Graphs");
-assert.ok(!unit.lessons||unit.lessons.length===0,"Do not invent unpublished unit lessons");
+assert.ok(unit.lessons.length===8 && unit.lessons[6].title.includes("Circle Graphs"),"Eight area and circle graph lessons");
 assert.ok(read("assets/course-map.js").includes('area:"Circle Graph Construction Lab"'));
 assert.ok(read("index.html").includes('href="math/#area"'));
 console.log("Grade 7 Circle Graph Lab validated: fractional sectors, percentages, 360° totals, invalid data handling, safe labels and course routes.");

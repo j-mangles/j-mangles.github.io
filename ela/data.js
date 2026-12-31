@@ -273,3 +273,115 @@ window.HUB = {
   {id:"essays", n:"6", name:"Essays and Research", status:"soon", when:"May to June", intro:"Building a full essay from a claim, evidence and explanation."}
   ]
 };
+
+/* Companion workshops. Read in class copies and keep assessment texts private. */
+(function(H){
+ const series={"film":[["Angle, light and colour","A low camera position can make someone seem powerful. The effect depends on the lighting and surroundings.","Compare two stills from The Present. Sketch the camera height and describe the light. Which person seems in control?","The camera looks up at a figure. Which choice is visible?","Low angle","High angle"],
+  ["What you hear","An ordinary sound can signal danger when the picture gives it new meaning.","Watch The Black Hole muted. Predict a sound at three moments, replay with sound and explain the biggest change in your prediction.","Which detail comes from the soundtrack?","A sudden silence","A closer view"],
+  ["Same idea, different text","Compare the consequences of a choice in both texts using one shared idea.","Pair The Black Hole with The Monkey’s Paw. Explain how each raises the cost of wanting more. Use one action from each.","Which comparison connects both texts?","Both turn a wish into a risk.","One is a short film."],
+  ["Colour as symbol","One repeated colour can connect separate moments in a story.","Track the red accent in Paperman. Compare its effect with a moment when colour fades in Alike.","What would support a symbolic reading?","A pattern linked to decisions","The running time"],
+  ["Theme and the analytical paragraph","A theme is a claim about life that a story helps us examine.","Write a claim about connection in Paperman. Describe a precise visual choice and explain how it supports your claim.","Which is a theme statement?","Small risks can bring strangers together.","Connection"],
+  ["Who’s telling it?","An adult remembering childhood can let us hear both embarrassment and humour.","In The Sweater, choose a moment the child takes seriously. Retell it from another player’s perspective. Explain what changes.","What reveals hindsight?","A later judgement of an earlier action","The colour of the jersey"],
+  ["Reading an unfamiliar film","Watch for story first, technique second and patterns third.","Use For the Birds to practise. On three passes record a turning point, a sound or framing choice, and a claim the choice supports.","Which is an observation?","Three birds move closer.","They want revenge."],
+  ["Film response • Gathering evidence","Separate the detail on screen from what you infer about it.","Practise on a previously viewed film. Record two moments with different techniques. Leave space for competing interpretations.","Which entry identifies technique?","A long shot isolates the figure.","The ending is great."],
+  ["Film response • Building an argument","A paragraph gains strength when it explains why a particular choice matters.","Use your practice notes. Write a claim, describe a moment and connect its effect to the ending. Check your reasoning before class.","What follows the evidence?","An explanation of the effect","A list of other titles"],
+  ["Who made this, and why?","Audience, purpose and creator are three separate questions.","Compare a game trailer and its thumbnail. Identify the intended viewer and an expectation the thumbnail creates.","Which describes a purpose?","Persuade viewers to click","Teen players"],
+  ["How ads work on you","An ad can sell belonging or confidence alongside a product.","For an ad shown in class, record the feeling it promises. Redesign one moment to appeal to a different audience.","Which line appeals to belonging?","Join the rest of your team.","Contains 500 mL."],
+  ["Writing about an ad","A visible detail is stronger evidence than a guess about the creator.","Describe a print ad’s largest feature. Write an Answer, Evidence, Explain paragraph about why that feature gets space.","Which is precise evidence?","The logo fills the bottom third.","The brand likes attention."],
+  ["Who’s in it, who isn’t?","Repeated casting choices can suggest who belongs.","Compare two sports ads. Count who speaks, who acts and who watches. Change one role and explain the effect.","Which is a useful first step?","Record who gets speaking time.","Assume why someone was absent."],
+  ["Same event, different headline","A verb can shift blame without changing the underlying event.","Compare “Council cuts park budget” and “Council protects transit funding”. Imagine the same $500 transfer. Write a neutral headline and list facts to verify.","Which word signals approval?","Protects","Council"],
+  ["Is it real?","Lateral reading means leaving a page to see what independent sources say.","Trace a classroom claim to its earliest available source. Record author, date, evidence and independent confirmation. Allow an uncertain verdict.","Which is independent evidence?","A separate investigation","A repost of the same story"],
+  ["Persuasion project • Launch","A useful message asks a specific audience to take one possible action.","Choose a school issue. Identify who can act, draft a call to action and select two techniques that suit them.","Which request is concrete?","Bring a reusable bottle on Friday.","Care more."],
+  ["Storyboard and layout","Size, contrast and spacing guide the order in which people read.","Sketch three frames or a poster layout. Number the viewing order. Check capitals in headings and brand names.","How can you draw attention to the action?","Give it space and contrast.","Give every line equal emphasis."],
+  ["Build your message","A clear design still works when viewed quickly.","Create a poster or short video draft. Show it for five seconds and ask a partner to name the audience and action. Record the result.","Which test checks clarity?","Ask what viewers remember.","Count the colours."],
+  ["Creator’s statement","Explain a decision by connecting a design feature to an intended response.","Write two paragraphs. Explain audience and purpose first. Then justify two choices using exact details from your work.","Which explanation connects choice to purpose?","Large type helps readers across the hall.","I used large type."],
+  ["Feedback and revision","Feedback is useful when it identifies where the reader got lost.","Ask a partner to point to the least clear detail. Make one revision and explain one suggestion you declined.","Which comment can guide a revision?","The date disappears against the photo.","Nice job."],
+  ["Showcase and reflection","A viewer’s interpretation can differ from the creator’s intention.","Present your piece. Compare one viewer response with your goal and propose a change for another audience.","What best tests your intention?","An audience member’s paraphrase","Your original plan"]],"novel":[["Gods in the family","A family tree can explain alliances and rivalries.","Use the class guide to connect three gods. Predict a conflict and name the relationship behind it."],
+  ["How Percy talks","Voice emerges from word choice, humour and what a narrator notices.","Ch. 1 • Retell one moment in a formal school report. Identify two changes that remove Percy’s voice."],
+  ["Something’s off","Foreshadowing points ahead without giving away the outcome.","Ch. 2 • Find an odd detail. Record two possible meanings and what would confirm each."],
+  ["Show me","Actions and objects can communicate feelings without naming them.","Ch. 3 • Find an action that suggests tension. Write three original sentences showing a different feeling through movement."],
+  ["Writing a fight","Sentence length controls how long a reader pauses during action.","Ch. 4 • Sketch the order of three moves. Rewrite an original chase once in long sentences and once in bursts."],
+  ["Who is Percy, really?","Character claims need a choice that reveals a trait.","Ch. 1–4 • Argue for one trait, then find a moment that complicates your reading."],
+  ["Rules of a hidden world","Fantasy feels consistent when rules have consequences.","Ch. 5 • Record one rule, how Percy learns it and a problem it could create."],
+  ["What kind of fight is it?","External pressure can trigger an internal struggle.","Ch. 6 • Identify an opponent and a private worry. Explain how one affects the other."],
+  ["What a place says","Settings can show who is included before anyone speaks.","Ch. 7 • Draw a map of where people belong. Annotate two physical details and one inference."],
+  ["Before and after","A turning point changes what a character can do next.","Ch. 8 • Make a before-and-after chart for Percy. Explain which future choice has changed."],
+  ["Reading a prophecy","Ambiguous language can support more than one prediction.","Ch. 9 • Paraphrase a prediction. Suggest two interpretations without reading ahead."],
+  ["Fragments on purpose","A fragment can sharpen a beat when a complete sentence gives it context.","Compare “I heard a knock. Then another.” with a single sentence. Create a pair and defend your punctuation."],
+  ["Checkpoint 1","A strong response explains how an early clue changes meaning.","Ch. 1–9 • Choose one decision and one earlier clue. Use page references to connect them in four sentences."],
+  ["He could have run","A decision reveals character when an alternative was possible.","Ch. 10 • List two realistic options. Explain the cost of the chosen one and what it shows."],
+  ["The stranger and the statues","Dramatic irony occurs when readers recognise danger before a character does.","Ch. 11 • Make parallel lists of what you suspected and what Percy knew. Identify the moment they align."],
+  ["Old story, new story","A retelling can change sympathy by changing whose experience matters.","Compare a class myth with the encounter in Chapter 11. Explain one similarity and one meaningful change."],
+  ["What does Grover want?","A motive explains why someone accepts a cost.","Ch. 12 • Distinguish Grover’s immediate task from a longer goal. Find a detail supporting each."],
+  ["The Arch","Suspense builds when readers see a danger and must wait for its resolution.","Ch. 13 • Draw a tension graph with three labelled moments. Identify what delays the answer."],
+  ["Who gets to tell it?","Different accounts can share facts but frame blame differently.","Ch. 14 • Write a public headline and Percy’s headline. Underline the word doing the most persuasive work."],
+  ["Gods behaving badly","Power can appear in who interrupts, asks questions or withholds information.","Ch. 15 • Map an exchange. Identify who controls it and when that changes."],
+  ["Who said that?","Paragraph breaks help readers follow changes of speaker.","Write a six-line argument between two original characters. Start a paragraph for each new speaker and punctuate dialogue tags."],
+  ["The trap that feels good","An obstacle can look like a reward.","Ch. 16 • Explain what makes staying appealing and how the author signals a cost. Connect to a theme."],
+  ["Checkpoint 2","A discussion can improve a claim by exposing a weakness.","Ch. 10–16 • Bring a claim and two page references. Paraphrase a different view and revise your claim."],
+  ["Borrowed monsters","An allusion relies on what a reader already knows.","Ch. 17 • Use the class myth guide to identify a reference. Explain what a reader might miss without that background."],
+  ["What’s so funny?","Satire uses humour to criticise an idea or institution.","Ch. 18 • Describe a comic detail. Identify its possible target and explain the criticism behind it."],
+  ["Everything you thought you knew","A plot twist can force a reader to reinterpret earlier evidence.","Ch. 19 • Write an old theory, the detail that challenged it and a revised explanation."],
+  ["Three pearls","A persuasive argument treats the strongest objection fairly.","Ch. 19 • Diagram the available choices and limits. Defend one, then answer the strongest objection."],
+  ["How does he win?","Character development becomes visible when similar pressures lead to different responses.","Ch. 20 • Compare a tactic with a choice in Chapter 4. Explain what Percy has learned."],
+  ["Fathers and monsters","Subtext is meaning suggested by what people avoid saying.","Ch. 21 • Select an exchange. Describe what is spoken and what is implied. Support your reading without personal disclosure."],
+  ["The last line","An ending can close one question and leave another open.","Ch. 22 • Return to the prophecy. Record what now makes sense and one question still open."],
+  ["Going back for clues","Rereading tests whether a surprise was prepared fairly.","Locate two early clues. Explain how each could be read before and after the ending."],
+  ["Was Luke right?","Understanding a motive and judging an action require different evidence.","Separate a grievance from a response. Defend or challenge the reasoning using two scenes."],
+  ["What’s it really about?","A theme connects choices across the whole novel.","Choose loyalty, identity or trust. Turn it into a sentence and test it against the opening and ending."],
+  ["Getting ready","A page finder helps you locate evidence quickly.","List four moments with chapter, page, decision and possible theme. Improve one vague explanation."],
+  ["Final response practice • Myth","A new text deserves its own evidence before comparison.","Use a familiar class myth for practice. Identify a choice and its consequence. Explain what the consequence suggests."],
+  ["Final response practice • Novel","A sustained response follows one idea through different parts of a text.","Plan a practice answer using two scenes far apart. Add the sentence connecting them."],
+  ["A chapter of my own","An original adventure needs a rule, a goal and a cost.","Invent a narrator, a modern setting and a myth-inspired obstacle. Write an opening that hints at the rule."],
+  ["Plan the chapter","A causal chain makes events feel necessary.","Plan five beats from disruption to consequence. Connect them using because or therefore."],
+  ["Draft the scene","A scene works when the reader can follow the action in space.","Draft the obstacle and first attempt. Mark where the narrator notices danger and changes course."],
+  ["Stay in one time","Verb tense signals when an action takes place.","Underline six verbs. Choose a main tense, fix unintended shifts and mark any deliberate flashback."],
+  ["Revise the chapter","Revision changes the reader’s experience before editing corrects errors.","Read the draft aloud. Cut one delay, sharpen a sensory detail and check speaker breaks. Explain your largest change."],
+  ["Reading day","A listener can identify effects a writer did not anticipate.","Share a short passage. Ask where tension peaks and record the phrase a listener remembers."],
+  ["Page to screen • Optional","An adaptation may use sound or framing to replace narration.","Compare one class-selected scene in print and on screen. Identify a change, explain its effect and propose an alternative shot."]],"essays":[["What an essay does","Each paragraph should help answer the same question.","Reverse-outline a class essay about The Monkey’s Paw. Label the thesis and give each paragraph a job."],
+  ["A thesis worth arguing","A thesis gives a specific answer a reader could challenge.","Turn “The story includes wishes” into an argument about responsibility. Write a plausible objection."],
+  ["Choosing and using quotations","Select the shortest wording that preserves the author’s meaning.","Find a short phrase in your copy. Introduce the speaker, blend the phrase into your sentence and record its page."],
+  ["Explaining evidence","A reader needs the link between detail and claim.","Write a body paragraph. After the evidence ask “So what?” twice, once for the character and once for the thesis."],
+  ["Plan the essay","Distinct supporting points keep an argument moving.","Choose a class question. Draft a thesis, two reasons and evidence for each. Bring the plan to your conference."],
+  ["Beginnings and endings","An introduction raises a problem. A conclusion shows what the argument resolves.","Write two opening sentences and a closing insight. Remove a sweeping generalization."],
+  ["Draft your first reason","A topic sentence names the paragraph’s contribution.","Draft the first body paragraph. Underline the claim, bracket the evidence and circle the explanation."],
+  ["Develop a second reason","A new paragraph can complicate an earlier argument.","Draft your second reason with a different scene. Add one link explaining how the paragraphs fit."],
+  ["Linking ideas and fixing sentences","A transition should name the relationship between ideas.","Repair “The family hesitates, they make a wish.” Try a full stop and then a conjunction. Compare the effect."],
+  ["Partner read","A reader’s summary reveals whether your point came through.","Have a partner paraphrase your thesis. Compare it with your intention and make two justified revisions."],
+  ["Final essay check","Read once for argument and once for accuracy.","Check every paragraph against the thesis. Verify quotations, page references and paragraph breaks before submitting your own copy."],
+  ["Questions worth researching","A manageable question names a place, scope and decision.","Narrow a broad flood topic into a question about the value of the Red River Floodway. State what evidence could change your view."],
+  ["Can I trust this?","Expertise depends on the claim being made.","Compare three class sources on the floodway. Record who produced each, when, their purpose and what each can establish."],
+  ["Notes in your own words","Understanding comes before paraphrasing.","Read a source, cover it, write the idea from memory, then compare meanings. Add the source and location."],
+  ["Giving credit","Readers need to locate the original even when you paraphrase.","Add an attribution to a fact. Record author or organization, title, date and link or publication in your source list."],
+  ["Putting sources together","Synthesis explains how sources relate to one another.","Combine two floodway sources in one paragraph. Identify agreement or tension and explain its significance."],
+  ["Research proposal","A feasible project has a focused question and reachable evidence.","Propose a question, explain its importance and name three promising source types. Bring it for approval."],
+  ["Research • Background","Background reading supplies vocabulary and context.","Record three useful terms from a reliable overview. Write two search phrases and save the source details."],
+  ["Research • Evidence","A claim is stronger when its evidence is traceable.","Find a second source. Record a figure or example with its units, date and location. Explain its relevance."],
+  ["Research • Challenge","A source that disagrees can reveal limits in your question.","Find a third independent source. Record a complication and decide whether your question needs changing."],
+  ["From notes to outline","Organize by reasons rather than websites.","Sort notes into two or three points. List the supporting sources beside each. Flag unsupported claims."],
+  ["Draft the argument","A provisional answer helps you choose relevant material.","Draft the first section of a 400–600 word report. Introduce the question and support one point with attributed evidence."],
+  ["Draft across sources","A paragraph can weigh two explanations.","Add a second point using two sources. Explain a limitation and write a conclusion that answers the question."],
+  ["Check the report","A fact check works backwards from draft to source.","Trace every number, quotation and paraphrase to your notes. Verify spelling and units against the originals."],
+  ["Final copy","Formatting should let a reader follow the argument and locate its evidence.","Check the 400–600 word target, headings, paragraphs and source list. Read aloud before handing in."],
+  ["Two-minute talk • Rehearsal","Speaking from cues helps you address listeners.","Prepare three cue cards for question, strongest finding and significance. Rehearse for two minutes and cut one detail."],
+  ["Two-minute talk • Questions","A careful speaker distinguishes evidence from uncertainty.","Present your answer and respond to a question. Record what you know and what would need another source."],
+  ["Looking back","Growth is visible when you compare specific choices.","Compare a September paragraph with a recent one. Identify two improvements with examples and set one next goal."]]};
+ for(const [id,rows] of Object.entries(series)){
+   const u=H.units.find(x=>x.id===id);
+   u.status='available';
+   if(id==='novel')u.intro='The Lightning Thief • Use your own edition. Stop at the assigned chapter. Lessons 1–13 cover chapters 1–9, 14–23 cover 10–16, and 24–30 cover 17–22. Then revisit evidence and write your own adventure.';
+   const lessons=u.lessons ||= [];
+   rows.forEach(([title,big,work,question,answer,other],i)=>{
+     const n=lessons.length+1, novel=id==='novel', writing=id==='essays';
+     const focus=novel?(n<35?'Reading journal':n<37?'Response practice':n<43?'Writing studio':'Film comparison'):writing?(n<12?'Essay workshop':'Research notebook'):'Viewing journal';
+     const cues=novel&&n>=37&&n<=42?['Write or revise your original passage.','Name one craft choice and explain the effect you want.']:novel?['Record a page or chapter and describe the detail you noticed.','Develop your interpretation. Which other reading could a classmate defend?']:writing?['Draft your response or notes here.','Which sentence, source or decision needs a second look? Explain your next edit.']:['Describe your example. Identify the exact sound, image, word or design choice.','Explain the effect on the audience. What would change if the choice were reversed?'];
+     const alternatives=[rows[(i+1)%rows.length][1],rows[(i+Math.floor(rows.length/2))%rows.length][1]];
+     const options=question?[other]:alternatives;
+     const c=(n+title.length)%(options.length+1);
+     options.splice(c,0,answer||big);
+     lessons.push({id:'l'+n,n:String(n),title,big,work,notes:[work.split(' • ')[0]===work?focus+' • '+title:work.split(' • ')[0]+' • Use your class copy to locate the passage.',cues[1]],
+       terms:[[title,big]],activity:{title:focus,context:work,prompts:cues.map((label,j)=>({label,rows:j?4:6})),checklist:['I used a specific example.','I explained how it supports my idea.','I saved a copy before leaving.']},
+       check:[{q:question||'Which principle best guides this task? '+work,a:options,c,why:big}]});
+   });
+ }
+})(window.HUB);

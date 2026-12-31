@@ -51,13 +51,13 @@ for(const p of problems){
  assert.equal(L.process(p).addedPairs,p.pairs,JSON.stringify(p));
 }
 const html=read("math/index.html");
-const order=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
+const order=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1].split("?")[0]);
 assert.ok(order.includes("integer-lab.js"));
 assert.ok(order.indexOf("tools.js")<order.indexOf("integer-lab.js"));
 assert.ok(order.indexOf("integer-lab.js")<order.indexOf("../assets/course-map.js"));
 const dataCtx={window:{}};vm.runInNewContext(read("math/data.js"),dataCtx);
 const unit=dataCtx.window.HUB.units.find(u=>u.id==="int");
-assert.ok(unit&&unit.name==="Integer Operations"&&unit.lessons.length===0,"Do not invent unpublished lessons");
+assert.ok(unit&&unit.name==="Integer Operations"&&unit.lessons.length===3,"Three integer workshops");
 const link=read("index.html");assert.ok(link.includes('href="math/#int"'),"Missing homepage Integer Lab shortcut");
 const cm=read("assets/course-map.js");assert.ok(cm.includes('int:"Integer Tiles & Number Line"'),"Model not properly named in tools menu");
 console.log("Integer model tests passed: 16 scenarios, zero-pair semantics, arithmetic and route integration.");

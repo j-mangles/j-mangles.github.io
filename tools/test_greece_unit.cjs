@@ -25,7 +25,17 @@ const html=read("social-studies/index.html");
 const scripts=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1].split("?")[0]);
 assert.ok(scripts.indexOf("greece-lessons.js")>scripts.indexOf("egypt-lessons.js"));
 assert.ok(html.indexOf('src="greece-atlas.js"')<html.indexOf('<script src="https://cdnjs.cloudflare'));
-assert.match(html,/id:"greece", n:"3", name:"Ancient Greece", status:"soon"/);
+// Later units are available for independent study even before the class reaches them.
+const start = html.indexOf("const UNITS = [");
+const end = html.indexOf("\n];", start);
+assert.ok(start >= 0 && end > start);
+const atlasUnits = require("node:vm").runInNewContext(html.slice(start,end+3)+";UNITS",
+  {window:{GreeceAtlas:g,GreeceLessons:l}}, {timeout:2000});
+for (const id of ["greece","rome","middle-ages","modern-world"]) {
+  const unit = atlasUnits.find(u=>u.id===id);
+  assert.ok(unit && ["available","done","now","next"].includes(unit.status), id+" must open in the Atlas");
+  assert.ok(unit.places.length>0 && unit.timeline.length>0, id+" needs places and timeline events");
+}
 assert.match(html,/places:window\.GreeceAtlas\.places, timeline:window\.GreeceAtlas\.timeline, lessons:window\.GreeceLessons/);
 assert.ok(/src="greek-inquiry\.js(?:\?[^"]*)?"/.test(read("social-studies/greek-inquiry-lab.html")));
 const source=read("social-studies/greek-inquiry.js");
